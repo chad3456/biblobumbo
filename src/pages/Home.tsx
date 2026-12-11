@@ -15,6 +15,22 @@ export default function Home() {
 
       <div className="game-cards">
         <article className="game-card">
+          <div className="art" aria-hidden style={{ background: 'linear-gradient(135deg, #f2b630, #d6402e)', display: 'grid', placeItems: 'center', fontSize: 72 }}>
+            🎲<span className="badge new">NEW</span>
+          </div>
+          <div className="card-body">
+            <h2>Chaal: India's board games, with opinions</h2>
+            <p>Fifteen games from <b>Pachisi and Pallanguzhi to Carrom and Catan</b>, every one playable. Explore by mood thali, by railway station or by family drama tolerance, and let a panel of very opinionated critics argue about each one.</p>
+            <ul className="facts">
+              <li>🍛 9 humour categories</li>
+              <li>🚉 5 regions</li>
+              <li>⚔️ game-vs-game votes</li>
+            </ul>
+            <a href="./chaal/index.html" className="btn primary big">Open Chaal 🎲</a>
+          </div>
+        </article>
+
+        <article className="game-card">
           <div className="art" aria-hidden style={{ backgroundImage: 'url(./epics/img/ramayana/15.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }}>
             <span className="badge new">NEW</span>
           </div>

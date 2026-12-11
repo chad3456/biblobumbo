@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaal: India's Board Games, With Opinions</title>
+<meta name="description" content="Explore India's board games by mood, by railway station and by how much family drama you can handle. Every game is playable, and a panel of very opinionated critics argues about each one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#games">Skip to the games</a>
+<header class="top">
+  <a class="brand" href="#top"><span class="logo" aria-hidden="true">⚄</span> Chaal <span class="hi">चाल</span></a>
+  <nav aria-label="Sections"><a href="#moods">Moods</a><a href="#games">Games</a><a href="#versus">Versus</a><a href="#settle">Settle it</a><a href="#panel">The Panel</a></nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="kicker">India's board games, ranked by people who take them far too seriously</p>
+    <h1>Every game your family has ever fought over, in one place.</h1>
+    <p class="lede">Fifteen games from Pachisi to Catan, every one playable right here. Find them by mood, by railway station, or by how much drama your family can handle. Then let the panel argue.</p>
+    <div class="cta"><a class="btn big" href="#moods">Fill your thali</a><button class="btn big ghost" id="surprise">Surprise me</button></div>
+  </div>
+  <figure class="hero-board">
+    <canvas id="heroCanvas" aria-label="A board game playing itself"></canvas>
+    <figcaption>Now playing itself: <button class="link" id="heroNow"></button></figcaption>
+  </figure>
+</section>
+
+<section class="explore" id="moods" aria-labelledby="exploreH">
+  <h2 id="exploreH">How do you want to suffer tonight?</h2>
+  <div class="explore-grid">
+    <div class="pane thali-pane">
+      <h3>1. Fill your thali</h3>
+      <p class="muted">Every katori is a mood. Tap one.</p>
+      <svg id="thali" viewBox="0 0 520 520" role="group" aria-label="Mood thali: categories"></svg>
+      <p id="thaliTip" class="tip" aria-live="polite"></p>
+    </div>
+    <div class="pane-stack">
+      <div class="pane">
+        <h3>2. Board the train</h3>
+        <p class="muted">Pick a platform to see what that part of India plays. Tap again to step off.</p>
+        <svg id="rail" viewBox="0 0 650 260" role="group" aria-label="Railway line: regions of India"></svg>
+      </div>
+      <div class="pane drama">
+        <h3>3. Set your family drama tolerance</h3>
+        <input type="range" id="drama" min="0" max="5" value="5" step="1" aria-label="Family drama tolerance">
+        <div class="drama-scale" aria-hidden="true"><span>😇</span><span>🙂</span><span>😤</span><span>🚪</span><span>📱</span><span>⚖️</span></div>
+        <p class="drama-label">Up to: <b id="dramaLabel"></b></p>
+      </div>
+    </div>
+  </div>
+  <div class="filterbar"><p id="filterText" aria-live="polite"></p><button class="btn small ghost" id="clear" hidden>Clear filters</button></div>
+</section>
+
+<section id="games" aria-label="Games">
+  <div class="grid" id="grid"></div>
+  <p id="empty" class="empty" hidden>🙈 Nothing on the plate. Loosen a filter, or call Nani.</p>
+</section>
+
+<section class="versus" id="versus" aria-labelledby="vsH">
+  <h2 id="vsH">Board Game Versus</h2>
+  <p class="muted">Pick two games. The panel votes, loudly, and somebody leaves the group chat.</p>
+  <div class="vs-controls">
+    <label><span class="sr">First game</span><select id="vsA"></select></label>
+    <button class="btn small ghost" id="vsSwap" aria-label="Swap the two games">⇄</button>
+    <label><span class="sr">Second game</span><select id="vsB"></select></label>
+    <button class="btn" id="vsGo">Fight!</button>
+  </div>
+  <div id="vsOut" class="vs-out" aria-live="polite"></div>
+</section>
+
+<section class="settle" id="settle" aria-labelledby="sH">
+  <h2 id="sH">Settle it: what are we playing tonight?</h2>
+  <div class="settle-grid">
+    <div class="pane settle-form">
+      <label>How many players? <b id="sPlayersLab"></b><input type="range" id="sPlayers" min="1" max="8" value="4"></label>
+      <label class="check"><input type="checkbox" id="sNani"> Nani is visiting</label>
+      <label class="check"><input type="checkbox" id="sCut"> There is a power cut</label>
+      <label class="check"><input type="checkbox" id="sPeace"> We are trying to keep the peace</label>
+      <label>How long have we got?
+        <select id="sTime"><option value="20">Twenty minutes before dinner</option><option value="60">About an hour</option><option value="9999" selected>All night, nobody has work</option></select>
+      </label>
+      <button class="btn big" id="sGo">Throw the cowries</button>
+    </div>
+    <div class="pane settle-result">
+      <div id="cowries" class="cowries" aria-hidden="true"></div>
+      <div id="sOut" aria-live="polite"><p class="muted">The cowries are waiting.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel-sec" id="panel" aria-labelledby="pH">
+  <h2 id="pH">Meet the Panel</h2>
+  <p class="muted">Six critics. Zero qualifications. Infinite opinions.</p>
+  <div id="critics" class="critics"></div>
+</section>
+</main>
+
+<footer>
+  <p>All six critics are invented. Any resemblance to your actual relatives is your family's problem.</p>
+  <p>Every board on this page is drawn and played in plain JavaScript. History notes are kept short; where historians still argue, we say so.</p>
+</footer>
+
+<dialog id="modal" aria-labelledby="mName">
+  <div class="m-wrap">
+    <button class="m-close" id="mClose" aria-label="Close">✕</button>
+    <header class="m-head"><h2><span id="mName"></span> <span id="mLocal" class="local"></span></h2><p id="mMeta" class="muted"></p><div id="mCats" class="tags"></div></header>
+    <div class="m-body">
+      <div class="m-play">
+        <canvas id="big" tabindex="0" aria-label="Playable board. Press Enter for the main action."></canvas>
+        <div id="mActions" class="actions"></div>
+        <p id="mHint" class="hint"></p>
+      </div>
+      <div class="m-info">
+        <h3>The panel rates</h3><div id="mRecs"></div>
+        <h3>By the numbers</h3><div id="mStats"></div>
+      </div>
+    </div>
+    <div class="m-lower">
+      <div class="m-banter"><div class="row"><h3>The banter</h3><button class="btn small ghost" id="mReplay">Start them off again</button></div><div id="mBanter" class="chat" aria-live="polite"></div></div>
+      <div class="m-facts"><h3>Actually true</h3><ul id="mFacts"></ul></div>
+    </div>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="toys.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

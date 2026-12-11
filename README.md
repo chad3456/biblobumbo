@@ -6,7 +6,15 @@ Celebrate India's festivals in a LEGO-style 3D world. The home page has a card f
 - **💃 Garba Night** (`/#/studio`, `/#/garba`): build a garba figurine and dance around Maa Ambe.
 - **👊 Kantin Clash** (`/#/brawl`): a pixel-art isometric school brawler set in the canteen.
 - **🛕 Shilpa: The Living Frieze** (`/#/shilpa`): play as ancient Hindu temple wall art.
+- **🎲 Chaal** (`/chaal/`): India's board games, playable, explored by mood, region and drama tolerance, with a panel of critics.
 - **🖼️ Itihasa and Samvada** (`/epics/`): the Ramayana and Mahabharata as code-painted pictures, with a narrated conversation.
+
+## 🎲 Chaal: India's board games, with opinions
+A standalone static page at `public/chaal/` (open `/chaal/index.html`), plain HTML, CSS and JavaScript with no libraries.
+- **15 games, each playable on its own canvas:** Moksha Patam (snakes and ladders), Ludo, Pachisi, Carrom (flick physics), Pallanguzhi (sowing), Aadu Puli Attam (you are the goats), Chaturanga, a chess knight's tour, Navakankari, Chowka Bhara, Ganjifa, Business, Scrabble (Indian loanwords), Catan and Codenames.
+- **Ways to explore:** a mood thali of nine humour categories, a railway line whose station signboards filter by region, and a family-drama-tolerance slider.
+- **The panel:** six invented critics (Nani, Sharma Uncle, Pinky Didi, Bunty Bhai, Professor Iyer, Disrupt Dev) rate every game and argue in a typed-out chat. **Versus** makes them vote between two games; **Settle it** throws cowries to pick tonight's game.
+- Content lives in `data.js`, the boards in `toys.js`, the page in `app.js`.
 
 ## 🖼️ Itihasa: Painted Epics and Samvada
 Static pages under `public/epics/` (open `/epics/index.html` and `/epics/podcast.html`), written in plain JavaScript with no libraries.
