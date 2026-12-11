@@ -19,10 +19,10 @@ export default function Home() {
             🎲<span className="badge new">NEW</span>
           </div>
           <div className="card-body">
-            <h2>Chaal: India's board games, with opinions</h2>
-            <p>Fifteen games from <b>Pachisi and Pallanguzhi to Carrom and Catan</b>, every one playable. Explore by mood thali, by railway station or by family drama tolerance, and let a panel of very opinionated critics argue about each one.</p>
+            <h2>Chaal: the board games India plays, with opinions</h2>
+            <p>Thirty-five games, from <b>Pachisi and Carrom to Chai Garam, SHASN, Sequence, Dixit and Secret Hitler</b>, every one playable. Explore by mood thali, by railway station or by family drama tolerance, and let a panel of very opinionated critics argue about each one.</p>
             <ul className="facts">
-              <li>🍛 9 humour categories</li>
+              <li>🍛 11 humour categories</li>
               <li>🚉 5 regions</li>
               <li>⚔️ game-vs-game votes</li>
             </ul>

@@ -494,5 +494,7 @@ window.TOYS = (function () {
   }
 
   const TOYS = { moksha: moksha(), ludo: ludo(), pachisi: pachisi(), carrom: carrom(), pallanguzhi: pallanguzhi(), aadupuli: aadupuli(), chaturanga: chaturanga(), chess: chess(), navakankari: navakankari(), chowka: chowka(), ganjifa: ganjifa(), business: business(), scrabble: scrabble(), catan: catan(), codenames: codenames() };
+  // shared with toys2.js and toys3.js, which add the modern shelf
+  Object.defineProperty(TOYS, '_h', { value: { TAU, C, PC, NAMES, FONT, ri, pick, ease, shuffle, rr, circ, line, txt, wrap, token, wood, die, cross, star, panel } });
   window.TOYS = TOYS; return TOYS;
 })();

@@ -7,7 +7,8 @@
   const sv = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
   const byId = Object.fromEntries(D.GAMES.map(g => [g.id, g])), CAT = Object.fromEntries(D.CATS.map(c => [c.id, c])), REG = Object.fromEntries(D.REGIONS.map(r => [r.id, r]));
-  const F = { cat: null, region: null, drama: 5 };
+  const F = { cat: null, region: null, drama: 5, shelf: null };
+  const SH = Object.fromEntries((D.SHELVES || []).map(x => [x.id, x]));
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (document.fonts && document.fonts.load) { document.fonts.load('700 20px "Chaal Deva"', 'रा'); document.fonts.load('700 20px "Baloo 2"', 'A'); }
 
@@ -19,7 +20,7 @@
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const L = live.find(l => l.cv === e.target); if (L) L.on = e.isIntersecting; }), { rootMargin: '100px' }) : null;
 
   // ---------- hero showcase ----------
-  const heroCv = $('#heroCanvas'), heroOrder = ['carrom', 'ludo', 'pallanguzhi', 'aadupuli', 'chaturanga', 'moksha', 'ganjifa', 'pachisi', 'navakankari', 'catan'];
+  const heroCv = $('#heroCanvas'), heroOrder = ['carrom', 'chaigaram', 'ludo', 'sequence', 'pallanguzhi', 'dixit', 'aadupuli', 'azul', 'chaturanga', 'shasn', 'moksha', 'rajamantri', 'ganjifa', 'jenga', 'pachisi', 'dobble', 'catan'].filter(id => T[id] && byId[id]);
   let heroI = 0, heroL = null, heroT = 0;
   function heroNext() { const id = heroOrder[heroI++ % heroOrder.length]; if (heroL) live.splice(live.indexOf(heroL), 1); heroL = addLive(heroCv, id, 1.1); heroL.on = true; heroT = 0; $('#heroNow').textContent = byId[id].name; $('#heroNow').onclick = () => openGame(id); }
 
@@ -35,15 +36,16 @@
     const make = (x, y, r, cat, label, emoji, n) => {
       const g = sv('g', { class: 'katori' + (F.cat === cat ? ' on' : ''), tabindex: 0, role: 'button', 'aria-pressed': F.cat === cat, 'aria-label': label + (n != null ? ', ' + n + ' games' : '') }, svg);
       sv('circle', { cx: x, cy: y + 5, r: r, fill: 'rgba(43,29,20,0.22)' }, g); sv('circle', { cx: x, cy: y, r: r, fill: 'url(#kat)', stroke: '#6e747d', 'stroke-width': 2.5 }, g); sv('circle', { class: 'fill', cx: x, cy: y, r: r - 9, fill: F.cat === cat ? 'url(#dal)' : '#e9ecef', stroke: 'rgba(0,0,0,0.12)' }, g);
-      const t = sv('text', { x: x, y: y - (label.length > 14 ? 14 : 8), 'text-anchor': 'middle', class: 'k-emoji' }, g); t.textContent = emoji;
+      const sm = r < 55, t = sv('text', { x: x, y: y - (label.length > 14 ? (sm ? 12 : 14) : 8), 'text-anchor': 'middle', class: 'k-emoji' + (sm ? ' sm' : '') }, g); t.textContent = emoji;
       const words = label.split(' '), lines = []; let ln = ''; words.forEach(w => { if ((ln + ' ' + w).trim().length > 11 && ln) { lines.push(ln); ln = w; } else ln = (ln + ' ' + w).trim(); }); lines.push(ln);
-      lines.slice(0, 3).forEach((l, i) => { const tt = sv('text', { x: x, y: y + 13 + i * 14, 'text-anchor': 'middle', class: 'k-label' }, g); tt.textContent = l; });
+      lines.slice(0, 3).forEach((l, i) => { const tt = sv('text', { x: x, y: y + (sm ? 9 + i * 12 : 13 + i * 14), 'text-anchor': 'middle', class: 'k-label' + (sm ? ' sm' : '') }, g); tt.textContent = l; });
       if (n != null) badges.push([x + r * 0.72, y - r * 0.72, n]);
       const act = () => { F.cat = F.cat === cat ? null : cat; buildThali(); apply(); };
       g.addEventListener('click', act); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(); } });
       g.addEventListener('mouseenter', () => showTip(cat)); g.addEventListener('focus', () => showTip(cat)); g.addEventListener('mouseleave', () => showTip(F.cat));
     };
-    D.CATS.forEach((c, i) => { const a = -Math.PI / 2 + i / D.CATS.length * Math.PI * 2; make(260 + Math.cos(a) * 168, 260 + Math.sin(a) * 168, 58, c.id, c.name, c.emoji, counts(c.id)); });
+    const many = D.CATS.length > 9, ringR = many ? 180 : 168, kr = many ? 48 : 58;
+    D.CATS.forEach((c, i) => { const a = -Math.PI / 2 + i / D.CATS.length * Math.PI * 2; make(260 + Math.cos(a) * ringR, 260 + Math.sin(a) * ringR, kr, c.id, c.name, c.emoji, counts(c.id)); });
     make(260, 260, 66, null, 'Sab kuch (everything)', '🍛', null); const bg = sv('g', { 'aria-hidden': 'true', 'pointer-events': 'none' }, svg); badges.forEach(q => { sv('circle', { cx: q[0], cy: q[1], r: 12, fill: '#d6402e', stroke: '#fff', 'stroke-width': 2 }, bg); const b = sv('text', { x: q[0], y: q[1] + 4, 'text-anchor': 'middle', class: 'k-badge' }, bg); b.textContent = q[2]; }); showTip(F.cat);
   }
   function showTip(cat) { const c = cat ? CAT[cat] : null; $('#thaliTip').innerHTML = c ? '<b>' + c.emoji + ' ' + esc(c.name) + '</b> ' + esc(c.line) : '<b>🍛 Sab kuch.</b> Every katori is a mood. Tap one to fill your plate.'; }
@@ -83,7 +85,7 @@
       const r = topRec(g), cr = D.CRITICS[r[0]], card = el('article', 'card');
       card.innerHTML = '<button class="card-open" aria-label="Open ' + esc(g.name) + '"><canvas aria-hidden="true"></canvas><span class="play-badge">▶ Play</span></button>' +
         '<div class="card-body"><div class="card-top"><h3>' + esc(g.name) + '</h3>' + (g.local ? '<span class="local">' + esc(g.local) + '</span>' : '') + '</div>' +
-        '<p class="aka">' + esc(g.aka) + '</p><div class="chips">' + g.regions.map(id => '<span class="sign">' + esc(REG[id].en) + '</span>').join('') + g.cats.map(id => '<span class="cat" title="' + esc(CAT[id].name) + '">' + CAT[id].emoji + '</span>').join('') + '</div>' +
+        '<p class="aka">' + esc(g.aka) + '</p><div class="chips">' + (SH[g.shelf] ? '<span class="shelf-tag s-' + g.shelf + '">' + esc(SH[g.shelf].name) + '</span>' : '') + g.regions.map(id => '<span class="sign">' + esc(REG[id].en) + '</span>').join('') + g.cats.map(id => '<span class="cat" title="' + esc(CAT[id].name) + '">' + CAT[id].emoji + '</span>').join('') + '</div>' +
         '<div class="meters"><span title="Friendship damage">' + stars(g.stats.damage, '💔') + '</span><span title="Nani advantage">' + stars(g.stats.nani, '👵') + '</span></div>' +
         '<p class="pick"><span class="av" style="background:' + cr.color + '">' + cr.emoji + '</span><span><b>' + esc(cr.name) + ' ' + r[1] + '/10</b> ' + esc(r[2]) + '</span></p></div>';
       card.querySelector('.card-open').addEventListener('click', () => openGame(g.id)); card.querySelector('.pick').addEventListener('click', () => openGame(g.id));
@@ -93,10 +95,17 @@
   }
   const EMPTY = ['No game is this specific. Try fewer opinions.', 'Even Sharma Uncle could not find a game that fits. Loosen a filter.', 'Zero matches. Nani suggests you simply talk to each other.'];
   function apply() {
-    let n = 0; D.GAMES.forEach(g => { const ok = (!F.cat || g.cats.includes(F.cat)) && (!F.region || g.regions.includes(F.region)) && g.stats.damage <= F.drama; cards[g.id].el.classList.toggle('hide', !ok); if (ok) n++; });
-    const parts = []; if (F.cat) parts.push(CAT[F.cat].emoji + ' ' + CAT[F.cat].name); if (F.region) parts.push('🚉 ' + REG[F.region].en); if (F.drama < 5) parts.push('drama up to "' + D.DRAMA[F.drama] + '"');
+    let n = 0; D.GAMES.forEach(g => { const ok = (!F.shelf || g.shelf === F.shelf) && (!F.cat || g.cats.includes(F.cat)) && (!F.region || g.regions.includes(F.region)) && g.stats.damage <= F.drama; cards[g.id].el.classList.toggle('hide', !ok); if (ok) n++; });
+    const parts = []; if (F.shelf) parts.push('📚 ' + SH[F.shelf].name); if (F.cat) parts.push(CAT[F.cat].emoji + ' ' + CAT[F.cat].name); if (F.region) parts.push('🚉 ' + REG[F.region].en); if (F.drama < 5) parts.push('drama up to "' + D.DRAMA[F.drama] + '"');
     $('#filterText').innerHTML = n ? '<b>' + n + ' game' + (n > 1 ? 's' : '') + '</b> ' + (parts.length ? 'for ' + esc(parts.join(' · ')) : 'on the menu') + '. ' + esc(n > 8 ? 'Nani is pleased.' : n > 3 ? 'A tidy shortlist.' : 'Slim pickings, strong opinions.') : esc(pick(EMPTY));
     $('#clear').hidden = !parts.length; $('#empty').hidden = n > 0;
+  }
+  function buildShelves() {
+    const bar = $('#shelves'); if (!bar || !D.SHELVES) return; bar.innerHTML = '';
+    [{ id: null, name: 'Whole cupboard', line: 'Every game we have' }].concat(D.SHELVES).forEach(sh => {
+      const n = D.GAMES.filter(g => !sh.id || g.shelf === sh.id).length, b = el('button', 'shelf-btn' + (F.shelf === sh.id ? ' on' : ''), '<b>' + esc(sh.name) + ' <span class="n">' + n + '</span></b><small>' + esc(sh.line) + '</small>');
+      b.setAttribute('aria-pressed', F.shelf === sh.id); b.addEventListener('click', () => { F.shelf = sh.id; buildShelves(); apply(); }); bar.appendChild(b);
+    });
   }
   function buildDrama() { const r = $('#drama'), lab = $('#dramaLabel'); const set = () => { F.drama = +r.value; lab.textContent = D.DRAMA[F.drama]; r.setAttribute('aria-valuetext', D.DRAMA[F.drama]); apply(); }; r.addEventListener('input', set); set(); }
 
@@ -109,7 +118,7 @@
     const act = $('#mActions'); act.innerHTML = ''; (toy.actions || []).forEach(a => { const b = el('button', 'btn', esc(a.label)); b.addEventListener('click', () => a.fn(room.S)); act.appendChild(b); });
     $('#mRecs').innerHTML = g.recs.map(r => { const c = D.CRITICS[r[0]]; return '<div class="rec"><span class="av" style="background:' + c.color + '">' + c.emoji + '</span><div><b>' + esc(c.name) + '</b> <span class="score">' + r[1] + '/10</span><p>' + esc(r[2]) + '</p></div></div>'; }).join('');
     $('#mStats').innerHTML = D.STATS.map(s => '<div class="stat"><span>' + s[2] + ' ' + esc(s[1]) + '</span><span class="bar"><i style="width:' + g.stats[s[0]] * 20 + '%"></i></span></div>').join('');
-    $('#mFacts').innerHTML = g.facts.map(f => '<li>' + esc(f) + '</li>').join('');
+    $('#mFacts').innerHTML = g.facts.map(f => '<li>' + esc(f) + '</li>').join('') + (g.src && g.src.length ? '<li class="src">Sources: ' + g.src.map(u => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a>').join(', ') + '</li>' : '');
     $('#mCats').innerHTML = g.cats.map(c => '<span class="tag">' + CAT[c].emoji + ' ' + esc(CAT[c].name) + '</span>').join('');
     if (modal.showModal) modal.showModal(); else modal.setAttribute('open', ''); document.body.classList.add('locked');
     requestAnimationFrame(() => { sizeCanvas(big); paint(big, toy, S); }); runBanter();
@@ -138,7 +147,7 @@
     pinky: g => g.stats.damage * 2 + (g.cats.includes('enders') ? 3 : 0),
     bunty: g => (g.cats.includes('hostel') ? 4 : 0) + (g.cats.includes('berth') ? 2 : 0) + g.stats.chai - (g.mins > 90 ? 3 : 0),
     iyer: g => (g.cats.includes('royal') ? 4 : 0) + (g.cats.includes('brain') ? 2 : 0) + (g.regions.includes('everywhere') ? 0 : 1),
-    dev: g => (g.cats.includes('brain') ? 3 : 0) + g.stats.rules * 0.5 + (g.players[1] >= 4 ? 1 : 0) + (['business', 'catan', 'chess'].includes(g.id) ? 3 : 0)
+    dev: g => (g.cats.includes('brain') ? 3 : 0) + g.stats.rules * 0.5 + (g.players[1] >= 4 ? 1 : 0) + (['business', 'catan', 'chess', 'splendor', 'chaigaram', 'shasn'].includes(g.id) ? 3 : 0)
   };
   const SAY = {
     nani: (w, l) => w + '. I can beat all of you at it without my glasses.', sharma: (w, l) => w + ', on a technicality. ' + l + ' has a loophole I will not discuss.',
@@ -192,8 +201,8 @@
     requestAnimationFrame(frame);
   }
 
-  buildThali(); buildRail(); trainAt = trainTo = stops[2]; placeTrain(); buildGrid(); buildDrama(); buildVersus(); buildSettle(); buildPanel(); heroNext(); apply();
-  $('#clear').addEventListener('click', () => { F.cat = null; F.region = null; $('#drama').value = 5; $('#drama').dispatchEvent(new Event('input')); buildThali(); buildRail(); apply(); });
+  buildThali(); buildRail(); trainAt = trainTo = stops[2]; placeTrain(); buildGrid(); buildShelves(); buildDrama(); buildVersus(); buildSettle(); buildPanel(); heroNext(); apply();
+  $('#clear').addEventListener('click', () => { F.cat = null; F.region = null; F.shelf = null; buildShelves(); $('#drama').value = 5; $('#drama').dispatchEvent(new Event('input')); buildThali(); buildRail(); apply(); });
   $('#surprise').addEventListener('click', () => openGame(pick(D.GAMES).id));
   window.addEventListener('resize', () => { live.forEach(l => sizeCanvas(l.cv)); if (room) sizeCanvas(big); });
   const m = location.hash.match(/game=(\w+)/); if (m && byId[m[1]]) openGame(m[1]);

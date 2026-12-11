@@ -157,3 +157,19 @@ dialog#modal::backdrop { background: rgba(43,29,20,.55); }
   *, *::before, *::after { animation-duration: .01ms !important; transition: none !important; scroll-behavior: auto !important; }
   .vote, .verdict { opacity: 1; }
 }
+
+/* shelves (modern collection) */
+.shelf-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.shelf-head h2 { margin: 0; }
+.shelfbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.shelf-btn { font: inherit; text-align: left; cursor: pointer; background: var(--card); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 14px; padding: 6px 12px; box-shadow: 3px 3px 0 var(--ink); display: flex; flex-direction: column; line-height: 1.2; transition: transform .1s; }
+.shelf-btn:hover { transform: translate(-1px, -1px); }
+.shelf-btn.on { background: var(--turmeric, #f2b630); }
+.shelf-btn small { font-size: 12px; opacity: .75; font-weight: 600; }
+.shelf-btn .n { display: inline-block; min-width: 1.6em; text-align: center; font-size: 12px; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 0 6px; margin-left: 4px; }
+.shelf-tag { font-size: 11px; font-weight: 800; border: 2px solid var(--ink); border-radius: 999px; padding: 0 8px; background: #fff4dc; }
+.shelf-tag.s-india { background: #ffd9b0; } .shelf-tag.s-world { background: #d7e6ff; } .shelf-tag.s-heritage { background: #e8f2d4; }
+.k-emoji.sm { font-size: 20px; } .k-label.sm { font-size: 11px; }
+.m-facts li.src { font-size: 13px; opacity: .85; list-style: none; margin-left: -20px; }
+@media (max-width: 560px) { .shelf-btn small { display: none; } }
+[hidden] { display: none !important; }

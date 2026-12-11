@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chaal: India's Board Games, With Opinions</title>
-<meta name="description" content="Explore India's board games by mood, by railway station and by how much family drama you can handle. Every game is playable, and a panel of very opinionated critics argues about each one.">
+<title>Chaal: Board Games India Plays, With Opinions</title>
+<meta name="description" content="Explore the board games India plays, from Pachisi to Chai Garam and SHASN, by mood, by railway station and by how much family drama you can handle. Every game is playable, and a panel of very opinionated critics argues about each one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
@@ -20,9 +20,9 @@
 <main>
 <section class="hero" id="top">
   <div class="hero-text">
-    <p class="kicker">India's board games, ranked by people who take them far too seriously</p>
+    <p class="kicker">The board games India plays, ranked by people who take them far too seriously</p>
     <h1>Every game your family has ever fought over, in one place.</h1>
-    <p class="lede">Fifteen games from Pachisi to Catan, every one playable right here. Find them by mood, by railway station, or by how much drama your family can handle. Then let the panel argue.</p>
+    <p class="lede">Thirty-five games, from Pachisi and Raja Mantri Chor Sipahi to Chai Garam, SHASN, Sequence, Dixit and Secret Hitler, and every one is playable right here. Find them by mood, by railway station, or by how much drama your family can handle. Then let the panel argue.</p>
     <div class="cta"><a class="btn big" href="#moods">Fill your thali</a><button class="btn big ghost" id="surprise">Surprise me</button></div>
   </div>
   <figure class="hero-board">
@@ -57,7 +57,8 @@
   <div class="filterbar"><p id="filterText" aria-live="polite"></p><button class="btn small ghost" id="clear" hidden>Clear filters</button></div>
 </section>
 
-<section id="games" aria-label="Games">
+<section id="games" aria-labelledby="gamesH">
+  <div class="shelf-head"><h2 id="gamesH">The games cupboard</h2><div class="shelfbar" id="shelves" role="group" aria-label="Pick a shelf"></div></div>
   <div class="grid" id="grid"></div>
   <p id="empty" class="empty" hidden>🙈 Nothing on the plate. Loosen a filter, or call Nani.</p>
 </section>
@@ -103,7 +104,7 @@
 
 <footer>
   <p>All six critics are invented. Any resemblance to your actual relatives is your family's problem.</p>
-  <p>Every board on this page is drawn and played in plain JavaScript. History notes are kept short; where historians still argue, we say so.</p>
+  <p>Every board on this page is drawn and played in plain JavaScript. The modern games are small homages with our own art and simplified rules, not the publishers' versions: buy the real boxes. Names belong to their owners.</p>
 </footer>
 
 <dialog id="modal" aria-labelledby="mName">
@@ -129,7 +130,10 @@
 </dialog>
 
 <script src="data.js"></script>
+<script src="data2.js"></script>
 <script src="toys.js"></script>
+<script src="toys2.js"></script>
+<script src="toys3.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -12,9 +12,11 @@ Celebrate India's festivals in a LEGO-style 3D world. The home page has a card f
 ## 🎲 Chaal: India's board games, with opinions
 A standalone static page at `public/chaal/` (open `/chaal/index.html`), plain HTML, CSS and JavaScript with no libraries.
 - **15 games, each playable on its own canvas:** Moksha Patam (snakes and ladders), Ludo, Pachisi, Carrom (flick physics), Pallanguzhi (sowing), Aadu Puli Attam (you are the goats), Chaturanga, a chess knight's tour, Navakankari, Chowka Bhara, Ganjifa, Business, Scrabble (Indian loanwords), Catan and Codenames.
-- **Ways to explore:** a mood thali of nine humour categories, a railway line whose station signboards filter by region, and a family-drama-tolerance slider.
+- **The modern shelf, 20 more games:** Never Have I Ever, Chai Garam, SHASN, Sequence, Dixit, Secret Hitler, Exploding Kittens, Coup, Splendor, Ticket to Ride (a simplified rail map of our own), Azul, UNO, Jenga, Taboo, Pictionary (draw with your mouse or finger), Dobble, Mafia, Raja Mantri Chor Sipahi, Bluff and Wavelength. Each is a small playable homage with simplified rules and original art, not the publisher's game. Facts for the named titles link their sources in the game room.
+- **Shelves:** Heritage, Made in India, and Imported, now family.
+- **Ways to explore:** a mood thali of eleven humour categories, a railway line whose station signboards filter by region, and a family-drama-tolerance slider.
 - **The panel:** six invented critics (Nani, Sharma Uncle, Pinky Didi, Bunty Bhai, Professor Iyer, Disrupt Dev) rate every game and argue in a typed-out chat. **Versus** makes them vote between two games; **Settle it** throws cowries to pick tonight's game.
-- Content lives in `data.js`, the boards in `toys.js`, the page in `app.js`.
+- Content lives in `data.js` and `data2.js`, the boards in `toys.js`, `toys2.js` and `toys3.js`, the page in `app.js`.
 
 ## 🖼️ Itihasa: Painted Epics and Samvada
 Static pages under `public/epics/` (open `/epics/index.html` and `/epics/podcast.html`), written in plain JavaScript with no libraries.
