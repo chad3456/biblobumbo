@@ -20,7 +20,7 @@ export default function Home() {
           </div>
           <div className="card-body">
             <h2>Chaal: the board games India plays, with opinions</h2>
-            <p>Thirty-six games, from <b>Pachisi and Carrom to Chai Garam, SHASN, Cards vs Sanskaar, Sequence, Dixit and Secret Hitler</b>, every one playable. Explore by mood thali, by railway station or by family drama tolerance, and let a panel of very opinionated critics argue about each one.</p>
+            <p>Thirty-seven games, from <b>Pachisi and Carrom to Chai Garam, SHASN, Cards vs Sanskaar, Sequence, Dixit and Secret Hitler</b>, every one playable. Explore by mood thali, by railway station or by family drama tolerance, and let a panel of very opinionated critics argue about each one.</p>
             <ul className="facts">
               <li>🍛 11 humour categories</li>
               <li>🚉 5 regions</li>
