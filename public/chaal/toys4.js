@@ -28,7 +28,14 @@
       white: ['Crippling EMI debt', 'A slow, dignified decline', 'Existential dread, with chai', 'My plants, all dead', 'The heat death of the universe', 'A 70-hour week with "flexible hours"', 'Mutual funds, subject to market risks', 'My last remaining brain cell', 'A haunted PG room', 'An unpaid internship "for exposure"', 'The void, on easy EMI', 'A funeral buffet with paneer', 'Inflation', 'Bengaluru traffic, for eternity', 'Realising I have become my father', 'Back pain at 26', 'A ghost who also wants rent', 'A prepaid plan that outlives me', 'AQI 999', 'Appraisal: "meets expectations"', 'A LinkedIn post about my own layoff', 'Mosquitoes, the true rulers', 'Ignoring a mole for three years', 'Insurance that covers nothing', 'Groundhog Monday', 'Maggi eaten over the sink', 'Being "a fighter" in the group chat', 'A "meeting cancelled" email'],
       quips: ['We laughed. Then we felt things.', 'Therapy bill attached. Point.', 'Dark, accurate and tax-deductible.', 'Nani lit a diya for you.', 'This card needs a content warning. Winner.', 'Too real. Point. Drink some water.'] }
   };
+  const TALK = {
+    pre: ['I have THE card for this. Sit down, everyone.', 'Nobody look at my hand. I am not proud of it.', 'Judge, remember who lent you chai money.', 'My card is so good it should be illegal.', 'I am playing this for the culture.', 'Whatever I play, I want it on record that I am a good person.'],
+    read: ['Read it slower. Let it breathe.', 'Whose card is that? Blink twice.', 'I am not laughing. I am coughing. Loudly.', 'Somebody call their mother.', 'Okay, that one is mine. Do not look at me.', 'This round is going to end friendships.'],
+    lose: ['Rigged. The judge has a type.', 'My card was art and you know it.', 'Fine. I will remember this at the next wedding.', 'Respectfully, your sense of humour needs a tuition teacher.', 'I am filing an appeal with Nani.', 'That judge laughs at anything shiny.'],
+    gloat: ['Thank you, thank you. Autographs later.', 'Put it on my tombstone.', 'Talent. Pure, uncut talent.', 'Bow down, peasants.']
+  };
   function make(ED, o) {
+  const T = Object.assign({}, TALK, o.talk || {}), mouth = (S, not) => { const ps = [1, 2, 3].filter(p => p !== S.judge && p !== not); return ps.length ? pick(ps) : 1; };
   const KEYS = Object.keys(ED), WHO = ['You', 'Pinky Didi', 'Bunty Bhai', 'Disrupt Dev', 'Rando Chachu'], COL = [C.red, '#c2459a', C.blue, '#7a4cc2', '#888'], WIN = 5;
   const ROAST = ['{w}\'s "{c}"? Respectfully, no.', '{w} played "{c}" and the room went quiet.', '"{c}"? {w}, we need to talk.', '{w}\'s card has been reported to Nani.', '"{c}" was a choice, {w}.'];
   const TAB = i => ({ x: 6 + i * 77, y: 4, w: 73, h: 26 }), HP = i => ({ x: 8 + i * 76.5, y: 288, w: 72, h: 100 });
@@ -50,26 +57,28 @@
   }
 
   const toy = {
-    init(S) { S.ed = S.ed || o.start; S.gate = ED[S.ed].age && !S.adult ? S.ed : null; S.bk = shuffle(ED[S.ed].black.slice()); S.wd = shuffle(ED[S.ed].white.slice()); S.hand = [0, 1, 2, 3].map(() => this.drawN(S, 5)); S.sc = [0, 0, 0, 0, 0]; S.judge = 1; S.over = 0; this.round(S); },
+    init(S) { S.ed = S.ed || o.start; S.gate = ED[S.ed].age && !S.adult ? S.ed : null; if (S.deckEd !== S.ed || !S.wd || !S.bk) { S.bk = shuffle(ED[S.ed].black.slice()); S.wd = shuffle(ED[S.ed].white.slice()); S.deckEd = S.ed; } S.hand = [0, 1, 2, 3].map(() => this.drawN(S, 5)); S.sc = [0, 0, 0, 0, 0]; S.judge = 1; S.over = 0; S.rounds = 0; this.round(S); },
     edition(S, k) { if (!ED[k]) return; if (ED[k].age && !S.adult) { S.gate = k; return; } S.gate = null; S.ed = k; this.init(S); S.msg = ED[k].icon + ' ' + ED[k].name + ' edition, shuffled. ' + S.msg; },
     drawN(S, n) { const out = []; for (let i = 0; i < n; i++) { if (!S.wd.length) S.wd = shuffle(ED[S.ed].white.slice()); out.push(S.wd.pop()); } return out; },
     round(S) {
-      if (!S.bk.length) S.bk = shuffle(ED[S.ed].black.slice()); S.black = S.bk.pop(); S.need = need(S.black); S.sel = []; S.played = []; S.win = -1; S.wait = 0; S.t = 0; S.ph = 'play'; S.quip = '';
+      if (!S.bk.length) S.bk = shuffle(ED[S.ed].black.slice()); S.black = S.bk.pop(); S.need = need(S.black); S.sel = []; S.played = []; S.win = -1; S.wait = 0; S.t = 0; S.ph = 'play'; S.quip = ''; if (S.rounds++) S.hand = [0, 1, 2, 3].map(() => this.drawN(S, 5)); const sp = mouth(S); S.talk = { p: sp, line: pick(T.pre) };
       const pk = S.need > 1 ? ' Pick ' + S.need + ', in order.' : '';
-      if (S.judge === 0) { this.botsPlay(S); S.ph = 'judge'; S.msg = 'You are the judge. Read them out loud, then tap the funniest. Be cruel.'; } else S.msg = WHO[S.judge] + ' is judging.' + (pk || ' Pick your funniest card.');
+      if (S.judge === 0) { this.botsPlay(S); S.ph = 'judge'; S.msg = 'You are the judge. Read them out loud, then tap the funniest. Be cruel.'; S.talk = { p: mouth(S), line: pick(T.read) }; } else S.msg = WHO[S.judge] + ' is judging.' + (pk || ' Pick your funniest card.');
     },
     botsPlay(S) {
-      for (let p = 1; p < 4; p++) if (p !== S.judge) { const ts = []; for (let k = 0; k < S.need; k++) ts.push(S.hand[p].splice(ri(S.hand[p].length), 1)[0]); S.played.push({ p: p, t: ts }); S.hand[p].push(...this.drawN(S, S.need)); }
+      for (let p = 1; p < 4; p++) if (p !== S.judge) { const ts = []; for (let k = 0; k < S.need; k++) ts.push(S.hand[p].splice(ri(S.hand[p].length), 1)[0]); S.played.push({ p: p, t: ts }); }
       if (S.rando) S.played.push({ p: 4, t: this.drawN(S, S.need) });
       shuffle(S.played);
     },
     choose(S, i) { if (S.ph !== 'play' || S.judge === 0 || S.gate) return; if (S.sel.includes(i)) { S.sel = S.sel.filter(k => k !== i); return; } S.sel.push(i); if (S.sel.length < S.need) { S.msg = 'Card ' + S.sel.length + ' of ' + S.need + ' chosen. Pick the next one.'; return; } this.submit(S); },
-    submit(S) { const ts = S.sel.map(i => S.hand[0][i]); S.hand[0] = S.hand[0].filter((x, i) => !S.sel.includes(i)); S.sel = []; S.played.push({ p: 0, t: ts }); S.hand[0].push(...this.drawN(S, ts.length)); this.botsPlay(S); S.ph = 'reveal'; S.wait = 1 + S.played.length * 0.55; S.msg = WHO[S.judge] + ' reads every answer out loud, with pauses for drama.'; },
+    submit(S) { const ts = S.sel.map(i => S.hand[0][i]); S.hand[0] = S.hand[0].filter((x, i) => !S.sel.includes(i)); S.sel = []; S.played.push({ p: 0, t: ts }); this.botsPlay(S); S.ph = 'reveal'; S.wait = 1 + S.played.length * 0.55; S.msg = WHO[S.judge] + ' reads every answer out loud, with pauses for drama.'; S.talk = { p: mouth(S), line: pick(T.read) }; },
     pick(S, k) {
       const w = S.played[k], E = ED[S.ed]; S.win = k; S.sc[w.p]++; S.ph = 'done'; S.wait = 4;
       const losers = S.played.filter((x, j) => j !== k), L = losers.length ? pick(losers) : null, nm = p => p === 0 ? 'You' : WHO[p].split(' ')[0];
       S.quip = w.p === 4 ? 'Rando Chachu wins. Everyone goes home in shame.' : pick(E.quips);
-      S.msg = (S.judge === 0 ? 'You picked ' : WHO[S.judge].split(' ')[0] + ' picked ') + (w.p === 0 ? 'yours' : nm(w.p) + '\'s') + '. ' + (L ? pick(ROAST).replace('{w}', nm(L.p)).replace('{c}', L.t.join(' / ')) : '');
+      S.msg = (S.judge === 0 ? 'You picked ' : WHO[S.judge].split(' ')[0] + ' picked ') + (w.p === 0 ? 'yours' : nm(w.p) + '\'s') + '. ' + (L ? pick(ROAST).replace('{w}', nm(L.p)).replace('{c}', L.t.join(' / ')).replace("You's", 'Your') : '');
+      if (L && L.p > 0 && L.p < 4 && Math.random() < 0.6) S.msg = (S.judge === 0 ? 'You picked ' : WHO[S.judge].split(' ')[0] + ' picked ') + (w.p === 0 ? 'yours' : nm(w.p) + '\'s') + '. ' + nm(L.p) + ': "' + pick(T.lose) + '"';
+      else if (w.p > 0 && w.p < 4 && Math.random() < 0.5) S.msg += ' ' + nm(w.p) + ': "' + pick(T.gloat) + '"';
       if (S.sc[w.p] >= WIN) { S.msg += ' ' + (w.p === 0 ? 'You win the deck!' : w.p === 4 ? 'A random card beat all of you. Reflect on that.' : WHO[w.p] + ' wins and will not shut up about it.'); S.over = 4.5; }
     },
     update(S, dt) {
@@ -91,6 +100,7 @@
       const done = S.ph === 'done' && S.win >= 0; blackCard(c, 10, 38, 180, 132, done ? fill(S.black, S.played[S.win].t) : S.black, S.need, done);
       txt(c, 'Judge', 290, 48, 13, '#bbb'); token(c, 290, 82, 22, COL[S.judge]); txt(c, WHO[S.judge], 290, 120, 14, '#fff');
       if (S.rando) txt(c, '🎲 Rando Chachu is playing', 290, 142, 11, '#bbb');
+      if (!done && S.talk && !S.gate) { const tp = S.talk.p; rr(c, 200, 134, 186, 38, 10, 'rgba(255,255,255,0.12)', COL[tp], 1.5); wrap(c, WHO[tp].split(' ')[0] + ': “' + S.talk.line + '”', 293, 140, 176, 13, 10.5, '#fff'); }
       if (done && S.quip) { rr(c, 200, 134, 186, 38, 10, '#fff', '#111', 1.5); wrap(c, '“' + S.quip + '”', 293, 140, 176, 13, 11, '#111'); }
       const n = S.ph === 'play' && S.judge !== 0 ? 0 : S.played.length;
       for (let k = 0; k < n; k++) { const b = PP(k, S.played.length), up = S.ph === 'reveal' ? S.t > 0.5 + k * 0.55 : true; if (!up) { rr(c, b.x, b.y, b.w, b.h, 8, '#fff', '#111', 1.5); txt(c, '?', b.x + b.w / 2, b.y + b.h / 2, 24, '#ccc'); continue; } whiteCard(c, b, S.played[k].t, S.win === k, false, false, b.w < 110 || S.need > 1); if (S.ph === 'done') { rr(c, b.x + 4, b.y + b.h - 22, b.w - 8, 16, 5, S.win === k ? C.gold : '#eee'); txt(c, S.played[k].p === 0 ? 'you' : WHO[S.played[k].p].split(' ')[0], b.x + b.w / 2, b.y + b.h - 14, 10, '#111'); } }
@@ -101,12 +111,16 @@
       panel(c, { title: E.icon + ' ' + E.name, rows: rows, draw: (c, y) => wrap(c, 'Every card is a Chaal original. First to ' + WIN + ' black cards.', 496, y + 4, 172, 16, 12, '#6a5a4a'), msg: S.gate ? 'Age check first. Nani is not looking.' : S.msg });
     }
   };
-  toy.actions = [{ label: 'Play for me', fn(S) { toy.auto(S); } }].concat(KEYS.length < 2 ? [] : KEYS.map(k => ({ label: ED[k].icon + ' ' + ED[k].name, fn(S) { toy.edition(S, k); } })), [{ label: '🎲 House rule: Rando Chachu', fn(S) { S.rando = !S.rando; S.msg = S.rando ? 'Rando Chachu joins: a random card from the deck plays every round. If he wins, everyone goes home in shame.' : 'Rando Chachu has gone home.'; } }]);
+  toy.actions = [{ label: 'Play for me', fn(S) { toy.auto(S); } }, { label: '🔄 Swap my hand', fn(S) { if (S.gate || S.ph !== 'play' || S.judge === 0) return; S.sel = []; S.hand[0] = toy.drawN(S, 5); S.msg = 'Five fresh cards. ' + WHO[mouth(S)].split(' ')[0] + ': "Scared, are we?"'; } }].concat(KEYS.length < 2 ? [] : KEYS.map(k => ({ label: ED[k].icon + ' ' + ED[k].name, fn(S) { toy.edition(S, k); } })), [{ label: '🎲 House rule: Rando Chachu', fn(S) { S.rando = !S.rando; S.msg = S.rando ? 'Rando Chachu joins: a random card from the deck plays every round. If he wins, everyone goes home in shame.' : 'Rando Chachu has gone home.'; } }]);
   return toy;
   }
   TOYS.bakwaas = make(ED, { start: 'family', brand: 'Bakwaas Cards' });
   const M = window.MORALITY;
   if (M) TOYS.morality = make({ morality: { name: 'Against Morality', icon: '⚖️', col: '#111', ink: '#fff', age: 1, black: M.black, white: M.white, quips: M.quips,
     gateText: 'Serious questions, filthy answers. Crude, rude and strictly for grown-ups.' } },
-    { start: 'morality', brand: 'Against Morality', sub: M.black.length + ' black · ' + M.white.length + ' white · 18+', refuse: 'Fair. Come back at 18. Cards vs Sanskaar is right there for now.' });
+    { start: 'morality', brand: 'Against Morality', talk: {
+      pre: ['I have a card that will get me banned from Diwali.', 'Nobody tell my mother what I am about to play.', 'This card is between me, the judge and my therapist.', 'Judge, I know what is in your browser history.', 'I am going straight to hell and I am taking the points.', 'My card is so filthy it needs a bath.'],
+      read: ['Who wrote that? Show yourself, coward.', 'I need holy water. Immediately.', 'That one is going in the family group chat.', 'I am not laughing, I am having a spiritual crisis.', 'Somebody hold Nani, she is reading over my shoulder.', 'Whoever played that, I want your number. For my lawyer.'],
+      lose: ['Rigged. The judge only likes sex jokes.', 'My card had layers. Like an onion. Or a divorce.', 'I played philosophy. You picked a fart.', 'I am leaving this family.', 'The judge has the humour of a government office.', 'Fine. I am telling everyone what you did in Goa.'],
+      gloat: ['Morally bankrupt, emotionally rich.', 'I would like to thank my lack of shame.', 'My parents will never know. Probably.', 'Put it on my tombstone, in gold.'] }, sub: M.black.length + ' black · ' + M.white.length + ' white · 18+', refuse: 'Fair. Come back at 18. Cards vs Sanskaar is right there for now.' });
 })();
