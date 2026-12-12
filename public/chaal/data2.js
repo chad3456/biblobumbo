@@ -116,6 +116,12 @@
       hint: 'A critic gives a clue on a spectrum. Click the dial where you think it lands, then reveal the target.',
       facts: ['Designed by Wolfgang Warsch, Alex Hague and Justin Vickers, and released in 2019.', 'One player sees a hidden target on a spectrum and gives a clue; the team turns the dial to find it.', 'It is the best way to learn that your family disagrees about the spiciness of everything.'],
       recs: [['iyer', 8, 'An instrument for measuring disagreement. Very scientific.'], ['bunty', 9, 'Where does "Maggi at 3 AM" go on "unhealthy to healthy"? Discuss.'], ['nani', 7, 'I put the dial where I want. Then I explain why I am right.']],
-      banter: [['bunty', 'Spectrum: not spicy to very spicy. Clue: Nani\'s "not spicy" pickle.'], ['nani', 'It is not spicy.'], ['pinky', 'I cried, Nani.'], ['nani', 'You cry at onions.']] })
+      banter: [['bunty', 'Spectrum: not spicy to very spicy. Clue: Nani\'s "not spicy" pickle.'], ['nani', 'It is not spicy.'], ['pinky', 'I cried, Nani.'], ['nani', 'You cry at onions.']] }),
+    N({ id: 'sanskaar', shelf: 'india', name: 'Cards vs Sanskaar', local: 'कार्ड्स vs संस्कार', aka: 'the Indian edition of the fill-in-the-blank party game', cats: ['hostel', 'enders', 'quick', 'sangeet'], players: [4, 10], mins: 30, stats: { damage: 4, nani: 0, chai: 2, rules: 1 },
+      hint: 'A family-safe homage with our own cards: pick the funniest answer for the black card. A judge picks a winner each round, and the judge changes every round. First to five black cards wins.',
+      facts: ['India\'s best-known take on the Cards Against Humanity format: black prompt cards, white answer cards and a rotating judge.', 'It began in 2018 as a prank by the Mumbai studio Smarter Than a Waffle and was later crowdfunded into a real deck for adults, 18+.', 'The real cards take on politics, Bollywood and "sanskaar". The deck on this page is ours, and Nani-approved.'],
+      src: ['https://www.vice.com/en_in/article/pa5agm/cards-vs-sanskaar-takes-on-bhakts-bollywood-and-bros', 'https://homegrown.co.in/homegrown-explore/cards-against-humanity-gets-a-not-so-sanskaari-twist', 'https://www.amazon.com/Cards-Sanskaar-Party-Nation-Wants/dp/B07R84N4HD'],
+      recs: [['bunty', 10, 'Hostel night, four people, one deck, zero shame.'], ['pinky', 9, 'The judge rotates, so revenge is always one round away.'], ['nani', 1, 'I read one card. I have returned to my room.']],
+      banter: [['pinky', 'Black card: "Nani\'s secret ingredient is ____."'], ['bunty', 'I play "Ghee. Lots of ghee."'], ['dev', 'I play "LinkedIn influencer energy".'], ['nani', 'Bunty wins. It is ghee. It has always been ghee.'], ['dev', 'I would like to appeal.'], ['sharma', 'There is no appeals process. I checked.']] })
   );
 })();

@@ -386,5 +386,51 @@
     };
   }
 
-  Object.assign(TOYS, { azul: azul(), uno: uno(), jenga: jenga(), taboo: taboo(), pictionary: pictionary(), dobble: dobble(), mafia: mafia(), rajamantri: rajamantri(), bluff: bluff(), wavelength: wavelength() });
+  // ---------- Cards vs Sanskaar (family-safe homage, our own deck) ----------
+  function sanskaar() {
+    const BLACK = ['Sharma ji\'s son got into IIT. My parents responded with ____.', 'The real reason the wedding started three hours late: ____.', 'Breaking news: Bengaluru traffic finally cleared by ____.', 'Nani\'s secret ingredient is ____.', 'The family WhatsApp group went silent because of ____.', 'My startup is basically Uber, but for ____.', 'What ruined Diwali this year? ____.', 'Next season, reality-show contestants must survive ____.', 'My resume says "team player". My team says ____.', 'The aunty at the sangeet would not stop asking about ____.', 'Dad\'s solution to every problem: ____.', 'Indian Standard Time, explained: ____.'];
+    const WHITE = ['A 45-minute voice note', 'Mummy\'s chappal', 'An uncle explaining the economy', 'Good-morning flowers', 'A surprise visit from the in-laws', 'Unlimited pani puri', 'The neighbours\' Wi-Fi password', 'Board exam results', 'A Tupperware that was never returned', 'Astrology-based career advice', 'LinkedIn influencer energy', 'Monsoon potholes', 'A holiday nobody knew about', 'Ghee. Lots of ghee.', 'Dad\'s "one small story"', 'A last-over cricket finish', 'Sharma ji\'s son', 'Free samples at the mall', 'The TV remote in a plastic cover', 'Fifty missed calls from Mummy', 'Bargaining with an online store', '"Shaadi kab?"', 'Leftover biryani', 'A 6 AM yoga WhatsApp group', 'Turning it off and on again', 'An auto that refuses to go'];
+    const WHO = ['You', 'Pinky Didi', 'Bunty Bhai', 'Disrupt Dev'], COL = [C.red, '#c2459a', C.blue, '#7a4cc2'], WIN = 5;
+    const HP = i => ({ x: 8 + i * 76.5, y: 284, w: 72, h: 104 }), PP = i => ({ x: 8 + i * 128, y: 172, w: 120, h: 100 });
+    function white(c, b, t, sel, dim, lift) { const y = b.y - (lift ? 8 : 0); rr(c, b.x, y + 3, b.w, b.h, 8, 'rgba(0,0,0,0.25)'); rr(c, b.x, y, b.w, b.h, 8, dim ? '#e6dfd2' : '#fffdf8', sel ? C.gold : C.ink, sel ? 4 : 2); wrap(c, t, b.x + b.w / 2, y + 8, b.w - 12, 14, b.w > 100 ? 13 : 11, dim ? '#9a8f80' : C.ink); }
+    return {
+      init(S) { S.bk = shuffle(BLACK.slice()); S.wd = shuffle(WHITE.slice()); S.hand = [0, 1, 2, 3].map(() => this.drawN(S, 5)); S.sc = [0, 0, 0, 0]; S.judge = 1; S.r = 0; S.over = 0; this.round(S); },
+      drawN(S, n) { const out = []; for (let i = 0; i < n; i++) { if (!S.wd.length) S.wd = shuffle(WHITE.slice()); out.push(S.wd.pop()); } return out; },
+      round(S) {
+        if (!S.bk.length) S.bk = shuffle(BLACK.slice()); S.black = S.bk.pop(); S.played = []; S.win = -1; S.wait = 0; S.ph = 'play'; S.t = 0;
+        if (S.judge === 0) { this.botsPlay(S); S.ph = 'judge'; S.msg = 'You are the judge. Tap the funniest answer.'; }
+        else S.msg = WHO[S.judge] + ' is judging. Pick your funniest answer from your hand.';
+      },
+      botsPlay(S) { for (let p = 1; p < 4; p++) if (p !== S.judge) { const i = ri(S.hand[p].length); S.played.push({ p: p, t: S.hand[p].splice(i, 1)[0] }); S.hand[p].push(...this.drawN(S, 1)); } shuffle(S.played); },
+      play(S, i) { if (S.ph !== 'play' || S.judge === 0) return; S.played.push({ p: 0, t: S.hand[0].splice(i, 1)[0] }); S.hand[0].push(...this.drawN(S, 1)); this.botsPlay(S); S.ph = 'reveal'; S.wait = 2; S.msg = WHO[S.judge] + ' reads every answer out loud, slowly, for drama.'; },
+      pick(S, k) {
+        const w = S.played[k]; S.win = k; S.sc[w.p]++; S.ph = 'done'; S.wait = 3;
+        S.msg = (S.judge === 0 ? 'You picked' : WHO[S.judge] + ' picked') + ' "' + w.t + '", played by ' + (w.p === 0 ? 'you' : WHO[w.p]) + '.';
+        if (S.sc[w.p] >= WIN) { S.msg += ' ' + (w.p === 0 ? 'You win the deck! Nani pretends not to have heard.' : WHO[w.p] + ' wins and will not stop talking about it.'); S.over = 4; }
+      },
+      update(S, dt) {
+        S.t += dt; if (S.over) { S.over -= dt; if (S.over <= 0) this.init(S); return; }
+        if (S.wait > 0) { S.wait -= dt; if (S.wait <= 0) { if (S.ph === 'reveal') this.pick(S, ri(S.played.length)); else if (S.ph === 'done') { S.judge = (S.judge + 1) % 4; S.r++; this.round(S); } } }
+      },
+      click(S, x, y) {
+        if (S.ph === 'play' && S.judge !== 0) { for (let i = 0; i < 5; i++) if (hit([HP(i)], x, y)) return this.play(S, i); }
+        else if (S.ph === 'judge') { for (let k = 0; k < S.played.length; k++) if (hit([PP(k)], x, y)) return this.pick(S, k); }
+        else if (S.ph === 'done') S.wait = Math.min(S.wait, 0.01);
+      },
+      auto(S) { if (S.ph === 'play' && S.judge !== 0) this.play(S, ri(5)); else if (S.ph === 'judge') this.pick(S, ri(S.played.length)); },
+      actions: [{ label: 'Play a random card', fn(S) { TOYS.sanskaar.auto(S); } }, { label: 'New game', fn(S) { TOYS.sanskaar.init(S); } }],
+      draw(c, S) {
+        bg(c, '#2a2320');
+        rr(c, 10, 13, 180, 150, 10, '#111', '#f2e2c4', 2); wrap(c, S.black, 100, 24, 156, 19, 15, '#fff'); txt(c, 'Cards vs Sanskaar · homage', 100, 150, 9, '#8a7d6a');
+        txt(c, 'Judge', 288, 30, 13, '#cbb89a'); token(c, 288, 64, 22, COL[S.judge]); txt(c, WHO[S.judge], 288, 102, 14, '#fff'); txt(c, '⚖️', 318, 50, 18);
+        const n = S.ph === 'play' && S.judge !== 0 ? 0 : S.played.length;
+        for (let k = 0; k < n; k++) { const b = PP(k), up = S.ph === 'reveal' ? S.t > 0.5 + k * 0.45 : true; if (!up) { rr(c, b.x, b.y, b.w, b.h, 8, '#fffdf8', C.ink, 2); txt(c, 'Cards vs', b.x + b.w / 2, b.y + 40, 12, '#9a8f80'); txt(c, 'Sanskaar', b.x + b.w / 2, b.y + 56, 12, '#9a8f80'); continue; } white(c, b, S.played[k].t, S.win === k, false, false); if (S.ph === 'done') txt(c, S.played[k].p === 0 ? 'you' : WHO[S.played[k].p], b.x + b.w / 2, b.y + b.h - 10, 11, S.win === k ? C.red : '#8a7d6a'); }
+        if (S.ph === 'play' && S.judge !== 0) txt(c, 'Your hand ↓  tap one to play it', 196, 230, 14, '#f2e2c4');
+        S.hand[0].forEach((t, i) => white(c, HP(i), t, false, S.judge === 0 || S.ph !== 'play', S.ph === 'play' && S.judge !== 0));
+        panel(c, { title: 'Black cards won', rows: WHO.map((w, p) => ({ col: COL[p], label: w, val: S.sc[p], active: p === S.judge })), draw: (c, y) => wrap(c, 'Our own family-safe deck, not the real cards. First to ' + WIN + '.', 496, y + 4, 172, 16, 12, '#6a5a4a'), msg: S.msg });
+      }
+    };
+  }
+
+  Object.assign(TOYS, { azul: azul(), uno: uno(), jenga: jenga(), taboo: taboo(), pictionary: pictionary(), dobble: dobble(), mafia: mafia(), rajamantri: rajamantri(), bluff: bluff(), wavelength: wavelength(), sanskaar: sanskaar() });
 })();
