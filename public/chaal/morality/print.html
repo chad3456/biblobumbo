@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Against Morality: print and play</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink: #111; --paper: #fff; --muted: #666; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ece9e2; color: var(--ink); font: 15px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  header, .rules { max-width: 860px; margin: 0 auto; padding: 24px 16px 0; }
+  h1 { font-size: 34px; margin: 0 0 4px; letter-spacing: -0.5px; }
+  .tag { color: var(--muted); margin: 0 0 16px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  button { font: inherit; font-weight: 700; padding: 8px 14px; border-radius: 8px; border: 2px solid var(--ink); background: var(--paper); cursor: pointer; }
+  button.on { background: var(--ink); color: var(--paper); }
+  .rules { columns: 2 300px; column-gap: 32px; }
+  .rules h2 { font-size: 18px; margin: 12px 0 4px; break-after: avoid; }
+  .rules p, .rules li { margin: 0 0 8px; }
+  .gate { max-width: 860px; margin: 40px auto; padding: 24px 16px; text-align: center; }
+  .sheet { display: grid; grid-template-columns: repeat(auto-fill, 63mm); justify-content: center; gap: 0; padding: 24px 8px 48px; }
+  .card { width: 63mm; height: 88mm; padding: 6mm 5mm; border: 0.3mm dashed #aaa; position: relative; font-weight: 700; font-size: 13.5pt; line-height: 1.22; letter-spacing: -0.1px; overflow: hidden; break-inside: avoid; }
+  .card.b { background: var(--ink); color: var(--paper); border-color: #555; }
+  .card.w { background: var(--paper); color: var(--ink); }
+  .card.long { font-size: 11.5pt; }
+  .blank { display: inline-block; min-width: 18mm; border-bottom: 0.5mm solid currentColor; transform: translateY(-1mm); }
+  .foot { position: absolute; left: 5mm; right: 5mm; bottom: 5mm; display: flex; align-items: center; gap: 1.5mm; font-size: 6.5pt; }
+  .logo { width: 3mm; height: 4mm; border: 0.3mm solid currentColor; border-radius: 0.5mm; transform: rotate(-12deg); }
+  .pick { margin-left: auto; display: flex; align-items: center; gap: 1mm; font-size: 7pt; }
+  .pick b { display: inline-grid; place-items: center; width: 4.5mm; height: 4.5mm; border-radius: 50%; background: var(--paper); color: var(--ink); }
+  [hidden] { display: none !important; }
+  @media print {
+    body { background: #fff; }
+    header, .rules, .gate { display: none; }
+    .sheet { padding: 0; grid-template-columns: repeat(3, 63mm); }
+    .card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @page { size: A4; margin: 10mm 9mm; }
+  }
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <h1>Against Morality</h1>
+  <p class="tag">Serious questions, filthy answers. This deck is crude and strictly for adults.</p>
+  <div class="bar" style="justify-content:center"><button id="yes" class="on">I'm 18 or older</button><button id="no">Take me back</button></div>
+</div>
+<div id="main" hidden>
+<header>
+  <h1>Against Morality</h1>
+  <p class="tag">A Chaal original deck, made for printing. <span id="count"></span> Print on A4 with background graphics switched on, cut along the dashed lines, and keep it away from Nani.</p>
+  <div class="bar">
+    <button data-show="all" class="on">All cards</button>
+    <button data-show="b">Black only</button>
+    <button data-show="w">White only</button>
+    <button id="print">Print</button>
+  </div>
+</header>
+<section class="rules">
+  <h2>How to play</h2>
+  <p>Shuffle both piles. Everyone draws ten white cards. The youngest adult present is the first judge.</p>
+  <p>The judge turns over a black card and reads it out in their most serious voice. Everyone else passes the judge one white card, face down. The judge shuffles them, reads each finished sentence aloud, and picks the one that got the biggest laugh. That player keeps the black card as a point.</p>
+  <p>Refill to ten. The role of judge moves left. Play to five points, or until somebody's parents come home.</p>
+  <h2>PICK 2</h2>
+  <p>Some black cards say PICK 2. Play two white cards, in the order they should be read.</p>
+  <h2>House rules</h2>
+  <ul>
+    <li><b>Rando Chachu.</b> Each round, add one card from the top of the white pile. If Chachu wins, everyone should reflect.</li>
+    <li><b>Trade-in.</b> Once per game, pay a point to swap your whole hand.</li>
+    <li><b>Closing argument.</b> The judge may ask one player to defend their card for ten seconds.</li>
+  </ul>
+  <h2>The house line</h2>
+  <p>Punch up at godmen, bosses, politicians and yourselves. Never at children, or at anyone for who they are. Write your own blanks on spare cards, with the same rule.</p>
+</section>
+<main class="sheet" id="sheet"></main>
+</div>
+<script src="../morality-cards.js"></script>
+<script>
+(function () {
+  'use strict';
+  var M = window.MORALITY, sheet = document.getElementById('sheet');
+  var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+  function foot(n) {
+    return '<div class="foot"><span class="logo"></span>Against Morality' + (n > 1 ? '<span class="pick">PICK <b>' + n + '</b></span>' : '') + '</div>';
+  }
+  var html = M.black.map(function (b) {
+    var n = (b.match(/____/g) || []).length;
+    return '<div class="card b' + (b.length > 80 ? ' long' : '') + '">' + esc(b).replace(/____/g, '<span class="blank"></span>') + foot(n) + '</div>';
+  }).concat(M.white.map(function (w) {
+    return '<div class="card w' + (w.length > 60 ? ' long' : '') + '">' + esc(w) + foot(1) + '</div>';
+  }));
+  sheet.innerHTML = html.join('');
+  document.getElementById('count').textContent = M.black.length + ' black cards and ' + M.white.length + ' white cards.';
+  document.getElementById('yes').onclick = function () { document.getElementById('gate').hidden = true; document.getElementById('main').hidden = false; };
+  document.getElementById('no').onclick = function () { location.href = '../'; };
+  document.getElementById('print').onclick = function () { window.print(); };
+  document.querySelectorAll('[data-show]').forEach(function (btn) {
+    btn.onclick = function () {
+      var k = btn.getAttribute('data-show');
+      document.querySelectorAll('[data-show]').forEach(function (x) { x.classList.toggle('on', x === btn); });
+      sheet.querySelectorAll('.card').forEach(function (c) { c.hidden = k !== 'all' && !c.classList.contains(k); });
+    };
+  });
+})();
+</script>
+</body>
+</html>

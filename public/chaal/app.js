@@ -118,7 +118,7 @@
     const act = $('#mActions'); act.innerHTML = ''; (toy.actions || []).forEach(a => { const b = el('button', 'btn', esc(a.label)); b.addEventListener('click', () => a.fn(room.S)); act.appendChild(b); });
     $('#mRecs').innerHTML = g.recs.map(r => { const c = D.CRITICS[r[0]]; return '<div class="rec"><span class="av" style="background:' + c.color + '">' + c.emoji + '</span><div><b>' + esc(c.name) + '</b> <span class="score">' + r[1] + '/10</span><p>' + esc(r[2]) + '</p></div></div>'; }).join('');
     $('#mStats').innerHTML = D.STATS.map(s => '<div class="stat"><span>' + s[2] + ' ' + esc(s[1]) + '</span><span class="bar"><i style="width:' + g.stats[s[0]] * 20 + '%"></i></span></div>').join('');
-    $('#mFacts').innerHTML = g.facts.map(f => '<li>' + esc(f) + '</li>').join('') + (g.src && g.src.length ? '<li class="src">Sources: ' + g.src.map(u => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a>').join(', ') + '</li>' : '');
+    $('#mFacts').innerHTML = g.facts.map(f => '<li>' + esc(f) + '</li>').join('') + (g.src && g.src.length ? '<li class="src">Sources: ' + g.src.map(u => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(/^https?:/.test(u) ? u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] : 'print-and-play deck') + '</a>').join(', ') + '</li>' : '');
     $('#mCats').innerHTML = g.cats.map(c => '<span class="tag">' + CAT[c].emoji + ' ' + esc(CAT[c].name) + '</span>').join('');
     if (modal.showModal) modal.showModal(); else modal.setAttribute('open', ''); document.body.classList.add('locked');
     requestAnimationFrame(() => { sizeCanvas(big); paint(big, toy, S); }); runBanter();

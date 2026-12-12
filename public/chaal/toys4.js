@@ -28,26 +28,29 @@
       white: ['Crippling EMI debt', 'A slow, dignified decline', 'Existential dread, with chai', 'My plants, all dead', 'The heat death of the universe', 'A 70-hour week with "flexible hours"', 'Mutual funds, subject to market risks', 'My last remaining brain cell', 'A haunted PG room', 'An unpaid internship "for exposure"', 'The void, on easy EMI', 'A funeral buffet with paneer', 'Inflation', 'Bengaluru traffic, for eternity', 'Realising I have become my father', 'Back pain at 26', 'A ghost who also wants rent', 'A prepaid plan that outlives me', 'AQI 999', 'Appraisal: "meets expectations"', 'A LinkedIn post about my own layoff', 'Mosquitoes, the true rulers', 'Ignoring a mole for three years', 'Insurance that covers nothing', 'Groundhog Monday', 'Maggi eaten over the sink', 'Being "a fighter" in the group chat', 'A "meeting cancelled" email'],
       quips: ['We laughed. Then we felt things.', 'Therapy bill attached. Point.', 'Dark, accurate and tax-deductible.', 'Nani lit a diya for you.', 'This card needs a content warning. Winner.', 'Too real. Point. Drink some water.'] }
   };
+  function make(ED, o) {
   const KEYS = Object.keys(ED), WHO = ['You', 'Pinky Didi', 'Bunty Bhai', 'Disrupt Dev', 'Rando Chachu'], COL = [C.red, '#c2459a', C.blue, '#7a4cc2', '#888'], WIN = 5;
   const ROAST = ['{w}\'s "{c}"? Respectfully, no.', '{w} played "{c}" and the room went quiet.', '"{c}"? {w}, we need to talk.', '{w}\'s card has been reported to Nani.', '"{c}" was a choice, {w}.'];
   const TAB = i => ({ x: 6 + i * 77, y: 4, w: 73, h: 26 }), HP = i => ({ x: 8 + i * 76.5, y: 288, w: 72, h: 100 });
   const PP = (i, n) => { const w = (376 - (n - 1) * 8) / n; return { x: 8 + i * (w + 8), y: 178, w: w, h: 96 }; };
   const GATE = [{ id: 'yes', x: 44, y: 250, w: 150, h: 42, label: 'I\'m 18+, deal me in' }, { id: 'no', x: 204, y: 250, w: 150, h: 42, label: 'Take me back' }];
+  let BRAND = 'Bakwaas Cards';
   const BF = '"Helvetica Neue", Helvetica, Arial, sans-serif';
   const need = b => Math.max(1, (b.match(/____/g) || []).length), dot = t => /[.!?"]$/.test(t) ? t : t + '.', bare = t => t.replace(/[.]$/, '');
   const fill = (b, ts) => { let i = 0; return b.includes('____') ? b.replace(/____/g, () => bare(ts[i++] || '____').toUpperCase()) : b + ' ' + ts.map(t => dot(t).toUpperCase()).join(' '); };
   function wrapL(c, s, x, y, mw, lh, size, col, wt) { c.font = (wt || 700) + ' ' + size + 'px ' + BF; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillStyle = col; let ln = '', yy = y; const words = []; String(s).split(' ').forEach(w => { if (c.measureText(w).width > mw && w.includes('-')) { const ps = w.split('-'); ps.forEach((q, i) => words.push(i < ps.length - 1 ? q + '-' : q)); } else words.push(w); }); for (const w of words) { const t = ln ? (ln.endsWith('-') ? ln + w : ln + ' ' + w) : w; if (c.measureText(t).width > mw && ln) { c.fillText(ln, x, yy); ln = w; yy += lh; } else ln = t; } if (ln) c.fillText(ln, x, yy); return yy + lh; }
-  function foot(c, x, y, w, ink, n) { c.save(); c.translate(x, y); c.rotate(-0.25); rr(c, 0, -6, 6, 9, 1, ink === '#fff' ? '#111' : '#fff', ink, 1); c.restore(); rr(c, x + 3, y - 6, 6, 9, 1, ink === '#fff' ? '#111' : '#fff', ink, 1); c.font = '700 ' + (w > 100 ? 8 : 7) + 'px ' + BF; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = ink; c.fillText('Bakwaas Cards', x + 13, y - 1); if (n > 1) { c.textAlign = 'right'; c.fillText('PICK ' + n, x + w - 2, y - 1); } }
-  function blackCard(c, x, y, w, h, s, n, long) { rr(c, x, y, w, h, 8, '#111', '#fff', 1.5); const sz = long ? (s.length > 120 ? 11.5 : 12.5) : 14.5; wrapL(c, s.replace(/____/g, '_______'), x + 10, y + 10, w - 20, sz * 1.22, sz, '#fff'); foot(c, x + 10, y + h - 12, w - 20, '#fff', n); }
+  function foot(c, x, y, w, ink, n) { c.save(); c.translate(x, y); c.rotate(-0.25); rr(c, 0, -6, 6, 9, 1, ink === '#fff' ? '#111' : '#fff', ink, 1); c.restore(); rr(c, x + 3, y - 6, 6, 9, 1, ink === '#fff' ? '#111' : '#fff', ink, 1); c.font = '700 ' + (w > 100 ? 8 : 7) + 'px ' + BF; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillStyle = ink; c.fillText(BRAND, x + 13, y - 1); if (n > 1) { c.textAlign = 'right'; c.fillText('PICK ' + n, x + w - 2, y - 1); } }
+  function lines(c, s, mw, size) { c.font = '700 ' + size + 'px ' + BF; let n = 1, ln = ''; String(s).split(' ').forEach(w => { const t = ln ? ln + ' ' + w : w; if (c.measureText(t).width > mw && ln) { n++; ln = w; } else ln = t; }); return n; }
+  function blackCard(c, x, y, w, h, s, n, long) { rr(c, x, y, w, h, 8, '#111', '#fff', 1.5); const t = s.replace(/____/g, '_______'); let sz = long ? 12.5 : 14.5; while (sz > 8 && lines(c, t, w - 20, sz) * sz * 1.22 > h - 30) sz -= 0.5; wrapL(c, t, x + 10, y + 10, w - 20, sz * 1.22, sz, '#fff'); foot(c, x + 10, y + h - 12, w - 20, '#fff', n); }
   function whiteCard(c, b, ts, sel, dim, lift, small, badge) {
     const y = b.y - (lift ? 8 : 0); rr(c, b.x, y + 3, b.w, b.h, 8, 'rgba(0,0,0,0.25)'); rr(c, b.x, y, b.w, b.h, 8, dim ? '#d8d4cc' : '#fff', sel ? C.gold : '#111', sel ? 4 : 1.5);
-    let sz = small ? 10.5 : 11.5; c.font = '700 ' + sz + 'px ' + BF; const longest = Math.max(...ts.join(' ').split(/[ -]/).map(w => c.measureText(w + '.').width)); if (longest > b.w - 12) sz = Math.max(8, sz * (b.w - 12) / longest);
+    let sz = small ? 10.5 : 11.5; c.font = '700 ' + sz + 'px ' + BF; const longest = Math.max(...ts.join(' ').split(/[ -]/).map(w => c.measureText(w + '.').width)); if (longest > b.w - 12) sz = Math.max(8, sz * (b.w - 12) / longest); const tall = z => ts.reduce((a, t) => a + lines(c, dot(t), b.w - 12, z) * z * 1.2 + 4, 0); while (sz > 6.5 && tall(sz) > b.h - 20) sz -= 0.5;
     let yy = y + 7; ts.forEach((t, k) => { if (k) { c.strokeStyle = '#999'; c.lineWidth = 1; c.beginPath(); c.moveTo(b.x + 6, yy - 1); c.lineTo(b.x + b.w - 6, yy - 1); c.stroke(); yy += 3; } yy = wrapL(c, dot(t), b.x + 6, yy, b.w - 12, sz * 1.2, sz, dim ? '#77736c' : '#111'); });
     foot(c, b.x + 6, y + b.h - 9, b.w - 12, dim ? '#77736c' : '#111', 1); if (badge) { rr(c, b.x + b.w - 20, y - 6, 22, 22, 11, C.gold, '#111', 1.5); txt(c, String(badge), b.x + b.w - 9, y + 5, 12, '#111'); }
   }
 
   const toy = {
-    init(S) { S.ed = S.ed || 'family'; S.gate = null; S.bk = shuffle(ED[S.ed].black.slice()); S.wd = shuffle(ED[S.ed].white.slice()); S.hand = [0, 1, 2, 3].map(() => this.drawN(S, 5)); S.sc = [0, 0, 0, 0, 0]; S.judge = 1; S.over = 0; this.round(S); },
+    init(S) { S.ed = S.ed || o.start; S.gate = ED[S.ed].age && !S.adult ? S.ed : null; S.bk = shuffle(ED[S.ed].black.slice()); S.wd = shuffle(ED[S.ed].white.slice()); S.hand = [0, 1, 2, 3].map(() => this.drawN(S, 5)); S.sc = [0, 0, 0, 0, 0]; S.judge = 1; S.over = 0; this.round(S); },
     edition(S, k) { if (!ED[k]) return; if (ED[k].age && !S.adult) { S.gate = k; return; } S.gate = null; S.ed = k; this.init(S); S.msg = ED[k].icon + ' ' + ED[k].name + ' edition, shuffled. ' + S.msg; },
     drawN(S, n) { const out = []; for (let i = 0; i < n; i++) { if (!S.wd.length) S.wd = shuffle(ED[S.ed].white.slice()); out.push(S.wd.pop()); } return out; },
     round(S) {
@@ -74,7 +77,7 @@
       if (S.wait > 0) { S.wait -= dt; if (S.wait <= 0) { if (S.ph === 'reveal') this.pick(S, ri(S.played.length)); else if (S.ph === 'done') { S.judge = (S.judge + 1) % 4; this.round(S); } } }
     },
     click(S, x, y) {
-      if (S.gate) { const b = GATE.find(g => hit(g, x, y)); if (!b) return; if (b.id === 'yes') { S.adult = true; this.edition(S, S.gate); } else S.gate = null; return; }
+      if (S.gate) { const b = GATE.find(g => hit(g, x, y)); if (!b) return; if (b.id === 'yes') { S.adult = true; this.edition(S, S.gate); } else if (KEYS.length > 1) S.gate = null; else S.msg = o.refuse; return; }
       for (let i = 0; i < KEYS.length; i++) if (hit(TAB(i), x, y)) return this.edition(S, KEYS[i]);
       if (S.ph === 'play' && S.judge !== 0) { for (let i = 0; i < 5; i++) if (hit(HP(i), x, y - (y < 288 ? -8 : 0))) return this.choose(S, i); }
       else if (S.ph === 'judge') { for (let k = 0; k < S.played.length; k++) if (hit(PP(k, S.played.length), x, y)) return this.pick(S, k); }
@@ -83,7 +86,8 @@
     auto(S) { if (S.gate) return; if (S.ph === 'play' && S.judge !== 0) { S.sel = shuffle([0, 1, 2, 3, 4]).slice(0, S.need); this.submit(S); } else if (S.ph === 'judge') this.pick(S, ri(S.played.length)); },
     draw(c, S) {
       const E = ED[S.ed]; c.fillStyle = S.ed === 'dark' ? '#16121c' : S.ed === 'adult' ? '#24161a' : '#2b2b2b'; c.fillRect(0, 0, 392, 400);
-      KEYS.forEach((k, i) => { const b = TAB(i), on = k === S.ed; rr(c, b.x, b.y, b.w, b.h, 8, on ? '#fff' : 'rgba(255,255,255,0.08)', on ? '#fff' : 'rgba(255,255,255,0.3)', 1.5); txt(c, ED[k].icon + ' ' + (k === 'adult' ? '18+' : k === 'dark' ? 'Dark' : ED[k].name), b.x + b.w / 2, b.y + b.h / 2 + 1, 11, on ? '#111' : '#ddd'); });
+      BRAND = o.brand;
+      if (KEYS.length < 2) txt(c, E.icon + ' ' + o.brand + '  ·  ' + o.sub, 196, 18, 13, '#ddd'); else KEYS.forEach((k, i) => { const b = TAB(i), on = k === S.ed; rr(c, b.x, b.y, b.w, b.h, 8, on ? '#fff' : 'rgba(255,255,255,0.08)', on ? '#fff' : 'rgba(255,255,255,0.3)', 1.5); txt(c, ED[k].icon + ' ' + (k === 'adult' ? '18+' : k === 'dark' ? 'Dark' : ED[k].name), b.x + b.w / 2, b.y + b.h / 2 + 1, 11, on ? '#111' : '#ddd'); });
       const done = S.ph === 'done' && S.win >= 0; blackCard(c, 10, 38, 180, 132, done ? fill(S.black, S.played[S.win].t) : S.black, S.need, done);
       txt(c, 'Judge', 290, 48, 13, '#bbb'); token(c, 290, 82, 22, COL[S.judge]); txt(c, WHO[S.judge], 290, 120, 14, '#fff');
       if (S.rando) txt(c, '🎲 Rando Chachu is playing', 290, 142, 11, '#bbb');
@@ -92,11 +96,17 @@
       for (let k = 0; k < n; k++) { const b = PP(k, S.played.length), up = S.ph === 'reveal' ? S.t > 0.5 + k * 0.55 : true; if (!up) { rr(c, b.x, b.y, b.w, b.h, 8, '#fff', '#111', 1.5); txt(c, '?', b.x + b.w / 2, b.y + b.h / 2, 24, '#ccc'); continue; } whiteCard(c, b, S.played[k].t, S.win === k, false, false, b.w < 110 || S.need > 1); if (S.ph === 'done') { rr(c, b.x + 4, b.y + b.h - 22, b.w - 8, 16, 5, S.win === k ? C.gold : '#eee'); txt(c, S.played[k].p === 0 ? 'you' : WHO[S.played[k].p].split(' ')[0], b.x + b.w / 2, b.y + b.h - 14, 10, '#111'); } }
       if (S.ph === 'play' && S.judge !== 0) txt(c, S.need > 1 ? 'Your hand ↓  tap ' + S.need + ' cards, in order' : 'Your hand ↓  tap a card to play it', 196, 232, 14, '#eee');
       S.hand[0].forEach((t, i) => { const o = S.sel.indexOf(i); whiteCard(c, HP(i), [t], o >= 0, S.judge === 0 || S.ph !== 'play', S.ph === 'play' && S.judge !== 0, true, o >= 0 && S.need > 1 ? o + 1 : 0); });
-      if (S.gate) { c.fillStyle = 'rgba(10,6,12,0.92)'; c.fillRect(0, 0, 392, 400); const G = ED[S.gate]; txt(c, G.icon, 196, 120, 44); txt(c, G.name + ' edition', 196, 168, 22, '#fff'); wrap(c, S.gate === 'adult' ? 'Innuendo, dating disasters and hostel stories. Grown-ups only.' : 'Death, debt, dread and dead houseplants. Grown-ups only.', 196, 190, 320, 18, 14, '#ddd'); GATE.forEach(b => { rr(c, b.x, b.y, b.w, b.h, 10, b.id === 'yes' ? '#111' : '#fff', '#fff', 2); txt(c, b.label, b.x + b.w / 2, b.y + b.h / 2 + 1, 13, b.id === 'yes' ? '#fff' : '#111'); }); }
+      if (S.gate) { c.fillStyle = 'rgba(10,6,12,0.92)'; c.fillRect(0, 0, 392, 400); const G = ED[S.gate]; txt(c, G.icon, 196, 120, 44); txt(c, G.name + (KEYS.length > 1 ? ' edition' : ''), 196, 168, 22, '#fff'); wrap(c, G.gateText || (S.gate === 'adult' ? 'Innuendo, dating disasters and hostel stories. Grown-ups only.' : 'Death, debt, dread and dead houseplants. Grown-ups only.'), 196, 190, 320, 18, 14, '#ddd'); GATE.forEach(b => { rr(c, b.x, b.y, b.w, b.h, 10, b.id === 'yes' ? '#111' : '#fff', '#fff', 2); txt(c, b.label, b.x + b.w / 2, b.y + b.h / 2 + 1, 13, b.id === 'yes' ? '#fff' : '#111'); }); }
       const rows = WHO.slice(0, S.rando ? 5 : 4).map((w, p) => ({ col: COL[p], label: w, val: S.sc[p], active: p === S.judge }));
       panel(c, { title: E.icon + ' ' + E.name, rows: rows, draw: (c, y) => wrap(c, 'Every card is a Chaal original. First to ' + WIN + ' black cards.', 496, y + 4, 172, 16, 12, '#6a5a4a'), msg: S.gate ? 'Age check first. Nani is not looking.' : S.msg });
     }
   };
-  toy.actions = [{ label: 'Play for me', fn(S) { TOYS.bakwaas.auto(S); } }].concat(KEYS.map(k => ({ label: ED[k].icon + ' ' + ED[k].name, fn(S) { TOYS.bakwaas.edition(S, k); } })), [{ label: '🎲 House rule: Rando Chachu', fn(S) { S.rando = !S.rando; S.msg = S.rando ? 'Rando Chachu joins: a random card from the deck plays every round. If he wins, everyone goes home in shame.' : 'Rando Chachu has gone home.'; } }]);
-  TOYS.bakwaas = toy;
+  toy.actions = [{ label: 'Play for me', fn(S) { toy.auto(S); } }].concat(KEYS.length < 2 ? [] : KEYS.map(k => ({ label: ED[k].icon + ' ' + ED[k].name, fn(S) { toy.edition(S, k); } })), [{ label: '🎲 House rule: Rando Chachu', fn(S) { S.rando = !S.rando; S.msg = S.rando ? 'Rando Chachu joins: a random card from the deck plays every round. If he wins, everyone goes home in shame.' : 'Rando Chachu has gone home.'; } }]);
+  return toy;
+  }
+  TOYS.bakwaas = make(ED, { start: 'family', brand: 'Bakwaas Cards' });
+  const M = window.MORALITY;
+  if (M) TOYS.morality = make({ morality: { name: 'Against Morality', icon: '⚖️', col: '#111', ink: '#fff', age: 1, black: M.black, white: M.white, quips: M.quips,
+    gateText: 'Serious questions, filthy answers. Crude, rude and strictly for grown-ups.' } },
+    { start: 'morality', brand: 'Against Morality', sub: M.black.length + ' black · ' + M.white.length + ' white · 18+', refuse: 'Fair. Come back at 18. Cards vs Sanskaar is right there for now.' });
 })();
