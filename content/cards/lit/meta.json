@@ -1,0 +1,56 @@
+{
+ "order": 7,
+ "name": "Lit & Geek",
+ "tag": "Dostoevsky to Rick and Morty",
+ "age": "16+",
+ "accent": "#0d9488",
+ "blurb": "An exclusive 500-card pack for book nerds and binge-watchers: Russian despair, Nietzsche, Kafka, Austen, Shakespeare, Dune, The Three-Body Problem, Ken Liu, BoJack, Rick and Morty, Pantheon and Love, Death and Robots.",
+ "players": [
+  "Existential Ira",
+  "Book Club Bunty",
+  "Sci-Fi Dev"
+ ],
+ "rando": "The Unreliable Narrator",
+ "quips": [
+  "Dostoevsky would weep. Point.",
+  "Nietzsche approves, reluctantly.",
+  "That card has footnotes. Winner.",
+  "Peer-reviewed by Rick Sanchez. Point.",
+  "The abyss laughed back.",
+  "So it goes. Point.",
+  "Kafka would have filed that under \"guilty\". Winner.",
+  "The spice must flow, and so must the points."
+ ],
+ "talk": {
+  "pre": [
+   "My card has a 400-page subplot.",
+   "I have a card so bleak it needs a samovar.",
+   "The Trisolarans told me to play this.",
+   "Do not spoil my card, I am still on volume three."
+  ],
+  "read": [
+   "Whoever played that has read too much Russian literature.",
+   "That one needs a footnote.",
+   "Wubba lubba, that was good.",
+   "I felt that in my soul, and my soul is Kafkaesque."
+  ],
+  "lose": [
+   "The judge clearly has not read the book.",
+   "Philistine.",
+   "My card was a metaphor. You picked a pickle.",
+   "I will now stare into the abyss until it apologises."
+  ],
+  "gloat": [
+   "I contain multitudes. Mostly winning.",
+   "Call me champion.",
+   "It is a truth universally acknowledged that I won.",
+   "Reader, I won it."
+  ]
+ },
+ "short": [
+  "Ira",
+  "Bunty",
+  "Dev",
+  "The Narrator"
+ ]
+}

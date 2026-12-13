@@ -14,6 +14,8 @@ export type Deck = {
   quips: string[]
   talk: Talk
   players?: string[]
+  /** Short names for chatter, in seat order after You (three bots, then Rando). */
+  short?: string[]
   rando?: string
 }
 export type DeckInfo = Omit<Deck, 'black' | 'white' | 'quips' | 'talk'> & { black: number; white: number; order: number }
@@ -77,7 +79,7 @@ export class Game {
   }
 
   /** Short first name, for chatter. */
-  short(p: number) { return p === 0 ? 'You' : this.players[p].name.split(' ')[0] }
+  short(p: number) { return p === 0 ? 'You' : this.deck.short?.[p - 1] || this.players[p].name.split(' ')[0] }
 
   private drawWhite(n: number): string[] {
     const out: string[] = []

@@ -70,5 +70,17 @@
   "blurb": "Thanksgiving fights, HOA wars, Walmart at 3 a.m., student loans and the Super Bowl. Made in America, mostly deep-fried.",
   "black": 48,
   "white": 97
+ },
+ {
+  "id": "lit",
+  "order": 7,
+  "name": "Lit & Geek",
+  "tag": "Dostoevsky to Rick and Morty",
+  "age": "16+",
+  "gate": false,
+  "accent": "#0d9488",
+  "blurb": "An exclusive 500-card pack for book nerds and binge-watchers: Russian despair, Nietzsche, Kafka, Austen, Shakespeare, Dune, The Three-Body Problem, Ken Liu, BoJack, Rick and Morty, Pantheon and Love, Death and Robots.",
+  "black": 125,
+  "white": 375
  }
 ]

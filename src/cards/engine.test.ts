@@ -83,8 +83,8 @@ describe('Game', () => {
 describe('built decks', () => {
   const dir = path.resolve(process.cwd(), 'public/cards') + '/'
   const list = JSON.parse(fs.readFileSync(dir + 'decks.json', 'utf8')) as { id: string }[]
-  it('has the six decks', () => {
-    expect(list.map((d) => d.id).sort()).toEqual(['adults', 'family', 'india', 'kids', 'pop', 'us'])
+  it('has the seven decks', () => {
+    expect(list.map((d) => d.id).sort()).toEqual(['adults', 'family', 'india', 'kids', 'lit', 'pop', 'us'])
   })
   it.each(list.map((d) => d.id))('%s has cards, quips and chatter, with no duplicates', (id) => {
     const d = JSON.parse(fs.readFileSync(dir + id + '.json', 'utf8')) as Deck

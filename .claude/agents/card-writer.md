@@ -37,6 +37,8 @@ You write cards for **Against Morality**, a fill-in-the-blank party card game. A
 | `india` | 13+ | Desi life everywhere in India: regions, food, exams, jobs, Bollywood, cricket, festivals, aunties, NRIs, jugaad. Cheeky, not explicit. |
 | `us` | 16+ | American life: Thanksgiving, HOAs, Walmart, Florida Man, student loans, healthcare, tipping, Super Bowl, regions. |
 
+The `lit` deck (Lit & Geek) belongs to `.claude/agents/lit-card-writer.md`; leave `content/cards/lit/` alone.
+
 Region and culture roasting is welcome and should be affectionate: every group gets roasted, including the players' own.
 
 ## Lines that stay closed in every deck

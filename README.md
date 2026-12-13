@@ -2,9 +2,9 @@
 
 The site's home page is now **Against Morality**, a fill-in-the-blank party card game. The black card asks something serious; everyone answers with their worst white card; the judge picks the biggest laugh. Play against three bots in the browser, or print any deck.
 
-- **Six decks:** Family (all ages), Kids (6+), India Edition (13+), US Edition (16+), Pop Culture (16+, celebs, gods and every ideology) and Adults (18+, behind an age check).
+- **Seven decks:** Family (all ages), Kids (6+), India Edition (13+), US Edition (16+), Pop Culture (16+, celebs, gods and every ideology), Lit & Geek (16+, an exclusive 500-card pack of classic literature, philosophy, sci-fi and cult TV) and Adults (18+, behind an age check).
 - **Cards** live in `content/cards/<deck>/black.txt` and `white.txt`, one per line, with names, quips and bot chatter in `meta.json`. Run `npm run cards` to build `public/cards/*.json`; `npm run cards -- --check` flags duplicates and over-long cards.
-- **Card-writing agent:** `.claude/agents/card-writer.md` holds the voice, the rules for each deck and the lines that stay closed. Topic seeds live in `content/cards/keywords/`.
+- **Card-writing agent:** `.claude/agents/card-writer.md` holds the voice, the rules for each deck and the lines that stay closed. Topic seeds live in `content/cards/keywords/`. The Lit & Geek edition has its own agent, `.claude/agents/lit-card-writer.md`, which studies the reading list in `content/cards/lit/canon.md` (about 650 books, plays and shows).
 - **Code:** game rules in `src/cards/engine.ts` (tested in `engine.test.ts`), the page in `src/pages/CardGame.tsx` and `src/cards/cardgame.css`, and the print sheet in `public/print.html?deck=<id>`.
 - The festival games below are hidden for now. Set `SHOW_OTHER_PAGES` to `true` in `src/App.tsx` to bring them back.
 
