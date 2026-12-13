@@ -7,6 +7,10 @@ const Garba = lazy(() => import('./pages/Garba'))
 const Diwali = lazy(() => import('./pages/Diwali'))
 const Brawl = lazy(() => import('./pages/Brawl'))
 const Shilpa = lazy(() => import('./pages/Shilpa'))
+const CardGame = lazy(() => import('./pages/CardGame'))
+
+// The site is the Against Morality product page for now. Flip this to bring back the festival games.
+const SHOW_OTHER_PAGES = false
 
 function Loading() {
   return (
@@ -21,6 +25,16 @@ const FULLSCREEN = new Set(['/garba', '/diwali', '/brawl', '/shilpa'])
 
 export default function App() {
   const { pathname } = useLocation()
+  if (!SHOW_OTHER_PAGES) {
+    return (
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<CardGame />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    )
+  }
   return (
     <div className={`shell ${FULLSCREEN.has(pathname) ? 'fullscreen' : ''}`}>
       <header className="topbar">

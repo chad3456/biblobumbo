@@ -1,0 +1,43 @@
+{
+ "order": 5,
+ "name": "India Edition",
+ "tag": "Desi life, from chai to Canada PR",
+ "age": "13+",
+ "accent": "#ff8b3e",
+ "blurb": "Aunties, autowalas, IPL, Kota, kundli, kitty parties and the plastic bag full of plastic bags. Made in India, for India.",
+ "quips": [
+  "Ekdum desi. Point.",
+  "Sharma ji is jealous. Winner.",
+  "Mummy would laugh, then slap.",
+  "Full paisa vasool.",
+  "That one is going on the family group."
+ ],
+ "talk": {
+  "pre": [
+   "Mere paas ek card hai, bas.",
+   "Judge saab, chai pe charcha?",
+   "Yeh card toh blockbuster hai."
+  ],
+  "read": [
+   "Arre waah!",
+   "Kisne khela yeh?",
+   "Hasi ruk nahi rahi."
+  ],
+  "lose": [
+   "Setting hai, setting.",
+   "Judge bika hua hai.",
+   "Next round dekh lena."
+  ],
+  "gloat": [
+   "Jo jeeta wohi Sikandar.",
+   "Picture abhi baaki hai.",
+   "Apun hi bhagwan hai."
+  ]
+ },
+ "players": [
+  "Pinky Didi",
+  "Bunty Bhai",
+  "Sharma ji"
+ ],
+ "rando": "Rando Chachu"
+}

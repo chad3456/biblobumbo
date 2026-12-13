@@ -1,0 +1,43 @@
+{
+ "order": 3,
+ "name": "Pop Culture",
+ "tag": "Celebs, gods, memes and every ideology",
+ "age": "16+",
+ "accent": "#8e4ec6",
+ "blurb": "Trump, Modi, Elon, the Pope, Bollywood, K-pop, woke and anti-woke, communists and crypto bros. Nobody is safe, everybody is roasted.",
+ "quips": [
+  "Equally offensive to everyone. Point.",
+  "Both sides are furious. Winner.",
+  "That one is getting fact-checked. Point.",
+  "Trending in four countries.",
+  "The comment section will burn. Winner."
+ ],
+ "talk": {
+  "pre": [
+   "My card will get this game banned in three countries.",
+   "I am about to offend every ideology at once.",
+   "Neutral? Never heard of it."
+  ],
+  "read": [
+   "Somebody call the PR team.",
+   "That card has a Wikipedia controversy section.",
+   "Both sides are going to hate that."
+  ],
+  "lose": [
+   "Censorship!",
+   "This judge is clearly a bot.",
+   "I demand a recount."
+  ],
+  "gloat": [
+   "The people have spoken.",
+   "Landslide victory.",
+   "Put that on a mural."
+  ]
+ },
+ "players": [
+  "Influencer Ira",
+  "WhatsApp Uncle",
+  "Comrade Kabir"
+ ],
+ "rando": "The Algorithm"
+}

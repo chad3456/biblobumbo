@@ -1,0 +1,43 @@
+{
+ "order": 1,
+ "name": "Family",
+ "tag": "Everyone, from Dadi to the twins",
+ "age": "All ages",
+ "accent": "#f2b134",
+ "blurb": "Clean, chaotic and loud. Playable with kids, grandparents and the one uncle who takes it too seriously.",
+ "quips": [
+  "Nani approves. Point.",
+  "Clean and still savage. Winner.",
+  "The whole family laughed, even Papa.",
+  "That one goes in the family group.",
+  "Wholesome and deadly."
+ ],
+ "talk": {
+  "pre": [
+   "I have THE card. Sit down, everyone.",
+   "Nobody look at my hand.",
+   "Judge, remember who brought the samosas."
+  ],
+  "read": [
+   "Read it slower. Let it breathe.",
+   "Whose card is that?",
+   "I am not laughing, I am coughing."
+  ],
+  "lose": [
+   "Rigged. The judge has favourites.",
+   "My card was art.",
+   "I am telling Nani."
+  ],
+  "gloat": [
+   "Thank you, thank you.",
+   "Talent. Pure talent.",
+   "Autographs later."
+  ]
+ },
+ "players": [
+  "Pinky Didi",
+  "Bunty Bhai",
+  "Chachi"
+ ],
+ "rando": "Rando Chachu"
+}

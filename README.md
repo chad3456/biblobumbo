@@ -1,4 +1,14 @@
-# 🪔 Utsav Bricks
+# Against Morality
+
+The site's home page is now **Against Morality**, a fill-in-the-blank party card game. The black card asks something serious; everyone answers with their worst white card; the judge picks the biggest laugh. Play against three bots in the browser, or print any deck.
+
+- **Six decks:** Family (all ages), Kids (6+), India Edition (13+), US Edition (16+), Pop Culture (16+, celebs, gods and every ideology) and Adults (18+, behind an age check).
+- **Cards** live in `content/cards/<deck>/black.txt` and `white.txt`, one per line, with names, quips and bot chatter in `meta.json`. Run `npm run cards` to build `public/cards/*.json`; `npm run cards -- --check` flags duplicates and over-long cards.
+- **Card-writing agent:** `.claude/agents/card-writer.md` holds the voice, the rules for each deck and the lines that stay closed. Topic seeds live in `content/cards/keywords/`.
+- **Code:** game rules in `src/cards/engine.ts` (tested in `engine.test.ts`), the page in `src/pages/CardGame.tsx` and `src/cards/cardgame.css`, and the print sheet in `public/print.html?deck=<id>`.
+- The festival games below are hidden for now. Set `SHOW_OTHER_PAGES` to `true` in `src/App.tsx` to bring them back.
+
+## Utsav Bricks (hidden for now)
 
 Celebrate India's festivals in a LEGO-style 3D world. The home page has a card for each experience:
 
@@ -16,7 +26,7 @@ A standalone static page at `public/chaal/` (open `/chaal/index.html`), plain HT
 - **Shelves:** Heritage, Made in India, and Imported, now family.
 - **Ways to explore:** a mood thali of eleven humour categories, a railway line whose station signboards filter by region, and a family-drama-tolerance slider.
 - **The panel:** six invented critics (Nani, Sharma Uncle, Pinky Didi, Bunty Bhai, Professor Iyer, Disrupt Dev) rate every game and argue in a typed-out chat. **Versus** makes them vote between two games; **Settle it** throws cowries to pick tonight's game.
-- Content lives in `data.js` and `data2.js`, the boards in `toys.js` to `toys4.js`, the Against Morality deck in `morality-cards.js` (built from the lists in `morality/*.txt` with `npm run cards`), the page in `app.js`.
+- Content lives in `data.js` and `data2.js`, the boards in `toys.js` to `toys4.js`, the Against Morality deck in `morality-cards.js` (built from `content/cards/adults` by `npm run cards`), the page in `app.js`.
 
 ## 🖼️ Itihasa: Painted Epics and Samvada
 Static pages under `public/epics/` (open `/epics/index.html` and `/epics/podcast.html`), written in plain JavaScript with no libraries.

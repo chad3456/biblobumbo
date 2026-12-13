@@ -1,0 +1,43 @@
+{
+ "order": 6,
+ "name": "US Edition",
+ "tag": "Freedom, fries and Florida Man",
+ "age": "16+",
+ "accent": "#3e63dd",
+ "blurb": "Thanksgiving fights, HOA wars, Walmart at 3 a.m., student loans and the Super Bowl. Made in America, mostly deep-fried.",
+ "quips": [
+  "Freedom wins. Point.",
+  "That was so American it tipped 30%.",
+  "Florida Man would be proud.",
+  "Bless your heart. Winner.",
+  "Absolutely un-American. Point."
+ ],
+ "talk": {
+  "pre": [
+   "I have a card so American it comes with fries.",
+   "Hold my beer.",
+   "This is my Super Bowl."
+  ],
+  "read": [
+   "Did a Karen write that?",
+   "That card needs health insurance.",
+   "Ope, that one is spicy."
+  ],
+  "lose": [
+   "I want to speak to the manager.",
+   "This game is rigged, folks.",
+   "I am suing."
+  ],
+  "gloat": [
+   "USA! USA!",
+   "Freedom always wins.",
+   "That is how we do it in Texas."
+  ]
+ },
+ "players": [
+  "Brittany",
+  "Chad",
+  "Uncle Rick"
+ ],
+ "rando": "Random Randy"
+}

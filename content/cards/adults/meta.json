@@ -1,0 +1,50 @@
+{
+ "order": 2,
+ "name": "Adults",
+ "tag": "Filthy, rude and unapologetic",
+ "age": "18+",
+ "gate": true,
+ "accent": "#e5484d",
+ "blurb": "Serious questions, filthy answers. Double meanings, roasts and dark satire. Strictly grown-ups.",
+ "quips": [
+  "Morally bankrupt. Point.",
+  "Your therapist will hear about this. Winner.",
+  "Philosophically sound. Spiritually filthy.",
+  "That was disgusting. Do it again.",
+  "Nobody here is going to heaven. Point.",
+  "That one gets you uninvited from Diwali. Winner.",
+  "HR has been notified. You win anyway.",
+  "Deeply wrong, technically correct."
+ ],
+ "talk": {
+  "pre": [
+   "I have a card that will get me banned from Diwali.",
+   "Nobody tell my mother what I am about to play.",
+   "I am going straight to hell and I am taking the points.",
+   "My card is so filthy it needs a bath."
+  ],
+  "read": [
+   "Who wrote that? Show yourself, coward.",
+   "I need holy water. Immediately.",
+   "That one is going in the family group chat.",
+   "I am not laughing, I am having a spiritual crisis."
+  ],
+  "lose": [
+   "Rigged. The judge only likes sex jokes.",
+   "I played philosophy. You picked a fart.",
+   "I am leaving this family.",
+   "Fine. I am telling everyone what you did in Goa."
+  ],
+  "gloat": [
+   "Morally bankrupt, emotionally rich.",
+   "I would like to thank my lack of shame.",
+   "Put it on my tombstone, in gold."
+  ]
+ },
+ "players": [
+  "Pinky Didi",
+  "Bunty Bhai",
+  "Disrupt Dev"
+ ],
+ "rando": "Rando Chachu"
+}

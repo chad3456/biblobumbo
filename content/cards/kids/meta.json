@@ -1,0 +1,43 @@
+{
+ "order": 4,
+ "name": "Kids",
+ "tag": "Silly, gross and giggly",
+ "age": "6+",
+ "accent": "#30a46c",
+ "blurb": "Dinosaurs, burps, robots and sock monsters. Made for kids to play with each other, or to beat their parents.",
+ "quips": [
+  "Ha! That is so silly. Point.",
+  "The dinosaur approves.",
+  "That made me snort my juice.",
+  "Funniest card in the universe.",
+  "Ten out of ten burps."
+ ],
+ "talk": {
+  "pre": [
+   "I have the silliest card ever!",
+   "Do not look at my cards!",
+   "This one is SO funny."
+  ],
+  "read": [
+   "Hahaha, that is gross!",
+   "Who played the burp one?",
+   "My tummy hurts from laughing."
+  ],
+  "lose": [
+   "Not fair!",
+   "Mine was funnier!",
+   "Best of three?"
+  ],
+  "gloat": [
+   "I am the champion!",
+   "Yesss!",
+   "Funny forever!"
+  ]
+ },
+ "players": [
+  "Chintu",
+  "Mini",
+  "Robo Raju"
+ ],
+ "rando": "Rando Dino"
+}

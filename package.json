@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b",
-    "cards": "node scripts/build-morality.mjs"
+    "cards": "node scripts/build-cards.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
