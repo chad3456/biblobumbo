@@ -82,5 +82,17 @@
   "blurb": "An exclusive 500-card pack for book nerds and binge-watchers: Russian despair, Nietzsche, Kafka, Austen, Shakespeare, Dune, The Three-Body Problem, Ken Liu, BoJack, Rick and Morty, Pantheon and Love, Death and Robots.",
   "black": 125,
   "white": 375
+ },
+ {
+  "id": "x",
+  "order": 8,
+  "name": "X Edition",
+  "tag": "Full 18+. No brakes.",
+  "age": "18+",
+  "gate": true,
+  "accent": "#ff2d75",
+  "blurb": "The special edition: 400 black and 1,000 white cards of sex, slang, Gen Z brain rot, ideologies, movies, literature and dark humour, written in the spirit of Seinfeld, BoJack, Rick and Morty, Adult Swim, Always Sunny and South Park.",
+  "black": 400,
+  "white": 1000
  }
 ]

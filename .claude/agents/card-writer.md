@@ -38,6 +38,7 @@ You write cards for **Against Morality**, a fill-in-the-blank party card game. A
 | `us` | 16+ | American life: Thanksgiving, HOAs, Walmart, Florida Man, student loans, healthcare, tipping, Super Bowl, regions. |
 
 The `lit` deck (Lit & Geek) belongs to `.claude/agents/lit-card-writer.md`; leave `content/cards/lit/` alone.
+The `x` deck (X Edition) is a fixed 400 + 1,000 special edition; leave `content/cards/x/` alone unless asked.
 
 Region and culture roasting is welcome and should be affectionate: every group gets roasted, including the players' own.
 

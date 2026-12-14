@@ -1,0 +1,57 @@
+{
+ "order": 8,
+ "name": "X Edition",
+ "tag": "Full 18+. No brakes.",
+ "age": "18+",
+ "gate": true,
+ "accent": "#ff2d75",
+ "blurb": "The special edition: 400 black and 1,000 white cards of sex, slang, Gen Z brain rot, ideologies, movies, literature and dark humour, written in the spirit of Seinfeld, BoJack, Rick and Morty, Adult Swim, Always Sunny and South Park.",
+ "players": [
+  "Unhinged Ira",
+  "Situationship Sid",
+  "Chronically Online Chad"
+ ],
+ "rando": "The Group Chat",
+ "quips": [
+  "Filthy. Correct. Point.",
+  "HR has been notified. Winner.",
+  "That card needs a safe word.",
+  "No notes. Just shame. Point.",
+  "BoJack would have played that. Sadly.",
+  "Wubba lubba dub dub, you win.",
+  "Serenity now! Point.",
+  "Your mother would be so disappointed. Winner."
+ ],
+ "talk": {
+  "pre": [
+   "My card should come with a content warning.",
+   "I'm about to ruin the friendship.",
+   "Somebody close the blinds.",
+   "This one's going straight to my FBI file."
+  ],
+  "read": [
+   "Who raised you? Seriously, who?",
+   "That's not a joke, that's a confession.",
+   "I need to bleach my eyes.",
+   "Delete that from your search history."
+  ],
+  "lose": [
+   "The judge has the humour of a LinkedIn post.",
+   "Not even mad. Okay, I'm mad.",
+   "My card was a masterpiece and you chose violence.",
+   "Rigged. Like everything."
+  ],
+  "gloat": [
+   "Main character energy, sorry.",
+   "I'd thank my parents but they'd disown me.",
+   "Absolute menace. Undefeated.",
+   "Say it with me: no rizz, all wins."
+  ]
+ },
+ "short": [
+  "Ira",
+  "Sid",
+  "Chad",
+  "The Group Chat"
+ ]
+}
