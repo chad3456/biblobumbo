@@ -106,5 +106,17 @@
   "blurb": "An exclusive 500-card pack for product designers, PMs, devs and vibe coders: Figma chaos, design crits, Jira tickets, standups, startup pitches, AI agents gone rogue and the eternal question of making the logo bigger.",
   "black": 125,
   "white": 375
+ },
+ {
+  "id": "diaspora",
+  "order": 10,
+  "name": "Desi Abroad",
+  "tag": "The NRI Edition",
+  "age": "16+",
+  "gate": false,
+  "accent": "#f97316",
+  "blurb": "An exclusive 400-card pack for the global desi diaspora: H-1B lotteries, Gulf houses, garba in Edison, Diljit at Wembley, Brampton, Southall, aunties at Costco and fourteen suitcases at exactly 23 kg.",
+  "black": 100,
+  "white": 300
  }
 ]

@@ -29,7 +29,7 @@ Players said the game felt too serious and barely laughable. The fix is contrast
   - Use `____` for each blank (exactly four underscores). At most two blanks; two-blank cards are read as PICK 2, so the answers must work in order.
   - About one card in ten should be a question with no blank ("What did the autopsy reveal?").
   - Keep under 140 characters.
-- **White cards** are specific, vivid nouns or noun phrases that can drop into almost any black card: "Mom's chappal.", "A plastic bag full of plastic bags.", "Sharma ji's son, but with a bike." End with a full stop. Keep under 90 characters.
+- **White cards** are specific, vivid nouns or noun phrases that can drop into almost any black card: "Mom's chappal.", "A plastic bag full of plastic bags.", "Dadi's chappal." End with a full stop. Keep under 90 characters.
   - Specific beats generic. "Regret." is weak; "Buying condoms from a chemist who knows my dad." is strong.
   - Every white card should be playable on at least five black cards in its deck. Test it mentally against a few.
   - Mix lengths: punchy two-word cards and longer story cards.
@@ -50,6 +50,7 @@ Players said the game felt too serious and barely laughable. The fix is contrast
 The `lit` deck (Lit & Geek) belongs to `.claude/agents/lit-card-writer.md`; leave `content/cards/lit/` alone.
 The `x` deck (X Edition) is a fixed 400 + 1,000 special edition; leave `content/cards/x/` alone unless asked.
 The `design` deck (Design & Vibe Code) is a fixed 500-card exclusive pack; leave `content/cards/design/` alone unless asked.
+The `diaspora` deck (Desi Abroad) is a fixed 400-card exclusive pack; leave `content/cards/diaspora/` alone unless asked. Its research brief, `content/cards/diaspora/research.md`, is fair game for fresh India, US and Pop cards, and its hard lines apply everywhere.
 
 Region and culture roasting is welcome and should be affectionate: every group gets roasted, including the players' own.
 

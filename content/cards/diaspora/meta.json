@@ -1,0 +1,56 @@
+{
+ "order": 10,
+ "name": "Desi Abroad",
+ "tag": "The NRI Edition",
+ "age": "16+",
+ "accent": "#f97316",
+ "blurb": "An exclusive 400-card pack for the global desi diaspora: H-1B lotteries, Gulf houses, garba in Edison, Diljit at Wembley, Brampton, Southall, aunties at Costco and fourteen suitcases at exactly 23 kg.",
+ "players": [
+  "H-1B Harsh",
+  "Edison Aunty",
+  "Dubai Uncle"
+ ],
+ "rando": "The Visa Officer",
+ "quips": [
+  "Approved. Point.",
+  "Green card granted. Winner.",
+  "That card cleared customs. Point.",
+  "Fourteen suitcases of win.",
+  "The aunties approve. Winner.",
+  "Visa stamped. Point.",
+  "Diljit would play that at Wembley.",
+  "Sharma ji's son could never. Point."
+ ],
+ "talk": {
+  "pre": [
+   "My card is still in the H-1B lottery.",
+   "I brought this card in my hand luggage.",
+   "Beta, play nicely.",
+   "My card has been waiting 47 years for a green card."
+  ],
+  "read": [
+   "Log kya kahenge?",
+   "That one smells of tadka.",
+   "Kindly do the needful and laugh.",
+   "Whoever played that is going back to India."
+  ],
+  "lose": [
+   "Request for evidence on that decision.",
+   "The judge has a gora sense of humour.",
+   "I'm appealing to the consulate.",
+   "My mother will hear about this."
+  ],
+  "gloat": [
+   "Approved on the first try.",
+   "Sending this win home as a remittance.",
+   "Tell the WhatsApp group.",
+   "Main character, NRI edition."
+  ]
+ },
+ "short": [
+  "Harsh",
+  "Aunty",
+  "Uncle",
+  "The Visa Officer"
+ ]
+}
