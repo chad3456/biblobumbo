@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { initialSvg } from '../cards/initial'
 import { BLANK, Game, fillParts, RANDO, type Deck, type DeckInfo } from '../cards/engine'
 import '../cards/cardgame.css'
 
@@ -19,7 +20,10 @@ function Logo() {
 }
 
 /** A black card, with answers filled in and highlighted once the round is decided. */
-function BlackCard({ text, answers, need, big }: { text: string; answers?: string[]; need: number; big?: boolean }) {
+function BlackCard({ text: full, answers, need, big }: { text: string; answers?: string[]; need: number; big?: boolean }) {
+  // The illuminated initial replaces the first letter when the card opens with one.
+  const dropped = /^[A-Za-z0-9]/.test(full)
+  const text = dropped ? full.slice(1) : full
   let body: React.ReactNode = text
   if (answers) {
     if (text.includes(BLANK)) {
@@ -37,7 +41,11 @@ function BlackCard({ text, answers, need, big }: { text: string; answers?: strin
   }
   return (
     <div className={'am-card am-black' + (big ? ' big' : '')}>
-      <p>{body}</p>
+      <p>
+        <span className="am-initial" dangerouslySetInnerHTML={{ __html: initialSvg(full) }} />
+        {dropped && <span className="am-sr">{full[0]}</span>}
+        {body}
+      </p>
       <footer><Logo /> Against Morality {need > 1 && <b className="am-pick">PICK {need}</b>}</footer>
     </div>
   )

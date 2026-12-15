@@ -24,6 +24,8 @@
   .card.b { background: var(--ink); color: var(--paper); border-color: #555; }
   .card.w { background: var(--paper); color: var(--ink); }
   .card.long { font-size: 11.5pt; }
+  .ini { float: left; width: 15mm; height: 15mm; margin: 0 2mm 1mm 0; }
+  .ini svg { display: block; width: 100%; height: 100%; }
   .blank { display: inline-block; min-width: 18mm; border-bottom: 0.5mm solid currentColor; transform: translateY(-1mm); }
   .foot { position: absolute; left: 5mm; right: 5mm; bottom: 5mm; display: flex; align-items: center; gap: 1.5mm; font-size: 6.5pt; }
   .logo { width: 3mm; height: 4mm; border: 0.3mm solid currentColor; border-radius: 0.5mm; transform: rotate(-12deg); }
@@ -74,6 +76,7 @@
 </section>
 <main class="sheet" id="sheet"></main>
 </div>
+<script src="./initial.js"></script>
 <script>
 (function () {
   'use strict';
@@ -83,13 +86,17 @@
   document.getElementById('deckname').textContent = '· ' + M.name;
   if (!M.gate) { document.getElementById('gate').hidden = true; document.getElementById('main').hidden = false; }
   var sheet = document.getElementById('sheet');
+  sheet.style.setProperty('--acc', M.accent || '#ff2d75');
+  var ini = window.AMInitial;
   var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   function foot(n) {
     return '<div class="foot"><span class="logo"></span>Against Morality' + (n > 1 ? '<span class="pick">PICK <b>' + n + '</b></span>' : '') + '</div>';
   }
   var html = M.black.map(function (b) {
     var n = (b.match(/____/g) || []).length;
-    return '<div class="card b' + (b.length > 80 ? ' long' : '') + '">' + esc(b).replace(/____/g, '<span class="blank"></span>') + foot(n) + '</div>';
+    var drop = ini && /^[A-Za-z0-9]/.test(b);
+    var art = ini ? '<span class="ini">' + ini.initialSvg(b) + '</span>' : '';
+    return '<div class="card b' + (b.length > 80 ? ' long' : '') + '">' + art + esc(drop ? b.slice(1) : b).replace(/____/g, '<span class="blank"></span>') + foot(n) + '</div>';
   }).concat(M.white.map(function (w) {
     return '<div class="card w' + (w.length > 60 ? ' long' : '') + '">' + esc(w) + foot(1) + '</div>';
   }));
