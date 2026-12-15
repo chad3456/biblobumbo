@@ -50,6 +50,7 @@ The `lit` deck (Lit & Geek) belongs to `.claude/agents/lit-card-writer.md`; leav
 The `x` deck (X Edition) is a fixed 400 + 1,000 special edition; leave `content/cards/x/` alone unless asked.
 The `design` deck (Design & Vibe Code, 18+) is an exclusive pack; leave `content/cards/design/` alone unless asked.
 The `diaspora` deck (Desi Abroad, 18+) is an exclusive pack; leave `content/cards/diaspora/` alone unless asked. Its research brief, `content/cards/diaspora/research.md`, is fair game for fresh India, US and Pop cards, and its hard lines apply everywhere.
+The `cousins` (Indian Cousins) and `wedding` (Indian Wedding) decks are 400-card 18+ exclusive packs; leave them alone unless asked. Every cousin is an adult, nothing sexual between cousins, and dowry jokes mock greedy in-laws, never the bride.
 
 Region and culture roasting is welcome and should be affectionate: every group gets roasted, including the players' own.
 

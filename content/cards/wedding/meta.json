@@ -1,0 +1,57 @@
+{
+ "order": 12,
+ "name": "Indian Wedding",
+ "tag": "Big fat, loud and drunk",
+ "age": "18+",
+ "gate": true,
+ "accent": "#dc2626",
+ "blurb": "An exclusive 400-card pack for the big fat Indian wedding: four-hour baraats, angry fufajis, kundli matching, joota chupai ransoms, cocktail-night confessions, the wedding mutton and a suhaag raat with 14 cousins outside the door.",
+ "players": [
+  "Dulha Bunty",
+  "Dulhan Pinky",
+  "Rishta Aunty"
+ ],
+ "rando": "The Pandit",
+ "quips": [
+  "Shubh mangal. Point.",
+  "32 out of 36 gunas. Winner.",
+  "Seven pheras of victory.",
+  "The aunties rate it 10/10. Point.",
+  "Fufaji is furious. Winner.",
+  "Paneer kam tha, but you win.",
+  "Baraat approved. Point.",
+  "Kanyadaan of points."
+ ],
+ "talk": {
+  "pre": [
+   "My card was approved by the astrologer.",
+   "This one's going in the wedding reel.",
+   "Dhol bajao, card aa raha hai.",
+   "Beta, play something sanskari. Just kidding."
+  ],
+  "read": [
+   "That's going in the sangeet roast.",
+   "Mama ji has entered the chat.",
+   "Who let the baraatis play?",
+   "Paneer kam, gaali zyada."
+  ],
+  "lose": [
+   "Kundli mismatch with the judge.",
+   "This judge is from the groom's side.",
+   "I'm sulking like fufaji now.",
+   "Lena-dena mein galti ho gayi."
+  ],
+  "gloat": [
+   "Shaadi mubarak to me.",
+   "Best baraati, undefeated.",
+   "Put me on the wedding card.",
+   "Bidaai for your hopes."
+  ]
+ },
+ "short": [
+  "Bunty",
+  "Pinky",
+  "Aunty",
+  "The Pandit"
+ ]
+}

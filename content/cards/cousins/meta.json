@@ -1,0 +1,57 @@
+{
+ "order": 11,
+ "name": "Indian Cousins",
+ "tag": "Bhai log, terrace edition",
+ "age": "18+",
+ "gate": true,
+ "accent": "#16a34a",
+ "blurb": "An exclusive 400-card pack for the cousins' WhatsApp group: Nani's house in May, terrace Old Monk, Canada cousins with fake accents, the topper turned alcoholic, Bunty's Royal Enfield, fufaji's ego and ₹40,000 never returned.",
+ "players": [
+  "Bunty Bhaiya",
+  "Pinky Didi",
+  "Canada Wala Chintu"
+ ],
+ "rando": "Fufaji",
+ "quips": [
+  "Mummy ko mat batana. Point.",
+  "Bhai ne bola, bhai ne kiya. Winner.",
+  "Terrace-approved. Point.",
+  "Nani would disown you. Winner.",
+  "That's going in the cousins group. Point.",
+  "Sharma ji's son could never.",
+  "Fufaji is sulking. You win.",
+  "Peg banta hai. Point."
+ ],
+ "talk": {
+  "pre": [
+   "Bhai, trust me, ye card fire hai.",
+   "Don't tell Masi what I'm about to play.",
+   "Ek peg aur, phir khelte hain.",
+   "This card is why I'm not allowed at Mama ji's."
+  ],
+  "read": [
+   "Saala, who raised you?",
+   "Ye toh family group mein jayega.",
+   "Bua is going to hear about this.",
+   "Bhai, chill kar."
+  ],
+  "lose": [
+   "Judge is clearly Nani's favourite.",
+   "Rigged, just like Dadi's will.",
+   "I'm leaving the group.",
+   "Fine. I'm telling Mummy."
+  ],
+  "gloat": [
+   "Family topper, once again.",
+   "Put it on the family tree.",
+   "Bhai log, bow down.",
+   "Sharma ji ka beta? Main hoon."
+  ]
+ },
+ "short": [
+  "Bunty",
+  "Pinky",
+  "Chintu",
+  "Fufaji"
+ ]
+}

@@ -35,6 +35,9 @@ export const blanks = (b: string) => Math.max(1, (b.match(/____/g) || []).length
 const bare = (t: string) => t.replace(/\.$/, '')
 const dot = (t: string) => (/[.!?"]$/.test(t) ? t : t + '.')
 
+/** Desi relatives and stock names that are always capitalised, even mid-sentence. */
+const NAMES = /^(Nani|Nana|Dadi|Dada|Dadaji|Masi|Mausi|Bua|Fufaji|Fufa|Chachi|Chacha|Chachu|Tauji|Tai|Mama|Mami|Jiju|Bhabhi|Didi|Bhaiya|Mummy|Papa|Bunty|Pinky|Chintu|Rocky|Pappu|Rahul|Sharma|Kevin|Brad|Gary)('s)?$/
+
 const SMALL = /^(A|An|The|My|Your|His|Her|Our|Their|Its|Some|This|That|These|Those|Being|Getting|Having|Making|Doing|Every|No|One|Two|Three|Ten|Too|Very|Just|Only|Not)\b/
 
 /**
@@ -46,6 +49,7 @@ function fit(answer: string, before: string): string {
   if (!before.trim() || /[.!?"]\s*$/.test(before)) return a
   if (SMALL.test(a)) return a[0].toLowerCase() + a.slice(1)
   const [first, ...rest] = a.split(' ')
+  if (NAMES.test(first)) return a
   // "Sharma ji's son", "Bunty bhai": a desi honorific after the first word marks it as a name
   if (/^(ji|ji's|bhai|bhai's|sahab|sahab's|bhaiya|didi|aunty|uncle|chacha|mama)$/i.test(rest[0] ?? '')) return a
   if (!rest.length || /'s$/.test(first) || /[A-Z]/.test(rest.join(' ')) || /[A-Z]/.test(first.slice(1))) return a
@@ -65,7 +69,7 @@ export function fillParts(black: string, answers: string[]): { text: string; hit
   let before = ''
   black.split(BLANK).forEach((seg, i, all) => {
     // "the moon!" then "." reads as "the moon!.", so the answer's own ! or ? wins
-    if (i > 0 && /[!?]$/.test(out[out.length - 1]?.text ?? '')) seg = seg.replace(/^\./, '')
+    if (i > 0 && /([!?]|[.!?]["'”’])$/.test(out[out.length - 1]?.text ?? '')) seg = seg.replace(/^\./, '')
     if (seg) out.push({ text: seg, hit: false })
     before += seg
     if (i < all.length - 1) {

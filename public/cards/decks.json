@@ -106,5 +106,29 @@
   "blurb": "An exclusive pack for the global desi diaspora: H-1B lotteries, Gulf uncles, Edison garba, Brampton house parties, drunk mamajis at the sangeet, Old Monk in a Diet Coke can and fourteen suitcases at exactly 23 kg.",
   "black": 125,
   "white": 370
+ },
+ {
+  "id": "cousins",
+  "order": 11,
+  "name": "Indian Cousins",
+  "tag": "Bhai log, terrace edition",
+  "age": "18+",
+  "gate": true,
+  "accent": "#16a34a",
+  "blurb": "An exclusive 400-card pack for the cousins' WhatsApp group: Nani's house in May, terrace Old Monk, Canada cousins with fake accents, the topper turned alcoholic, Bunty's Royal Enfield, fufaji's ego and ₹40,000 never returned.",
+  "black": 100,
+  "white": 300
+ },
+ {
+  "id": "wedding",
+  "order": 12,
+  "name": "Indian Wedding",
+  "tag": "Big fat, loud and drunk",
+  "age": "18+",
+  "gate": true,
+  "accent": "#dc2626",
+  "blurb": "An exclusive 400-card pack for the big fat Indian wedding: four-hour baraats, angry fufajis, kundli matching, joota chupai ransoms, cocktail-night confessions, the wedding mutton and a suhaag raat with 14 cousins outside the door.",
+  "black": 100,
+  "white": 300
  }
 ]
