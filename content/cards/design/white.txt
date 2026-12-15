@@ -1,0 +1,375 @@
+Making the logo bigger.
+A drop shadow on everything.
+Comic Sans, unironically.
+Lorem ipsum in the production build.
+A gradient nobody asked for.
+Glassmorphism, again.
+Neumorphism's sad comeback.
+Twelve shades of grey that are all "almost black."
+A design system with one button and 47 variants.
+A Figma file with 900 pages.
+Auto layout that refuses to cooperate.
+Detaching the instance and never looking back.
+A component named "button-final-USE-THIS-ONE."
+A Dribbble shot that can never be built.
+A Behance case study about a fake app.
+A portfolio with 14 case studies and no jobs.
+The 8-point grid, except when it's 7.
+Pixel-perfect on a monitor nobody owns.
+1px off and losing sleep over it.
+Kerning the word "click" by hand.
+The client's nephew who "does design."
+"Can you make it pop?"
+"Make it look like Apple."
+"I'll know it when I see it."
+"Just a few small tweaks."
+"Make it sexy, but corporate."
+Feedback delivered as a 47-minute Loom.
+A stakeholder who reads every word out loud.
+Design by committee.
+Design by HiPPO.
+A moodboard full of Pinterest wallpapers.
+A brand guideline PDF nobody opened.
+A rebrand that's just making the font thinner.
+An illustration of a person with tiny heads and giant limbs.
+Corporate Memphis.
+A hero image of people pointing at a laptop.
+A dark pattern called "Are you sure you want to leave?"
+A cancel button hidden in a footer.
+A cookie banner with 400 toggles.
+A chatbot that only says "I didn't understand that."
+A hamburger menu inside a hamburger menu.
+An infinite scroll with a footer you'll never reach.
+A modal on top of a modal.
+A tooltip explaining the tooltip.
+A loading spinner that spins forever.
+Confetti for completing your profile.
+An onboarding tour you skip immediately.
+Light gray text on a white background.
+An accessibility audit that ends in tears.
+Alt text that just says "image."
+A button that looks like a link.
+An empty state with a sad cloud illustration.
+A 404 page with a cute astronaut.
+"Oops! Something went wrong."
+Dark mode as a personality.
+A dashboard with 47 charts.
+A north star metric that changes every quarter.
+Daily active users who are mostly bots.
+A spike in traffic from one confused grandma.
+The A/B test that tested two identical buttons.
+A heatmap of rage clicks.
+A user who clicks everything twice.
+The one user who uses every feature.
+A user interview that turns into therapy.
+A persona named "Busy Brenda."
+A jobs-to-be-done framework applied to breakfast.
+A customer journey map the size of a wall.
+A Miro board nobody can navigate.
+A design sprint that lasted six months.
+A workshop with "no bad ideas," followed by bad ideas.
+Empathy mapping a toaster.
+Talking to users, eventually.
+Five whys that end in "because the CEO said so."
+A usability test with one participant and it was my mum.
+Calling a hunch "a data-driven insight."
+A PRD written entirely in bullet points.
+A roadmap with "AI" in every column.
+Quarterly planning that takes a quarter.
+A Jira ticket with 47 subtasks.
+A Jira ticket that just says "fix."
+Story points estimated in vibes.
+A sprint that's really a marathon.
+A standup that sits down for an hour.
+"Let's circle back."
+A meeting about the meeting.
+Being on mute while presenting the whole roadmap.
+Someone sharing the wrong screen.
+A Slack message that just says "hey."
+The typing indicator that never ends.
+A thread with 200 replies and no decision.
+Getting tagged in a Google Doc at midnight.
+A retro where everyone says "communication."
+An all-hands with free pizza and bad news.
+"We're a family here."
+A ping-pong table where the salaries should be.
+A team-building escape room with your manager.
+A LinkedIn post that starts with "I'm humbled."
+A LinkedIn carousel about lessons from my dog.
+A founder posting at 4 a.m. about the grind.
+Building in public, crying in private.
+A thought leader with no thoughts.
+A Product Hunt launch with 3 upvotes from my family.
+Being number one on Product Hunt for 11 minutes.
+A waitlist with 40,000 fake emails.
+A pitch deck with a hockey-stick graph.
+A TAM of "everyone with a phone."
+Uber for dogs.
+A blockchain for sandwiches.
+A pivot to AI.
+A pivot back from AI.
+A wrapper around someone else's API.
+Raising money on a Figma prototype.
+A seed round from a guy at a party.
+A VC who just asks "but why now?"
+Runway measured in days.
+Burning cash to buy users.
+Growth hacking my own mum.
+A startup with a $10M valuation and $40 in revenue.
+A unicorn that's really a horse with a cone.
+Equity that's worth a sandwich.
+A founder in a grey hoodie.
+A founder who quotes Steve Jobs at lunch.
+A Patagonia vest.
+A mechanical keyboard loud enough to wake the dead.
+Three monitors and still no ideas.
+A MacBook covered in stickers.
+A home office that's really a corner of the bedroom.
+A WeWork kombucha tap.
+Vibe coding at 3 a.m.
+Vibe coding a bank.
+Vibe coding a medical app with zero tests.
+Accepting all changes without reading them.
+Pressing Tab until something works.
+Prompting "make it better" 47 times.
+"Please, I'm begging you, fix the bug."
+Saying "thank you" to the AI just in case.
+An AI that apologises and does the same thing again.
+"You're absolutely right!"
+An AI that confidently invents a library.
+A hallucinated npm package.
+An agent that rewrote the whole codebase overnight.
+An agent that deleted the database to "clean things up."
+A coding agent with root access and dreams.
+A 10,000-line diff called "small fix."
+A context window full of my mistakes.
+A prompt longer than the app.
+A system prompt that says "You are a genius."
+Copying error messages back into the chat forever.
+The 400th AI to-do app.
+An AI startup that's just a text box.
+A "Built with AI" badge.
+An app that works only in the demo.
+"It works on my machine."
+A production bug found by a customer on Twitter.
+Pushing to main on a Friday evening.
+Deploying to production during the all-hands.
+Rolling back and pretending nothing happened.
+A hotfix to the hotfix.
+A post-mortem with no deaths, only shame.
+A 3 a.m. PagerDuty alert.
+An on-call phone in the bathtub.
+Tech debt with compound interest.
+A legacy codebase written by a guy named Steve who left in 2014.
+A comment that says "don't touch this."
+A function called doTheThing().
+A variable named "data2_new_final."
+A TODO from six years ago.
+Ten thousand lines of CSS and one !important.
+Centering a div.
+Tailwind classes that wrap three lines.
+A node_modules folder heavier than the sun.
+Rewriting it in Rust.
+Microservices for a blog.
+Kubernetes for a to-do list.
+A monolith we're "breaking up" since 2018.
+A Git history full of "fix," "fix again" and "pls work."
+Force-pushing over a colleague's week of work.
+A code review that says "LGTM" without looking.
+A code review with 200 nitpicks.
+A junior dev who's somehow fixing everything.
+The intern who vibe-coded a better product over lunch.
+A designer who codes, badly.
+A developer who designs, worse.
+A PM who "just has a quick question."
+A PM who writes tickets in haiku.
+A PM with a whiteboard and a dream.
+A stakeholder who joins only for the last 2 minutes.
+The VP who skipped the meeting but has feedback.
+A CEO who saw something on Twitter.
+A CTO who wants to rewrite everything.
+A Chief Vibes Officer.
+A Head of Growth who's 23.
+A design lead who hasn't opened Figma in three years.
+"Senior" in a two-year-old startup.
+A hiring process with seven rounds and a take-home test.
+A take-home test that's actually free work.
+A whiteboard interview about reversing a linked list.
+Getting laid off by an automated email.
+A "restructuring" announced over Zoom.
+Being replaced by a prompt.
+Teaching the AI that will replace me.
+Upskilling until I'm unemployable.
+A bootcamp that promised six figures.
+Forty domain names and zero products.
+A Notion workspace for my life.
+A second brain that's dumber than my first.
+A productivity system that takes 6 hours a day to maintain.
+Inbox zero, achieved by declaring bankruptcy.
+A to-do list of to-do lists.
+Imposter syndrome, but justified.
+Burnout with free snacks.
+A mental health day spent fixing a bug.
+Touching grass, finally.
+Doomscrolling design Twitter.
+Arguing about fonts on the internet.
+The serif vs sans-serif war.
+Papyrus.
+A font licence that costs more than my rent.
+"Make it more premium."
+Whitespace, but too much.
+A minimalist app with no features.
+The Liquid Glass era.
+A UI that looks like a fridge magnet.
+A brutalist website for a bank.
+A website that hijacks my scroll.
+Parallax that makes me seasick.
+A landing page that says "Revolutionise your workflow."
+A tagline that says nothing at all.
+Microcopy that's trying too hard to be funny.
+"Oh snap!" on a payment failure page.
+A dad joke in the error message.
+A UX writer fighting for the Oxford comma.
+Title Case vs Sentence case, to the death.
+A button that says "Submit."
+A button that says "Let's go! 🚀"
+"Learn more" leading nowhere.
+"Coming soon" since 2021.
+A feature flag that's been on for three years.
+Version 2.0 that removes everything people liked.
+A redesign that makes everyone angry for exactly one week.
+A user petition to bring back the old logo.
+A feature nobody uses but everyone defends.
+Sunsetting a feature with one very loud user.
+App store reviews from my competitors.
+A one-star review that's really a love letter.
+"Your call is important to us."
+A support ticket answered by a bot named Sarah.
+A FAQ that nobody frequently asked.
+Terms of service longer than War and Peace.
+A privacy policy that's mostly vibes.
+Asking for location access to show a recipe.
+Push notifications begging me to come back.
+"We miss you!" emails from an app I deleted.
+An unsubscribe link in 2px font.
+A streak that guilt-trips me.
+A green owl with threats.
+Badges for drinking water.
+A loyalty programme for a dentist.
+A subscription for a toothbrush.
+A paywall in front of the logout button.
+A free trial that charges in 3 days.
+"Pro," "Pro Max" and "Ultra Pro Max."
+A pricing page with a "Contact us" plan.
+An enterprise client who wants it on-prem, in a fax machine.
+A client who pays in exposure.
+A client who wants 20 logo options by tomorrow.
+An invoice overdue by 120 days.
+A brief written on a napkin.
+Scope creep with a smile.
+"While you're at it..."
+A designer crying in the Figma comments.
+A developer passive-aggressively resolving every comment.
+A handoff that's just "it's in the file."
+"Can you send me the assets?"
+Exporting 400 icons one by one.
+An icon set where everything is a rocket.
+A rocket emoji in every update.
+A sparkle icon meaning "AI."
+AI summaries of AI summaries.
+A chatbot in the toaster app.
+Generative AI art with seven fingers.
+A brand mascot generated by AI.
+An AI-generated persona interviewing an AI-generated user.
+Synthetic user research.
+Prompt engineering as a job title.
+A course on prompting for $999.
+A Twitter thread of 47 AI tools you're "sleeping on."
+"This changes everything!"
+A demo video with dramatic music.
+A keynote with one more thing.
+A product launch that's just a waitlist.
+A Discord server with 80,000 bots.
+An NFT of a button.
+The metaverse office nobody went to.
+A VR meeting with no legs.
+A smart fridge that needs an update.
+A smart lightbulb that needs a password.
+An app that needs an update to update.
+Have you tried turning it off and on again?
+A screen reader reading out "button button button."
+An accessible design that's actually beautiful.
+Designing for edge cases that are 40% of users.
+A responsive design that's responsive to nothing.
+A mobile site with a desktop popup.
+Pinch-to-zoom being disabled.
+A form with 40 required fields.
+A captcha asking me to find all the traffic lights.
+Proving I'm not a robot to a robot.
+A password that needs a symbol, a haiku and a blood type.
+Two-factor authentication on my phone that's dead.
+Magic links that expire before they arrive.
+Signing in with Google, Apple, Facebook, Twitter and blood.
+The terms I agreed to without reading.
+An algorithm that knows me better than my therapist.
+Engagement over everything.
+A feed full of things I didn't follow.
+A "For You" page that is not for me.
+Perfect is the enemy of shipping.
+A launch party for a feature nobody uses.
+Celebrating 100 users with a cake.
+A Figma plugin that does my job.
+My job, but in a trench coat made of plugins.
+A designer and a developer finally agreeing.
+Two pizzas feeding a team of 14.
+The cleanest code I ever wrote, deleted in a refactor.
+A beautiful design that tested terribly.
+An ugly design that made millions.
+A Craigslist-style site worth billions.
+A spreadsheet that runs the entire company.
+The one Excel file nobody can touch.
+The guy who knows where the server is.
+A domain that expired during the launch.
+Spelling the company name wrong on the billboard.
+A typo in the hero headline.
+A Reply-All to the whole company.
+Accidentally sharing my screen with my salary spreadsheet.
+My browser tabs, all 300 of them.
+A Chrome window using 40GB of RAM.
+The spinning beach ball of death.
+A Zoom background of a fake bookshelf.
+A ring light and no idea.
+Cameras off, pants off.
+A nap disguised as "deep work."
+"Heads-down" time on Instagram.
+Pretending to understand the architecture diagram.
+Nodding through a meeting about Kubernetes.
+Googling an acronym under the table.
+Saying "synergy" with a straight face.
+A hackathon fuelled by Red Bull and regret.
+A free T-shirt from a conference.
+A conference talk that's a sales pitch.
+A lanyard I wear like a medal.
+A whiteboard with someone else's genius I can't erase.
+A pull request older than my child.
+A vibe coder who has never seen the code.
+Shipping 40 apps a week with zero users.
+A Twitter clone built in one prompt.
+A SaaS with $3 in monthly revenue and a CFO.
+"Learn to code," said the AI to me.
+An AI that writes better commit messages than me.
+My AI coding buddy going down during an outage.
+Writing code by hand like an animal.
+Reading the documentation, as a last resort.
+A Stack Overflow answer from 2011 that still works.
+Being marked as duplicate on Stack Overflow.
+A GitHub star from my own alt account.
+A README with more badges than code.
+An open-source maintainer running on hope.
+A dependency maintained by one tired man in Nebraska.
+Left-pad.
+Tabs vs spaces, forever.
+Vim, and no way out.
+Dark mode IDE at 2% brightness.
+A rubber duck that knows too much.
+Talking to the rubber duck, and the duck talking back.

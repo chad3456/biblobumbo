@@ -94,5 +94,17 @@
   "blurb": "The special edition: 400 black and 1,000 white cards of sex, slang, Gen Z brain rot, ideologies, movies, literature and dark humour, written in the spirit of Seinfeld, BoJack, Rick and Morty, Adult Swim, Always Sunny and South Park.",
   "black": 400,
   "white": 1000
+ },
+ {
+  "id": "design",
+  "order": 9,
+  "name": "Design & Vibe Code",
+  "tag": "Make the logo bigger",
+  "age": "13+",
+  "gate": false,
+  "accent": "#7c3aed",
+  "blurb": "An exclusive 500-card pack for product designers, PMs, devs and vibe coders: Figma chaos, design crits, Jira tickets, standups, startup pitches, AI agents gone rogue and the eternal question of making the logo bigger.",
+  "black": 125,
+  "white": 375
  }
 ]

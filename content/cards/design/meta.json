@@ -1,0 +1,56 @@
+{
+ "order": 9,
+ "name": "Design & Vibe Code",
+ "tag": "Make the logo bigger",
+ "age": "13+",
+ "accent": "#7c3aed",
+ "blurb": "An exclusive 500-card pack for product designers, PMs, devs and vibe coders: Figma chaos, design crits, Jira tickets, standups, startup pitches, AI agents gone rogue and the eternal question of making the logo bigger.",
+ "players": [
+  "Pixel-Perfect Priya",
+  "Vibe Coder Vik",
+  "PM Pooja"
+ ],
+ "rando": "The Stakeholder",
+ "quips": [
+  "Ship it. Point.",
+  "LGTM. Winner.",
+  "That card passed QA, somehow.",
+  "Pixel-perfect. Point.",
+  "The A/B test agrees. Winner.",
+  "Merged to main. Point.",
+  "The logo got bigger. You win.",
+  "No notes. Literally none. Point."
+ ],
+ "talk": {
+  "pre": [
+   "My card is in the design system now.",
+   "I vibe-coded this one in 30 seconds.",
+   "Quick sync before you judge?",
+   "Trust the process. And my card."
+  ],
+  "read": [
+   "Who let the PM play?",
+   "That one needs a Jira ticket.",
+   "I felt that in my Figma file.",
+   "Can we make that card pop more?"
+  ],
+  "lose": [
+   "The judge has stakeholder energy.",
+   "Let's circle back on this decision.",
+   "My card was pixel-perfect and you picked a hotfix.",
+   "Filing a bug report against the judge."
+  ],
+  "gloat": [
+   "Shipped. Celebrated. Undefeated.",
+   "That's what product-market fit looks like.",
+   "Ten-x player, sorry.",
+   "Adding this win to my portfolio case study."
+  ]
+ },
+ "short": [
+  "Priya",
+  "Vik",
+  "Pooja",
+  "The Stakeholder"
+ ]
+}

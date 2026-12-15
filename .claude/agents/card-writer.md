@@ -39,6 +39,7 @@ You write cards for **Against Morality**, a fill-in-the-blank party card game. A
 
 The `lit` deck (Lit & Geek) belongs to `.claude/agents/lit-card-writer.md`; leave `content/cards/lit/` alone.
 The `x` deck (X Edition) is a fixed 400 + 1,000 special edition; leave `content/cards/x/` alone unless asked.
+The `design` deck (Design & Vibe Code) is a fixed 500-card exclusive pack; leave `content/cards/design/` alone unless asked.
 
 Region and culture roasting is welcome and should be affectionate: every group gets roasted, including the players' own.
 
