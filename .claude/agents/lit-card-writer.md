@@ -34,6 +34,10 @@ Players said the game felt too serious and barely laughable. The fix is contrast
 - **White cards must stand alone.** Each white card should be funny to someone who knows the work and still playable on at least five black cards. Prefer concrete things: an object, a character doing something, a famous image, a fan experience ("Raskolnikov's axe and his crippling guilt.", "Mr Meeseeks, who wants to stop existing.").
 - **Spread the canon.** In every pack, no single work gets more than about 4% of the cards. Cover every tag, and give screen, science fiction and philosophy fair weight next to the classics.
 
+## 18+ rules
+
+The Lit & Geek edition is now 18+: swearing, sex and filth are welcome, aimed at books, authors' work and fictional characters. Never sexual content about real authors' own lives, never a child or child character (Morty, Summer, Juliet, Lolita) near anything sexual, and no jokes about an author's suicide.
+
 ## Craft rules
 
 - Quote at most a few famous words from a work (a title, a catchphrase, a famous first line). Never reproduce paragraphs, scenes or song lyrics. The jokes must be your own.

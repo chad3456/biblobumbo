@@ -83,8 +83,8 @@ describe('Game', () => {
 describe('built decks', () => {
   const dir = path.resolve(process.cwd(), 'public/cards') + '/'
   const list = JSON.parse(fs.readFileSync(dir + 'decks.json', 'utf8')) as { id: string }[]
-  it('has the ten decks', () => {
-    expect(list.map((d) => d.id).sort()).toEqual(['adults', 'design', 'diaspora', 'family', 'india', 'kids', 'lit', 'pop', 'us', 'x'])
+  it('has the nine decks', () => {
+    expect(list.map((d) => d.id).sort()).toEqual(['adults', 'design', 'diaspora', 'family', 'india', 'lit', 'pop', 'us', 'x'])
   })
   it.each(list.map((d) => d.id))('%s has cards, quips and chatter, with no duplicates', (id) => {
     const d = JSON.parse(fs.readFileSync(dir + id + '.json', 'utf8')) as Deck
@@ -122,6 +122,7 @@ describe('capitals in the punchline', () => {
     expect(fill('I blame ____.', ["Mummy's chappal."])).toBe("I blame Mummy's chappal.")
     expect(fill('I blame ____.', ['Google Maps.'])).toBe('I blame Google Maps.')
     expect(fill('I blame ____.', ['Kanye.'])).toBe('I blame Kanye.')
+    expect(fill('I blame ____.', ["Sharma ji's son's vasectomy."])).toBe("I blame Sharma ji's son's vasectomy.")
     expect(fill('____ ruined Diwali.', ['A wet sock.'])).toBe('A wet sock ruined Diwali.')
     expect(fill('I unfollowed my ex and ____.', ['To the moon!'])).toBe('I unfollowed my ex and to the moon!')
   })

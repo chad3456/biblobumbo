@@ -46,6 +46,8 @@ function fit(answer: string, before: string): string {
   if (!before.trim() || /[.!?"]\s*$/.test(before)) return a
   if (SMALL.test(a)) return a[0].toLowerCase() + a.slice(1)
   const [first, ...rest] = a.split(' ')
+  // "Sharma ji's son", "Bunty bhai": a desi honorific after the first word marks it as a name
+  if (/^(ji|ji's|bhai|bhai's|sahab|sahab's|bhaiya|didi|aunty|uncle|chacha|mama)$/i.test(rest[0] ?? '')) return a
   if (!rest.length || /'s$/.test(first) || /[A-Z]/.test(rest.join(' ')) || /[A-Z]/.test(first.slice(1))) return a
   return a[0].toLowerCase() + a.slice(1)
 }

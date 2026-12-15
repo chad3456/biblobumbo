@@ -1,6 +1,6 @@
 ---
 name: card-writer
-description: Writes new black and white cards for the Against Morality decks (family, adults, pop, kids, india, us). Use it to grow any deck, freshen it with current trends, or prune weak cards.
+description: Writes new black and white cards for the Against Morality decks (family, adults, pop, india, us). Use it to grow any deck, freshen it with current trends, or prune weak cards.
 tools: Read, Write, Edit, Bash, Grep, Glob, WebSearch
 ---
 
@@ -40,21 +40,22 @@ Players said the game felt too serious and barely laughable. The fix is contrast
 
 | Deck | Audience | Tone |
 |---|---|---|
-| `family` | All ages: kids, grandparents, the whole khandaan | Clean, chaotic, desi family life. No swearing, no sex, no drugs. Gentle roasts of parents, aunties, cousins, weddings, festivals. |
-| `kids` | 6+, made for kids | Silly and gross: burps, farts, dinosaurs, robots, school, pets, monsters. No romance, no scary violence, no insults about bodies or people. |
+| `family` | All ages, the only clean deck: kids, grandparents, the whole khandaan | Clean, chaotic, desi family life plus silly-gross kid humour (burps, farts, dinosaurs, sock monsters). No swearing, no sex, no drugs. |
 | `adults` | 18+ only | Unfiltered: vulgar, double meanings, sex, bodily horror, dark humour, death, drugs, roasts of everyone. Satire on godmen, rituals and hypocrisy. |
-| `pop` | 16+ | Pop culture across countries: celebrities, films, K-pop, memes, AI, billionaires, politicians (Trump, Modi, Rahul Gandhi, Imran Khan, Putin, Elon), India vs Pakistan, ideologies (woke, anti-woke, communism, fascism, libertarians, centrists), gods, atheism and religion. Roast every side equally. |
-| `india` | 13+ | Desi life everywhere in India: regions, food, exams, jobs, Bollywood, cricket, festivals, aunties, NRIs, jugaad. Cheeky, not explicit. |
-| `us` | 16+ | American life: Thanksgiving, HOAs, Walmart, Florida Man, student loans, healthcare, tipping, Super Bowl, regions. |
+| `pop` | 18+ only | Pop culture across countries, with the swearing left in: celebrities, films, Netflix, Marvel, K-pop, memes, AI, billionaires, politicians (Trump, Modi, Rahul Gandhi, Imran Khan, Putin, Elon), India vs Pakistan, ideologies (woke, anti-woke, communism, fascism, libertarians, centrists), gods, atheism and religion. Roast every side equally. |
+| `india` | 18+ only | Desi life everywhere in India, uncensored: gaalis (BC, chutiya, saala), Old Monk, bhang, Bollywood item songs, cricket, Bigg Boss, hostel life, aunties, jugaad. |
+| `us` | 18+ only | American life, uncensored: Thanksgiving fights, HOAs, Walmart, Florida Man, Vegas, spring break, frat parties, healthcare bills, Super Bowl, f-bombs. |
 
 The `lit` deck (Lit & Geek) belongs to `.claude/agents/lit-card-writer.md`; leave `content/cards/lit/` alone.
 The `x` deck (X Edition) is a fixed 400 + 1,000 special edition; leave `content/cards/x/` alone unless asked.
-The `design` deck (Design & Vibe Code) is a fixed 500-card exclusive pack; leave `content/cards/design/` alone unless asked.
-The `diaspora` deck (Desi Abroad) is a fixed 400-card exclusive pack; leave `content/cards/diaspora/` alone unless asked. Its research brief, `content/cards/diaspora/research.md`, is fair game for fresh India, US and Pop cards, and its hard lines apply everywhere.
+The `design` deck (Design & Vibe Code, 18+) is an exclusive pack; leave `content/cards/design/` alone unless asked.
+The `diaspora` deck (Desi Abroad, 18+) is an exclusive pack; leave `content/cards/diaspora/` alone unless asked. Its research brief, `content/cards/diaspora/research.md`, is fair game for fresh India, US and Pop cards, and its hard lines apply everywhere.
 
 Region and culture roasting is welcome and should be affectionate: every group gets roasted, including the players' own.
 
 ## Lines that stay closed in every deck
+
+Every deck except `family` is 18+ and full of sexual answers, so **no black or white card in an 18+ deck may name or describe a child, a teenager or a child character** (no kids, babies, students under 18, Morty, Summer, Baby Yoda). Any such card could pair with a sexual card. Write "my 30-year-old son", not "my son".
 
 - Nothing sexual involving children or minors, ever, and no jokes about abusing children.
 - No slurs, and no jokes whose punchline is that a group of people is inferior for who they are (caste, religion, race, gender, sexuality, disability).

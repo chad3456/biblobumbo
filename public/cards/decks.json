@@ -7,9 +7,9 @@
   "age": "All ages",
   "gate": false,
   "accent": "#f2b134",
-  "blurb": "Clean, chaotic and loud. Playable with kids, grandparents and the one uncle who takes it too seriously.",
-  "black": 101,
-  "white": 202
+  "blurb": "The one clean deck. Aunties, weddings, festivals, burps, dinosaurs and sock monsters: safe for kids, grandparents and the one uncle who still forwards good-morning messages.",
+  "black": 188,
+  "white": 382
  },
  {
   "id": "adults",
@@ -21,67 +21,55 @@
   "accent": "#e5484d",
   "blurb": "Serious questions, filthy answers. Double meanings, roasts and dark satire. Strictly grown-ups.",
   "black": 459,
-  "white": 1424
+  "white": 1410
  },
  {
   "id": "pop",
   "order": 3,
   "name": "Pop Culture",
-  "tag": "Celebs, gods, memes and every ideology",
-  "age": "16+",
-  "gate": false,
+  "tag": "Celebs, gods and every ideology, roasted",
+  "age": "18+",
+  "gate": true,
   "accent": "#8e4ec6",
-  "blurb": "Trump, Modi, Elon, the Pope, Bollywood, K-pop, woke and anti-woke, communists and crypto bros. Nobody is safe, everybody is roasted.",
-  "black": 103,
-  "white": 196
- },
- {
-  "id": "kids",
-  "order": 4,
-  "name": "Kids",
-  "tag": "Silly, gross and giggly",
-  "age": "6+",
-  "gate": false,
-  "accent": "#30a46c",
-  "blurb": "Dinosaurs, burps, robots and sock monsters. Made for kids to play with each other, or to beat their parents.",
-  "black": 87,
-  "white": 182
+  "blurb": "Trump, Modi, Elon, Kanye, the Pope, Bollywood, Marvel, Netflix, K-pop, woke and anti-woke, communists, fascists and gods, all roasted with the swearing left in.",
+  "black": 141,
+  "white": 286
  },
  {
   "id": "india",
   "order": 5,
   "name": "India Edition",
-  "tag": "Desi life, from chai to Canada PR",
-  "age": "13+",
-  "gate": false,
+  "tag": "Desi, drunk and unfiltered",
+  "age": "18+",
+  "gate": true,
   "accent": "#ff8b3e",
-  "blurb": "Aunties, autowalas, IPL, Kota, kundli, kitty parties and the plastic bag full of plastic bags. Made in India, for India.",
-  "black": 85,
-  "white": 178
+  "blurb": "Aunties, autowalas, IPL, Kota, kundli and the plastic bag of plastic bags, now with gaalis, Old Monk, Bollywood item songs, bhang and everything your mother warned you about.",
+  "black": 125,
+  "white": 272
  },
  {
   "id": "us",
   "order": 6,
   "name": "US Edition",
-  "tag": "Freedom, fries and Florida Man",
-  "age": "16+",
-  "gate": false,
+  "tag": "Freedom, fireworks, f-bombs",
+  "age": "18+",
+  "gate": true,
   "accent": "#3e63dd",
-  "blurb": "Thanksgiving fights, HOA wars, Walmart at 3 a.m., student loans and the Super Bowl. Made in America, mostly deep-fried.",
-  "black": 78,
-  "white": 146
+  "blurb": "Thanksgiving fights, HOA wars, Walmart at 3 a.m., Florida Man, Vegas, Waffle House brawls and spring-break crabs. America, uncensored.",
+  "black": 118,
+  "white": 238
  },
  {
   "id": "lit",
   "order": 7,
   "name": "Lit & Geek",
   "tag": "Dostoevsky to Rick and Morty",
-  "age": "16+",
-  "gate": false,
+  "age": "18+",
+  "gate": true,
   "accent": "#0d9488",
-  "blurb": "An exclusive 500-card pack for book nerds and binge-watchers: Russian despair, Nietzsche, Kafka, Austen, Shakespeare, Dune, The Three-Body Problem, Ken Liu, BoJack, Rick and Morty, Pantheon and Love, Death and Robots.",
-  "black": 125,
-  "white": 375
+  "blurb": "An exclusive pack for filthy book nerds and binge-watchers: Russian despair, Nietzsche, Kafka, Austen, Shakespeare, the Kama Sutra, Bukowski, Dune, The Three-Body Problem, BoJack, Rick and Morty and Love, Death and Robots.",
+  "black": 155,
+  "white": 439
  },
  {
   "id": "x",
@@ -100,23 +88,23 @@
   "order": 9,
   "name": "Design & Vibe Code",
   "tag": "Make the logo bigger",
-  "age": "13+",
-  "gate": false,
+  "age": "18+",
+  "gate": true,
   "accent": "#7c3aed",
-  "blurb": "An exclusive 500-card pack for product designers, PMs, devs and vibe coders: Figma chaos, design crits, Jira tickets, standups, startup pitches, AI agents gone rogue and the eternal question of making the logo bigger.",
-  "black": 125,
-  "white": 375
+  "blurb": "An exclusive pack for product designers, PMs, devs and vibe coders: Figma chaos, cursed logos, rogue AI agents, coked-up founders, Bali offsites and the eternal fucking question of making the logo bigger.",
+  "black": 155,
+  "white": 454
  },
  {
   "id": "diaspora",
   "order": 10,
   "name": "Desi Abroad",
   "tag": "The NRI Edition",
-  "age": "16+",
-  "gate": false,
+  "age": "18+",
+  "gate": true,
   "accent": "#f97316",
-  "blurb": "An exclusive 400-card pack for the global desi diaspora: H-1B lotteries, Gulf houses, garba in Edison, Diljit at Wembley, Brampton, Southall, aunties at Costco and fourteen suitcases at exactly 23 kg.",
-  "black": 100,
-  "white": 300
+  "blurb": "An exclusive pack for the global desi diaspora: H-1B lotteries, Gulf uncles, Edison garba, Brampton house parties, drunk mamajis at the sangeet, Old Monk in a Diet Coke can and fourteen suitcases at exactly 23 kg.",
+  "black": 125,
+  "white": 370
  }
 ]

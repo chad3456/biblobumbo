@@ -1,10 +1,10 @@
 {
  "order": 5,
  "name": "India Edition",
- "tag": "Desi life, from chai to Canada PR",
- "age": "13+",
+ "tag": "Desi, drunk and unfiltered",
+ "age": "18+",
  "accent": "#ff8b3e",
- "blurb": "Aunties, autowalas, IPL, Kota, kundli, kitty parties and the plastic bag full of plastic bags. Made in India, for India.",
+ "blurb": "Aunties, autowalas, IPL, Kota, kundli and the plastic bag of plastic bags, now with gaalis, Old Monk, Bollywood item songs, bhang and everything your mother warned you about.",
  "quips": [
   "Ekdum desi. Point.",
   "Sharma ji is jealous. Winner.",
@@ -45,5 +45,6 @@
   "Bunty",
   "Sharma ji",
   "Chachu"
- ]
+ ],
+ "gate": true
 }

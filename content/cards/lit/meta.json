@@ -2,9 +2,9 @@
  "order": 7,
  "name": "Lit & Geek",
  "tag": "Dostoevsky to Rick and Morty",
- "age": "16+",
+ "age": "18+",
  "accent": "#0d9488",
- "blurb": "An exclusive 500-card pack for book nerds and binge-watchers: Russian despair, Nietzsche, Kafka, Austen, Shakespeare, Dune, The Three-Body Problem, Ken Liu, BoJack, Rick and Morty, Pantheon and Love, Death and Robots.",
+ "blurb": "An exclusive pack for filthy book nerds and binge-watchers: Russian despair, Nietzsche, Kafka, Austen, Shakespeare, the Kama Sutra, Bukowski, Dune, The Three-Body Problem, BoJack, Rick and Morty and Love, Death and Robots.",
  "players": [
   "Existential Ira",
   "Book Club Bunty",
@@ -52,5 +52,6 @@
   "Bunty",
   "Dev",
   "The Narrator"
- ]
+ ],
+ "gate": true
 }

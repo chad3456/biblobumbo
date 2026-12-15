@@ -1,10 +1,10 @@
 {
  "order": 6,
  "name": "US Edition",
- "tag": "Freedom, fries and Florida Man",
- "age": "16+",
+ "tag": "Freedom, fireworks, f-bombs",
+ "age": "18+",
  "accent": "#3e63dd",
- "blurb": "Thanksgiving fights, HOA wars, Walmart at 3 a.m., student loans and the Super Bowl. Made in America, mostly deep-fried.",
+ "blurb": "Thanksgiving fights, HOA wars, Walmart at 3 a.m., Florida Man, Vegas, Waffle House brawls and spring-break crabs. America, uncensored.",
  "quips": [
   "Freedom wins. Point.",
   "That was so American it tipped 30%.",
@@ -45,5 +45,6 @@
   "Chad",
   "Uncle Rick",
   "Randy"
- ]
+ ],
+ "gate": true
 }

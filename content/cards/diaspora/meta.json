@@ -2,9 +2,9 @@
  "order": 10,
  "name": "Desi Abroad",
  "tag": "The NRI Edition",
- "age": "16+",
+ "age": "18+",
  "accent": "#f97316",
- "blurb": "An exclusive 400-card pack for the global desi diaspora: H-1B lotteries, Gulf houses, garba in Edison, Diljit at Wembley, Brampton, Southall, aunties at Costco and fourteen suitcases at exactly 23 kg.",
+ "blurb": "An exclusive pack for the global desi diaspora: H-1B lotteries, Gulf uncles, Edison garba, Brampton house parties, drunk mamajis at the sangeet, Old Monk in a Diet Coke can and fourteen suitcases at exactly 23 kg.",
  "players": [
   "H-1B Harsh",
   "Edison Aunty",
@@ -52,5 +52,6 @@
   "Aunty",
   "Uncle",
   "The Visa Officer"
- ]
+ ],
+ "gate": true
 }
