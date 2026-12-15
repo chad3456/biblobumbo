@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
-import { Game, fill, blanks, type Deck } from './engine'
+import { Game, fill, fillParts, punch, blanks, HAND, type Deck } from './engine'
 
 function seeded(seed = 7) {
   let s = seed
@@ -29,9 +29,9 @@ describe('fill', () => {
 })
 
 describe('Game', () => {
-  it('deals five cards to everyone and starts with a bot judge', () => {
+  it('deals seven cards to everyone and starts with a bot judge', () => {
     const g = new Game(deck(), seeded())
-    expect(g.players.slice(0, 4).every((p) => p.hand.length === 5)).toBe(true)
+    expect(g.players.slice(0, 4).every((p) => p.hand.length === HAND)).toBe(true)
     expect(g.judge).toBe(1)
     expect(g.phase).toBe('play')
   })
@@ -94,5 +94,35 @@ describe('built decks', () => {
     expect(d.quips.length).toBeGreaterThan(3)
     for (const k of ['pre', 'read', 'lose', 'gloat'] as const) expect(d.talk[k].length).toBeGreaterThan(0)
     expect(d.black.every((b) => blanks(b) <= 2)).toBe(true)
+  })
+})
+
+describe('punchlines', () => {
+  it('marks the answer inside the full sentence', () => {
+    expect(fillParts('The jury found ____ guilty.', ['A pigeon.'])).toEqual([
+      { text: 'The jury found ', hit: false },
+      { text: 'a pigeon', hit: true },
+      { text: ' guilty.', hit: false },
+    ])
+    expect(fillParts('Why am I sad?', ['Taxes'])).toEqual([
+      { text: 'Why am I sad? ', hit: false },
+      { text: 'Taxes.', hit: true },
+    ])
+  })
+
+  it('rates a blunt answer above one that explains its own joke', () => {
+    expect(punch('Diarrhoea.')).toBeGreaterThan(punch("Prometheus's liver, the original hangover."))
+  })
+})
+
+describe('capitals in the punchline', () => {
+  it('lower-cases a common answer mid-sentence but keeps names', () => {
+    expect(fill('My cousin is obsessed with ____.', ['A smelly shoe.'])).toBe('My cousin is obsessed with a smelly shoe.')
+    expect(fill('Cold showers, ____ and ____.', ['Snorting grandpa.', 'Pity sex.'])).toBe('Cold showers, snorting grandpa and pity sex.')
+    expect(fill('I blame ____.', ["Mummy's chappal."])).toBe("I blame Mummy's chappal.")
+    expect(fill('I blame ____.', ['Google Maps.'])).toBe('I blame Google Maps.')
+    expect(fill('I blame ____.', ['Kanye.'])).toBe('I blame Kanye.')
+    expect(fill('____ ruined Diwali.', ['A wet sock.'])).toBe('A wet sock ruined Diwali.')
+    expect(fill('I unfollowed my ex and ____.', ['To the moon!'])).toBe('I unfollowed my ex and to the moon!')
   })
 })

@@ -13,6 +13,16 @@ You write cards for **Against Morality**, a fill-in-the-blank party card game. A
 - `content/cards/keywords/*.txt`: comma-separated topic seeds by domain. Mine them for ideas and add new seeds you discover (trends, new films, new memes). Grow the bank every run.
 - After editing, run `npm run cards` (builds `public/cards/*.json`), then `npm run cards -- --check` and `npx vitest run src/cards`.
 
+## The laugh rule (read this first)
+
+Players said the game felt too serious and barely laughable. The fix is contrast: a straight man and a punchline.
+
+- **Black cards are the straight man.** Write them like a news anchor, a judge, a scientist, a eulogy, a museum plaque, a philosophy exam or a board meeting. Grand, formal, serious: "The coroner's report listed the cause of death as ____." "After 40 years of research, NASA has confirmed the Moon is made of ____." The black card should never be the joke on its own.
+- **White cards are the punchline.** Short, blunt, concrete and a bit stupid: "Diarrhoea." "A wet sock." "Dadi's chappal." "A man named Doug." Under about 30 characters is ideal. A thing you can picture beats an idea.
+- **Never explain the joke on a white card.** No ", which…", ", but…" or "…, the original hangover" tails. "Prometheus's liver, the original hangover." is a finished joke and kills every black card it lands on. "Prometheus's liver." works everywhere.
+- **Test every card by pairing it.** Read a new black card with five random white cards from the deck, and a new white card under five random black cards. If fewer than two pairings get a laugh, rewrite or drop it.
+- **Mix:** aim for about 2 straight-man black cards for every 1 jokey or personal one ("My toxic trait is ____."), and about 2 blunt white cards for every 1 reference card.
+
 ## Card craft
 
 - **Black cards** sound serious, grand or oddly specific: philosophy, science, history, scripture, news anchors, nature documentaries, wedding speeches, film dialogue. The gap between the solemn black card and the silly white card is the joke.

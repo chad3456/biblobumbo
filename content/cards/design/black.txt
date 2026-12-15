@@ -1,9 +1,5 @@
 The client loved it but wants it to "pop" more, so we added ____.
-My design system has 400 components and none of them are ____.
-Feedback from the CEO: "Can we make the logo bigger and add ____?"
 The PRD is 40 pages long and every page just says ____.
-I asked the AI for a login page and it gave me ____.
-Vibe coding is going great. The app works, but only because of ____.
 It works on my machine, which is powered entirely by ____.
 User research revealed that users actually want ____.
 The A/B test is in, and the winner was ____.
@@ -19,22 +15,17 @@ The new onboarding flow has 14 steps, and step 9 is ____.
 Our dark mode is just ____ with the lights off.
 The stakeholder walked in and said, "I'm not a designer, but ____."
 The AI agent has been running all night and has produced ____.
-I pushed to production on a Friday and now ____.
 Copy for the empty state: "Nothing here yet. Try ____."
 The 404 page is cuter than ____.
-My Figma file is called "Final_final_v7_" and it contains ____.
 The most-used component in our app is ____.
 The intern's vibe-coded side project just raised $4M for ____.
 Every design crit eventually turns into a discussion about ____.
 Accessibility audit result: fails on contrast, alt text and ____.
 Our users don't read. They just ____.
 The PM's roadmap for Q3: ____, ____ and vibes.
-I told the AI to "make it better" and it ____.
-LinkedIn post: "I fired my whole team and replaced them with ____."
 The hamburger menu is hiding ____.
 The cookie banner covers half the screen and asks about ____.
 After 8 hours of prompting, the AI finally understood ____.
-My terminal history is just me saying "please" to ____.
 The design handoff went smoothly, apart from ____.
 The dev looked at my mockup and said, "We can't build ____."
 Behind every great product is a Slack channel full of ____.
@@ -49,26 +40,20 @@ Senior designer energy is knowing when to say ____.
 The UX writer spent three days on the word ____.
 Our NPS is negative 40, mostly because of ____.
 The user flow diagram looks like ____.
-I'm a 10x engineer. Nine of the x's are ____.
 The AI says it fixed the bug. It actually just deleted ____.
 Our tech debt is mostly ____ at this point.
 Our new feature is a toggle that turns on ____.
 The design system's border-radius is 8px, except for ____.
-My portfolio case study is 6,000 words about ____.
 The client's moodboard is just ____.
-I asked for honest feedback and got ____.
 The CTO's architecture diagram is ____ with arrows.
 The startup offsite in Bali was mostly ____.
 They called it a "learning experience." It was ____.
-The usability test participant spent ten minutes looking for ____.
 Our MVP was minimum, barely viable, and mostly ____.
 Gen Z interns call our app "____."
 Claude, Cursor and Copilot walked into a bar and built ____.
-My vibe-coded app's database is secretly ____.
 The press release calls it "AI-powered." It's actually ____.
 The README just says "Run it and pray to ____."
 The OKR for this quarter: increase ____ by 300%.
-I ran out of tokens right when the AI was about to fix ____.
 The one design principle that rules them all: ____.
 Every product eventually becomes ____ with a chatbot.
 The 3 a.m. production incident was caused by ____.
@@ -78,11 +63,9 @@ The developer's toxic trait is ____.
 The PM's toxic trait is ____.
 Notes from the user interview: "They mostly talked about ____."
 The growth hack that got us 1 million users: ____.
-I added ____ to the button and conversions doubled.
 Steve Jobs would have hated ____.
 Why does the app need access to my ____?
 Our app has 2 users. One of them is ____.
-I was hired to design an app and ended up designing ____.
 The kickoff meeting had 23 attendees and one goal: ____.
 They said "make it like Apple." They meant ____.
 The vibe coder's commit message: "____."
@@ -90,36 +73,53 @@ The prompt that finally worked: "You are an expert in ____."
 In the hackathon we built ____ in 24 hours.
 The user persona is a 34-year-old named Priya who loves ____.
 The pivot to AI has made our product ____.
-My job title is now "Head of ____."
 At the all-hands, the CEO announced ____.
 The last thing to load on our homepage is ____.
-I'd rather ____ than update another Jira ticket.
 The real MVP was ____ all along.
 Designing in production is like ____.
 The AI generated a beautiful UI with one small issue: ____.
 The quarterly planning spreadsheet has a tab called "____."
 Microcopy for the error state: "Oops! ____."
 Sales promised the client ____, and now we have to build it.
-My stack: React, Tailwind and ____.
 The app store review just says "____. One star."
 Before you ship, always check for ____.
 The engineering estimate was "two days." It took two months because of ____.
 The design team's Spotify playlist is called "____."
 The founder's Twitter bio says "Building ____."
-My screen time report is mostly ____.
 ____: it's not a bug, it's a feature.
 The dashboard has 47 charts and none of them explain ____.
-I left my job to vibe-code ____ full time.
 The product's tagline is "____, reimagined."
 The code review comment just says "____?"
-My agent opened 300 pull requests, all about ____.
 The legacy codebase is held together by ____.
 The rebrand cost $2M and changed ____.
 The user didn't churn, they just discovered ____.
-I asked the AI to center a div and it ____.
 "We'll fix it in v2," said everyone about ____.
 Every SaaS landing page has a hero section, three icons and ____.
 Real designers don't use ____.
 The design brief said "minimal." The client wanted ____ and ____.
 Today's productivity hack: ____.
-The meeting could have been an email. The email could have been ____.
+In a landmark keynote, Apple unveiled its most revolutionary product yet: ____.
+The Bauhaus manifesto, page one: "Form follows ____."
+The Nobel Prize in Economics goes to groundbreaking research on ____.
+After 18 months of discovery research, the team's key insight was ____.
+The board has approved a $40 million budget for ____.
+In his final interview, the legendary designer said his greatest influence was ____.
+The Museum of Modern Art has acquired ____ for its permanent collection.
+The Series B term sheet includes one unusual clause: ____.
+The postmortem concluded the outage was caused by ____.
+Engineering's 50-page RFC proposes replacing the database with ____.
+Gartner's latest report names ____ as the most disruptive technology of the decade.
+The keynote ended with Tim Cook saying, "One more thing: ____."
+The Harvard Business Review case study is about our failed bet on ____.
+The SEC is investigating our startup for ____.
+According to the user research, our core user's deepest fear is ____.
+At Davos, the AI panel's conclusion was ____.
+The accessibility lawsuit centres on ____.
+The founders' prenup covers equity, IP and ____.
+The quarterly earnings call was dominated by questions about ____.
+Dieter Rams' eleventh principle of good design: ____.
+The data clearly shows our churn is driven by ____.
+The CEO's resignation letter blamed ____.
+The design award jury praised the work for its "fearless use of ____."
+The AI safety team has flagged ____ as an existential risk.
+The final slide of the pitch deck: "The future is ____."

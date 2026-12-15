@@ -8,8 +8,8 @@
   "gate": false,
   "accent": "#f2b134",
   "blurb": "Clean, chaotic and loud. Playable with kids, grandparents and the one uncle who takes it too seriously.",
-  "black": 66,
-  "white": 134
+  "black": 101,
+  "white": 202
  },
  {
   "id": "adults",
@@ -20,8 +20,8 @@
   "gate": true,
   "accent": "#e5484d",
   "blurb": "Serious questions, filthy answers. Double meanings, roasts and dark satire. Strictly grown-ups.",
-  "black": 415,
-  "white": 1329
+  "black": 459,
+  "white": 1424
  },
  {
   "id": "pop",
@@ -32,8 +32,8 @@
   "gate": false,
   "accent": "#8e4ec6",
   "blurb": "Trump, Modi, Elon, the Pope, Bollywood, K-pop, woke and anti-woke, communists and crypto bros. Nobody is safe, everybody is roasted.",
-  "black": 74,
-  "white": 136
+  "black": 103,
+  "white": 196
  },
  {
   "id": "kids",
@@ -44,8 +44,8 @@
   "gate": false,
   "accent": "#30a46c",
   "blurb": "Dinosaurs, burps, robots and sock monsters. Made for kids to play with each other, or to beat their parents.",
-  "black": 57,
-  "white": 128
+  "black": 87,
+  "white": 182
  },
  {
   "id": "india",
@@ -56,8 +56,8 @@
   "gate": false,
   "accent": "#ff8b3e",
   "blurb": "Aunties, autowalas, IPL, Kota, kundli, kitty parties and the plastic bag full of plastic bags. Made in India, for India.",
-  "black": 55,
-  "white": 119
+  "black": 85,
+  "white": 178
  },
  {
   "id": "us",
@@ -68,8 +68,8 @@
   "gate": false,
   "accent": "#3e63dd",
   "blurb": "Thanksgiving fights, HOA wars, Walmart at 3 a.m., student loans and the Super Bowl. Made in America, mostly deep-fried.",
-  "black": 48,
-  "white": 97
+  "black": 78,
+  "white": 146
  },
  {
   "id": "lit",

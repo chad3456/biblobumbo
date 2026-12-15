@@ -149,6 +149,13 @@ body.am-body {
 .am-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding-top: 10px; }
 .am-row .am-card { aspect-ratio: 4 / 5; }
 .am-row .am-card p { font-size: 15px; }
+.am-hand-row { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.am-hand-row .am-card p { font-size: 14px; }
+/* Answers read as the full sentence, with the white card's words punched out in bold */
+.am-row .am-card.said { aspect-ratio: auto; min-height: 210px; }
+.am-row .am-card.said p { font-size: 14px; line-height: 1.35; font-weight: 500; }
+.am-row .am-card.said p span { opacity: 0.62; }
+.am-row .am-card.said p strong { color: inherit; font-weight: 800; font-size: 16px; background: color-mix(in srgb, var(--acc, #888) 18%, transparent); border-radius: 4px; padding: 0 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .am-loading, .am-err { color: var(--am-muted); text-align: center; padding: 40px 0; }
 
 /* Rules and print */

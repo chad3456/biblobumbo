@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
-import { BLANK, Game, RANDO, type Deck, type DeckInfo } from '../cards/engine'
+import { BLANK, Game, fillParts, RANDO, type Deck, type DeckInfo } from '../cards/engine'
 import '../cards/cardgame.css'
 
 const store = {
@@ -43,13 +43,17 @@ function BlackCard({ text, answers, need, big }: { text: string; answers?: strin
   )
 }
 
-function WhiteCard({ text, onClick, selected, order, dim, owner, win, hidden }: {
+function WhiteCard({ text, onClick, selected, order, dim, owner, win, hidden, black }: {
   text: string; onClick?: () => void; selected?: boolean; order?: number; dim?: boolean; owner?: string; win?: boolean; hidden?: boolean
+  /** When set, show the whole sentence with this play dropped in, so the punchline lands. */
+  black?: { card: string; answers: string[] }
 }) {
-  const cls = 'am-card am-white' + (selected ? ' sel' : '') + (dim ? ' dim' : '') + (win ? ' win' : '') + (hidden ? ' face-down' : '') + (onClick ? ' tap' : '')
+  const cls = 'am-card am-white' + (selected ? ' sel' : '') + (dim ? ' dim' : '') + (win ? ' win' : '') + (hidden ? ' face-down' : '') + (onClick ? ' tap' : '') + (black ? ' said' : '')
   const inner = (
     <>
-      <p>{hidden ? '' : text}</p>
+      {hidden ? <p /> : black ? (
+        <p>{fillParts(black.card, black.answers).map((part, i) => (part.hit ? <strong key={i}>{part.text}</strong> : <span key={i}>{part.text}</span>))}</p>
+      ) : <p>{text}</p>}
       <footer><Logo /> Against Morality</footer>
       {order ? <span className="am-order">{order}</span> : null}
       {owner && <span className="am-owner">{owner}</span>}
@@ -191,6 +195,7 @@ function Table({ deck, decks, onDeck }: { deck: Deck; decks: DeckInfo[]; onDeck:
                 <WhiteCard
                   key={k}
                   text={pl.cards.join(' / ')}
+                  black={{ card: g.black, answers: pl.cards }}
                   hidden={k >= shown && !showOwners}
                   win={k === g.winner}
                   owner={showOwners ? (pl.p === 0 ? 'You' : g.short(pl.p)) : undefined}
@@ -205,7 +210,7 @@ function Table({ deck, decks, onDeck }: { deck: Deck; decks: DeckInfo[]; onDeck:
           <p className="am-label">
             {youJudge ? 'Your hand (you are judging this round)' : canPlay ? (g.need > 1 ? `Your hand: tap ${g.need} cards, in order` : 'Your hand: tap a card to play it') : 'Your hand'}
           </p>
-          <div className="am-row">
+          <div className="am-row am-hand-row">
             {you.hand.map((c, i) => {
               const o = g.sel.indexOf(i)
               return (

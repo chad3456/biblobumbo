@@ -24,7 +24,7 @@ export type Play = { p: number; cards: string[] }
 export type Player = { name: string; score: number; hand: string[]; bot: boolean }
 export type Line = { who: number; text: string } | null
 
-export const HAND = 5
+export const HAND = 7
 export const WIN = 5
 export const BLANK = '____'
 export const RANDO = 4
@@ -35,11 +35,55 @@ export const blanks = (b: string) => Math.max(1, (b.match(/____/g) || []).length
 const bare = (t: string) => t.replace(/\.$/, '')
 const dot = (t: string) => (/[.!?"]$/.test(t) ? t : t + '.')
 
+const SMALL = /^(A|An|The|My|Your|His|Her|Our|Their|Its|Some|This|That|These|Those|Being|Getting|Having|Making|Doing|Every|No|One|Two|Three|Ten|Too|Very|Just|Only|Not)\b/
+
+/**
+ * Lower-case the answer's first letter when it lands mid-sentence ("obsessed with a wet sock"),
+ * but leave names alone: single words, possessives ("Mummy's chappal") and cards with other capitals.
+ */
+function fit(answer: string, before: string): string {
+  const a = bare(answer)
+  if (!before.trim() || /[.!?"]\s*$/.test(before)) return a
+  if (SMALL.test(a)) return a[0].toLowerCase() + a.slice(1)
+  const [first, ...rest] = a.split(' ')
+  if (!rest.length || /'s$/.test(first) || /[A-Z]/.test(rest.join(' ')) || /[A-Z]/.test(first.slice(1))) return a
+  return a[0].toLowerCase() + a.slice(1)
+}
+
 /** The black card with the white answers dropped into its blanks, or appended to a question. */
 export function fill(black: string, answers: string[]): string {
   if (!black.includes(BLANK)) return black + ' ' + answers.map(dot).join(' ')
-  let i = 0
-  return black.replace(/____/g, () => (answers[i] !== undefined ? bare(answers[i++]) : BLANK))
+  return fillParts(black, answers).map((p) => p.text).join('')
+}
+
+/** The filled card split into pieces, with the answers marked so the UI can highlight the punchline. */
+export function fillParts(black: string, answers: string[]): { text: string; hit: boolean }[] {
+  if (!black.includes(BLANK)) return [{ text: black + ' ', hit: false }, ...answers.map((a) => ({ text: dot(a), hit: true }))]
+  const out: { text: string; hit: boolean }[] = []
+  let before = ''
+  black.split(BLANK).forEach((seg, i, all) => {
+    // "the moon!" then "." reads as "the moon!.", so the answer's own ! or ? wins
+    if (i > 0 && /[!?]$/.test(out[out.length - 1]?.text ?? '')) seg = seg.replace(/^\./, '')
+    if (seg) out.push({ text: seg, hit: false })
+    before += seg
+    if (i < all.length - 1) {
+      const text = answers[i] !== undefined ? fit(answers[i], before) : BLANK
+      out.push({ text, hit: true })
+      before += text
+    }
+  })
+  return out
+}
+
+/**
+ * A rough guess at how hard a white card lands. Short, blunt answers beat long ones that
+ * explain their own joke, so bots favour those instead of playing at random.
+ */
+export function punch(card: string): number {
+  let s = 3 - card.length / 14
+  if (/, (which|but|the|who|because|now|again|like|as|and|for|in|on|from|with|still)\b/i.test(card)) s -= 1.2
+  if (/\b(which|but)\b/i.test(card)) s -= 0.6
+  return s
 }
 
 export function shuffle<T>(a: T[], rng: Rng): T[] {
@@ -124,7 +168,11 @@ export class Game {
     for (let p = 1; p < 4; p++) {
       if (p === this.judge) continue
       const hand = this.players[p].hand
-      const cards = shuffle(hand.slice(), this.rng).slice(0, this.need)
+      const cards = hand
+        .map((c) => ({ c, s: punch(c) + this.rng() * 2.5 }))
+        .sort((a, b) => b.s - a.s)
+        .slice(0, this.need)
+        .map((x) => x.c)
       this.players[p].hand = hand.filter((c) => !cards.includes(c))
       this.played.push({ p, cards })
     }
@@ -170,7 +218,18 @@ export class Game {
 
   /** The bot judge decides after the reveal. */
   botJudge() {
-    if (this.phase === 'reveal') this.pick(Math.floor(this.rng() * this.played.length))
+    if (this.phase === 'reveal') this.pick(this.bestPlay())
+  }
+
+  /** The play a bot judge likes best: the punchiest answer, with some taste for chaos. */
+  private bestPlay(): number {
+    let best = 0
+    let top = -Infinity
+    this.played.forEach((pl, k) => {
+      const s = pl.cards.reduce((t, c) => t + punch(c), 0) / pl.cards.length + this.rng() * 3
+      if (s > top) [top, best] = [s, k]
+    })
+    return best
   }
 
   pick(k: number) {
@@ -206,7 +265,7 @@ export class Game {
   /** Let the computer play or judge for you. */
   auto() {
     if (this.phase === 'play' && this.judge !== 0) {
-      this.sel = shuffle([0, 1, 2, 3, 4], this.rng).slice(0, this.need)
+      this.sel = shuffle(this.players[0].hand.map((_, i) => i), this.rng).slice(0, this.need)
       this.submit()
     } else if (this.phase === 'judge') this.pick(Math.floor(this.rng() * this.played.length))
   }
