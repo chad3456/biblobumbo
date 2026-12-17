@@ -142,5 +142,17 @@
   "blurb": "An exclusive 454-card pack that roasts every party equally: 8 p.m. addresses, 15 lakh, EVM excuses, Nehru blame, resort politics, ED raids, GST slabs, Godi media, revdi freebies, Tharoor's dictionary, potholes and the babu's lunch break.",
   "black": 100,
   "white": 354
+ },
+ {
+  "id": "filmy",
+  "order": 14,
+  "name": "Filmy Headlines",
+  "tag": "Real news, filmy replies",
+  "age": "18+",
+  "gate": true,
+  "accent": "#ca8a04",
+  "blurb": "An exclusive 578-card pack: black cards are real headlines from India and the US (tariffs, Truth Social, 8 p.m. addresses, Howdy Modi, DOGE, Ambani weddings), white cards are dialogue from Hera Pheri, Hungama, Bhool Bhulaiyaa and every Priyadarshan chaos comedy, plus Brooklyn Nine-Nine, Friends, The Office, Marvel, BoJack, The Last of Us and 50 more shows.",
+  "black": 145,
+  "white": 433
  }
 ]

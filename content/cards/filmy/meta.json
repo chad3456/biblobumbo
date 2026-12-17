@@ -1,0 +1,57 @@
+{
+ "order": 14,
+ "name": "Filmy Headlines",
+ "tag": "Real news, filmy replies",
+ "age": "18+",
+ "gate": true,
+ "accent": "#ca8a04",
+ "blurb": "An exclusive 578-card pack: black cards are real headlines from India and the US (tariffs, Truth Social, 8 p.m. addresses, Howdy Modi, DOGE, Ambani weddings), white cards are dialogue from Hera Pheri, Hungama, Bhool Bhulaiyaa and every Priyadarshan chaos comedy, plus Brooklyn Nine-Nine, Friends, The Office, Marvel, BoJack, The Last of Us and 50 more shows.",
+ "players": [
+  "Baburao",
+  "Captain Holt",
+  "Breaking News Anchor"
+ ],
+ "rando": "Majnu Bhai",
+ "quips": [
+  "Ye Baburao ka style hai. Point.",
+  "Cool cool cool. You win.",
+  "BINGPOT! Point.",
+  "Picture abhi baaki hai. Winner.",
+  "That's what she said. Point.",
+  "Noice. Smort. Winner.",
+  "Perfectly balanced. You win.",
+  "Breaking news: point to you."
+ ],
+ "talk": {
+  "pre": [
+   "Utha le re baba, ye card khelne do.",
+   "Twenty-five din mein point double.",
+   "This card is the one who knocks.",
+   "Control Uday, control. Okay, playing."
+  ],
+  "read": [
+   "Ye kya bakwaas hai?",
+   "Title of your sex tape.",
+   "Oh. My. God.",
+   "Kitne aadmi the is joke mein?"
+  ],
+  "lose": [
+   "We were on a break!",
+   "Galti se mistake ho gaya.",
+   "I declare bankruptcy!",
+   "Not great, not terrible."
+  ],
+  "gloat": [
+   "I am Iron Man.",
+   "Legen, wait for it, dary.",
+   "Main apni favourite hoon.",
+   "Jhukega nahi saala."
+  ]
+ },
+ "short": [
+  "Baburao",
+  "Holt",
+  "Anchor",
+  "Majnu Bhai"
+ ]
+}

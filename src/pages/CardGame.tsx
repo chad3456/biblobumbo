@@ -78,7 +78,7 @@ function Hero({ total, onPlay }: { total: number; onPlay: () => void }) {
         <h1>Serious questions.<br />Terrible answers.</h1>
         <p className="am-lede">
           The black card asks something grand. Everyone answers with their worst white card. The judge picks the biggest laugh.
-          Twelve decks: one clean enough for Dadi, eleven strictly 18+ and deeply unholy{total ? `, ${fmt(total)} original cards` : ''}, and new ones written every day.
+          Thirteen decks: one clean enough for Dadi, twelve strictly 18+ and deeply unholy{total ? `, ${fmt(total)} original cards` : ''}, and new ones written every day.
         </p>
         <div className="am-cta">
           <button className="am-btn primary" onClick={onPlay}>Play now, free</button>
@@ -99,7 +99,7 @@ function Decks({ decks, current, onPick }: { decks: DeckInfo[]; current: string;
     <section className="am-section" id="decks">
       <div className="am-head">
         <h2>Pick your poison</h2>
-        <p>Same rules, twelve very different rooms.</p>
+        <p>Same rules, thirteen very different rooms.</p>
       </div>
       <div className="am-decks">
         {decks.map((d) => (
