@@ -130,5 +130,17 @@
   "blurb": "An exclusive 400-card pack for the big fat Indian wedding: four-hour baraats, angry fufajis, kundli matching, joota chupai ransoms, cocktail-night confessions, the wedding mutton and a suhaag raat with 14 cousins outside the door.",
   "black": 100,
   "white": 300
+ },
+ {
+  "id": "politics",
+  "order": 13,
+  "name": "Indian Politics & Policy",
+  "tag": "Mitron, it's a masterstroke",
+  "age": "18+",
+  "gate": true,
+  "accent": "#0891b2",
+  "blurb": "An exclusive 454-card pack that roasts every party equally: 8 p.m. addresses, 15 lakh, EVM excuses, Nehru blame, resort politics, ED raids, GST slabs, Godi media, revdi freebies, Tharoor's dictionary, potholes and the babu's lunch break.",
+  "black": 100,
+  "white": 354
  }
 ]

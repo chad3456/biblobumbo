@@ -1,0 +1,57 @@
+{
+ "order": 13,
+ "name": "Indian Politics & Policy",
+ "tag": "Mitron, it's a masterstroke",
+ "age": "18+",
+ "gate": true,
+ "accent": "#0891b2",
+ "blurb": "An exclusive 454-card pack that roasts every party equally: 8 p.m. addresses, 15 lakh, EVM excuses, Nehru blame, resort politics, ED raids, GST slabs, Godi media, revdi freebies, Tharoor's dictionary, potholes and the babu's lunch break.",
+ "players": [
+  "Netaji",
+  "Prime-Time Anchor",
+  "IT Cell Intern"
+ ],
+ "rando": "The Babu",
+ "quips": [
+  "Masterstroke. Point.",
+  "The nation wants to know: you win.",
+  "Passed by voice vote. Winner.",
+  "Ordinance issued. Point.",
+  "The IT cell is trending this. Winner.",
+  "Opposition walked out. You win.",
+  "Sabka saath, sabka point.",
+  "Notified in the Gazette. Winner."
+ ],
+ "talk": {
+  "pre": [
+   "Mitron, aaj raat ek card khelunga.",
+   "This card has been fact-checked by WhatsApp.",
+   "Off the record, this one's a masterstroke.",
+   "My party high command approved this card."
+  ],
+  "read": [
+   "Sedition, but make it funny.",
+   "Is this anti-national? Asking for a friend.",
+   "Ye toh prime time pe chalega.",
+   "Somebody call the PIB fact-check."
+  ],
+  "lose": [
+   "EVM tampering. Obviously.",
+   "Moral victory. I'll take it.",
+   "Recount. Recount. Recount.",
+   "This judge has been bought by the opposition."
+  ],
+  "gloat": [
+   "Landslide. Ladoos for everyone.",
+   "Mandate of the people, bow down.",
+   "Ab ki baar, meri sarkar.",
+   "Swearing in at 2 a.m., baby."
+  ]
+ },
+ "short": [
+  "Netaji",
+  "Anchor",
+  "Intern",
+  "The Babu"
+ ]
+}
