@@ -81,3 +81,5 @@ Each run, look for what people are laughing at right now: new releases, viral me
 6. Report how many cards you added per deck, with your five favourites.
 
 The `filmy` (Filmy Headlines) deck is an 18+ exclusive pack; leave it alone unless asked. Black cards are real India and US news and politics; white cards are short dialogue or references from Priyadarshan comedies, other Bollywood, Hollywood and TV. Keep quotes to short catchphrases, no child characters, no tragedies, and real leaders only through public statements and events.
+
+The `hypocrites` (Hypocrites) deck is an 18+ ideology-satire pack where every card has a cuss word; leave it alone unless asked. Roast the hypocrisy of every side equally. Jokes hit beliefs people choose and the gap between preaching and doing, never race, religion, caste, gender identity or sexuality. Nazis are the target, never their victims: no Holocaust or genocide jokes, no slurs (including "libtard").

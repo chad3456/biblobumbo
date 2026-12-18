@@ -1,0 +1,57 @@
+{
+ "order": 15,
+ "name": "Hypocrites",
+ "tag": "Every side, equally full of shit",
+ "age": "18+",
+ "gate": true,
+ "accent": "#a21caf",
+ "blurb": "An exclusive 474-card pack roasting the gap between what every ideology preaches and what it does: woke brands, MAGA uncles, tankies, libertarians, crypto bros, godmen, bhakts, Khan Market liberals, alpha-male podcasters and neo-Nazi losers. Every card swears.",
+ "players": [
+  "Woke Wanda",
+  "MAGA Mike",
+  "Comrade Kunal"
+ ],
+ "rando": "The Centrist",
+ "quips": [
+  "Hypocritical as fuck. Point.",
+  "Both sides hate this. Winner.",
+  "Cancelled. You win.",
+  "Peak bullshit. Point.",
+  "Holy shit, that's accurate. Winner.",
+  "Your ideology is showing. Point.",
+  "Fuck it, you win.",
+  "The Ministry of Hypocrisy approves."
+ ],
+ "talk": {
+  "pre": [
+   "Check your fucking privilege before this card.",
+   "This card is morally superior to yours, asshole.",
+   "I'm not political, but this shit is.",
+   "Do your own research on this card."
+  ],
+  "read": [
+   "Problematic as fuck.",
+   "That's some both-sides bullshit.",
+   "Who the fuck raised you?",
+   "I'm offended, and I love it."
+  ],
+  "lose": [
+   "Rigged by the fucking elites.",
+   "Fake news. Stop the steal.",
+   "I'm being silenced, damn it.",
+   "This judge is a goddamn shill."
+  ],
+  "gloat": [
+   "Morally superior, as fuck.",
+   "Bow down, you hypocrites.",
+   "History is on my damn side.",
+   "Woke up a winner, motherfuckers."
+  ]
+ },
+ "short": [
+  "Wanda",
+  "Mike",
+  "Kunal",
+  "Centrist"
+ ]
+}

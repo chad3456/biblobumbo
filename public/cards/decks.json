@@ -154,5 +154,17 @@
   "blurb": "An exclusive 578-card pack: black cards are real headlines from India and the US (tariffs, Truth Social, 8 p.m. addresses, Howdy Modi, DOGE, Ambani weddings), white cards are dialogue from Hera Pheri, Hungama, Bhool Bhulaiyaa and every Priyadarshan chaos comedy, plus Brooklyn Nine-Nine, Friends, The Office, Marvel, BoJack, The Last of Us and 50 more shows.",
   "black": 145,
   "white": 433
+ },
+ {
+  "id": "hypocrites",
+  "order": 15,
+  "name": "Hypocrites",
+  "tag": "Every side, equally full of shit",
+  "age": "18+",
+  "gate": true,
+  "accent": "#a21caf",
+  "blurb": "An exclusive 474-card pack roasting the gap between what every ideology preaches and what it does: woke brands, MAGA uncles, tankies, libertarians, crypto bros, godmen, bhakts, Khan Market liberals, alpha-male podcasters and neo-Nazi losers. Every card swears.",
+  "black": 119,
+  "white": 355
  }
 ]
