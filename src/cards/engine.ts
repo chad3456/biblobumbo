@@ -38,7 +38,7 @@ const dot = (t: string) => (/[.!?"]$/.test(t) ? t : t + '.')
 /** Desi relatives and stock names that are always capitalised, even mid-sentence. */
 const NAMES = /^(Nani|Nana|Dadi|Dada|Dadaji|Masi|Mausi|Bua|Fufaji|Fufa|Chachi|Chacha|Chachu|Tauji|Tai|Mama|Mami|Jiju|Bhabhi|Didi|Bhaiya|Mummy|Papa|Bunty|Pinky|Chintu|Rocky|Pappu|Rahul|Sharma|Kevin|Brad|Gary)('s)?$/
 
-const SMALL = /^(A|An|The|My|Your|His|Her|Our|Their|Its|Some|This|That|These|Those|Being|Getting|Having|Making|Doing|Every|No|One|Two|Three|Ten|Too|Very|Just|Only|Not)\b/
+const SMALL = /^(A|An|The|My|Your|His|Her|Our|Their|Its|Some|This|That|These|Those|Being|Getting|Having|Making|Doing|Every|All|No|One|Two|Three|Ten|Too|Very|Just|Only|Not)\b/
 
 /**
  * Lower-case the answer's first letter when it lands mid-sentence ("obsessed with a wet sock"),

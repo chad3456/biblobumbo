@@ -1,0 +1,57 @@
+{
+ "order": 16,
+ "name": "Assemble After Dark",
+ "tag": "Heroes, unzipped",
+ "age": "18+",
+ "gate": true,
+ "accent": "#be123c",
+ "blurb": "An exclusive 477-card filthy Marvel parody pack: Thor's other hammer, America's ass, Ant-Man's size problem, Mr. Fantastic's reach, Deadpool's safe word, the Sakaar orgy ship and every Infinity Stone used wrong. Adult characters only; nothing about the actors.",
+ "players": [
+  "Deadpool",
+  "Thor's Other Hammer",
+  "The Grandmaster"
+ ],
+ "rando": "Uatu the Watcher",
+ "quips": [
+  "Worthy. Point.",
+  "Maximum effort. You win.",
+  "Hail Hydra, point to you.",
+  "That's America's ass-level good. Winner.",
+  "Perfectly balanced. Point.",
+  "Snapped. You win.",
+  "Avengers, assemble on this card. Winner.",
+  "The Grandmaster is pleased. Point."
+ ],
+ "talk": {
+  "pre": [
+   "Maximum effort on this card.",
+   "Brace yourself, this one's unholy.",
+   "I can do this all day.",
+   "Breaking the fourth wall to play this."
+  ],
+  "read": [
+   "Language!",
+   "The Watcher just looked away.",
+   "Disney's lawyers just fainted.",
+   "Puny card."
+  ],
+  "lose": [
+   "I don't feel so good.",
+   "Rigged by the TVA.",
+   "That's a pruning offence.",
+   "Thanos would've picked mine."
+  ],
+  "gloat": [
+   "I am inevitable.",
+   "I am Iron Man.",
+   "Bow before your god.",
+   "Wakanda forever, losers."
+  ]
+ },
+ "short": [
+  "Deadpool",
+  "Hammer",
+  "Grandmaster",
+  "The Watcher"
+ ]
+}

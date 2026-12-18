@@ -1,0 +1,57 @@
+{
+ "order": 17,
+ "name": "Party of One",
+ "tag": "Table for one, forever",
+ "age": "18+",
+ "gate": true,
+ "accent": "#64748b",
+ "blurb": "An exclusive 400-card pack about the funny side of being alone: Peter Parker's empty apartment after No Way Home, Wilson the volleyball, Bengaluru PG rooms, the Zomato guy as your longest relationship, Arijit at 3 a.m., talking to your plant and being everyone's emergency contact.",
+ "players": [
+  "Forgotten Peter",
+  "Wilson the Volleyball",
+  "The Zomato Guy"
+ ],
+ "rando": "Your Plant",
+ "quips": [
+  "Seen. Point.",
+  "Table for one wins.",
+  "Wilson approves. Point.",
+  "Too relatable. Winner.",
+  "That hurt. You win.",
+  "Your plant says point.",
+  "The ceiling fan agrees. Winner.",
+  "Alexa, give them the point."
+ ],
+ "talk": {
+  "pre": [
+   "Hey, it's me. You don't remember me.",
+   "Nobody asked, but here's my card.",
+   "Playing this alone, as usual.",
+   "My only friend suggested this card."
+  ],
+  "read": [
+   "Too real, bro.",
+   "Who hurt you?",
+   "I need to lie down.",
+   "That's my entire weekend."
+  ],
+  "lose": [
+   "Even the cards left me.",
+   "Left on seen again.",
+   "Fine, I'll talk to my plant.",
+   "Typical. Story of my life."
+  ],
+  "gloat": [
+   "Finally, someone noticed me.",
+   "I won! Who do I even tell?",
+   "Celebrating with a cake for one.",
+   "Main character, no supporting cast."
+  ]
+ },
+ "short": [
+  "Peter",
+  "Wilson",
+  "Zomato Guy",
+  "Your Plant"
+ ]
+}

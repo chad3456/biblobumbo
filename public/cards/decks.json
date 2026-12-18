@@ -166,5 +166,29 @@
   "blurb": "An exclusive 474-card pack roasting the gap between what every ideology preaches and what it does: woke brands, MAGA uncles, tankies, libertarians, crypto bros, godmen, bhakts, Khan Market liberals, alpha-male podcasters and neo-Nazi losers. Every card swears.",
   "black": 119,
   "white": 355
+ },
+ {
+  "id": "marvel",
+  "order": 16,
+  "name": "Assemble After Dark",
+  "tag": "Heroes, unzipped",
+  "age": "18+",
+  "gate": true,
+  "accent": "#be123c",
+  "blurb": "An exclusive 477-card filthy Marvel parody pack: Thor's other hammer, America's ass, Ant-Man's size problem, Mr. Fantastic's reach, Deadpool's safe word, the Sakaar orgy ship and every Infinity Stone used wrong. Adult characters only; nothing about the actors.",
+  "black": 121,
+  "white": 356
+ },
+ {
+  "id": "lonely",
+  "order": 17,
+  "name": "Party of One",
+  "tag": "Table for one, forever",
+  "age": "18+",
+  "gate": true,
+  "accent": "#64748b",
+  "blurb": "An exclusive 400-card pack about the funny side of being alone: Peter Parker's empty apartment after No Way Home, Wilson the volleyball, Bengaluru PG rooms, the Zomato guy as your longest relationship, Arijit at 3 a.m., talking to your plant and being everyone's emergency contact.",
+  "black": 100,
+  "white": 300
  }
 ]
