@@ -206,3 +206,7 @@ body.am-body {
   .am-black.big p { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .am * { animation: none !important; transition: none !important; } }
+
+/* Link from the game header to The Shelf; stays visible on phones. */
+.am-top nav > .am-navlink { color: var(--am-muted); padding: 8px 10px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; }
+.am-top nav > .am-navlink:hover { color: var(--am-fg); background: var(--am-soft); }

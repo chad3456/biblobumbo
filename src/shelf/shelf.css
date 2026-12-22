@@ -1,0 +1,77 @@
+/* The Shelf: comics, board games, where to buy, and the hero morality test. Builds on the .am tokens. */
+.shelf { --acc: #2563eb; }
+.sf-hero { padding: 72px 0 56px; max-width: 760px; }
+.sf-hero h1 { font-size: clamp(36px, 5.5vw, 60px); font-weight: 800; line-height: 1.02; }
+
+.sf-tabs { display: inline-flex; background: var(--am-soft); border-radius: 999px; padding: 4px; gap: 2px; }
+.sf-tabs button { border: 0; background: none; color: var(--am-muted); padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+.sf-tabs button.on { background: var(--am-panel); color: var(--am-fg); box-shadow: var(--am-shadow); }
+
+.sf-filters { background: var(--am-panel); border: 1px solid var(--am-line); border-radius: 20px; padding: 18px 20px; display: grid; gap: 10px; }
+.sf-filters .am-label { margin: 6px 0 0; }
+.sf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px; }
+.sf-row label:not(.am-toggle) { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--am-muted); font-weight: 600; }
+.sf-row select { font: inherit; font-size: 14px; color: var(--am-fg); background: var(--am-soft); border: 1px solid var(--am-line); border-radius: 10px; padding: 6px 10px; }
+.sf-row .am-btn.sm { margin-left: auto; }
+.sf-count { color: var(--am-muted); font-size: 14px; margin: 22px 0 12px; }
+
+.sf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.sf-item { display: flex; flex-direction: column; gap: 6px; background: var(--am-panel); border: 1px solid var(--am-line); border-radius: 18px; padding: 18px; }
+.sf-item header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.sf-item h3 { font-size: 18px; font-weight: 750; letter-spacing: -0.02em; }
+.sf-price { font-size: 13px; font-weight: 700; color: var(--am-muted); white-space: nowrap; }
+.sf-by { margin: 0; font-size: 13px; color: var(--am-muted); }
+.sf-blurb { margin: 4px 0 0; font-size: 14px; flex: 1; }
+.sf-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.sf-meta span { font-size: 12px; font-weight: 600; color: var(--am-muted); background: var(--am-soft); border-radius: 99px; padding: 3px 9px; }
+.sf-meta .sf-flag { color: #c2410c; background: color-mix(in srgb, #f97316 14%, var(--am-panel)); }
+.sf-meta .sf-mature { color: #e5484d; background: color-mix(in srgb, #e5484d 12%, var(--am-panel)); }
+.sf-meta .sf-match { color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, var(--am-panel)); }
+.sf-item footer { display: flex; gap: 14px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--am-line); font-size: 13px; font-weight: 600; }
+.sf-item footer a, .sf-item footer button { color: var(--acc); background: none; border: 0; padding: 0; text-decoration: none; }
+.sf-item footer a:hover, .sf-item footer button:hover { text-decoration: underline; }
+.sf-note { color: var(--am-muted); margin-top: 16px; }
+
+.sf-cities { margin-bottom: 10px; }
+.sf-stores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.sf-store { display: flex; flex-direction: column; gap: 4px; padding: 16px; border-radius: 16px; background: var(--am-panel); border: 1px solid var(--am-line); color: inherit; text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
+.sf-store:hover { border-color: var(--acc); transform: translateY(-2px); }
+.sf-store-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.sf-type { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--am-muted); }
+.sf-area { font-size: 13px; color: var(--am-muted); }
+.sf-store-note { font-size: 14px; flex: 1; }
+.sf-sells { font-size: 12px; font-weight: 600; color: var(--acc); margin-top: 6px; }
+
+.sf-test { background: var(--am-panel); border: 1px solid var(--am-line); border-radius: 24px; padding: 28px; box-shadow: var(--am-shadow); max-width: 760px; }
+.sf-progress { height: 4px; border-radius: 4px; background: var(--am-soft); margin-bottom: 18px; overflow: hidden; }
+.sf-progress i { display: block; height: 100%; background: var(--acc); transition: width 0.25s ease; }
+.sf-setup { font-size: 18px; margin: 0 0 8px; }
+.sf-ask { font-size: 24px; font-weight: 800; margin: 0 0 18px; }
+.sf-options { display: grid; gap: 10px; }
+.sf-option { text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--am-line); background: var(--am-soft); color: var(--am-fg); font-size: 15px; transition: border-color 0.12s, background 0.12s; }
+.sf-option:hover { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 8%, var(--am-panel)); }
+.sf-back { margin: 16px 0 0; }
+.sf-result h3 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; }
+.sf-creed { font-size: 18px; font-weight: 600; color: var(--acc); margin: 4px 0 12px; }
+.sf-result p { margin: 0 0 12px; }
+.sf-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.sf-two > div { background: var(--am-soft); border-radius: 14px; padding: 14px; }
+.sf-two p { margin: 4px 0 0; font-size: 14px; color: var(--am-muted); }
+.sf-bars { display: grid; gap: 6px; margin: 18px 0; }
+.sf-bar { display: grid; grid-template-columns: 130px 1fr 44px; align-items: center; gap: 10px; font-size: 13px; }
+.sf-bar i { display: block; height: 8px; border-radius: 8px; background: var(--acc); }
+.sf-bar em { font-style: normal; color: var(--am-muted); text-align: right; font-variant-numeric: tabular-nums; }
+.sf-care { background: color-mix(in srgb, var(--acc) 8%, var(--am-panel)); border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent); border-radius: 14px; padding: 14px 16px; font-size: 14px; }
+.sf-care a { color: var(--acc); font-weight: 700; }
+
+@media (max-width: 900px) {
+  .sf-grid, .sf-stores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .sf-hero { padding: 44px 0 36px; }
+  .sf-grid, .sf-stores, .sf-two { grid-template-columns: 1fr; }
+  .sf-test { padding: 20px; }
+  .sf-bar { grid-template-columns: 100px 1fr 40px; }
+  .sf-row .am-btn.sm { margin-left: 0; }
+}
+.shelf a.am-brand { text-decoration: none; }

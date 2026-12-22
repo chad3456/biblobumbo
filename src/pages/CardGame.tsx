@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { initialSvg } from '../cards/initial'
 import { BLANK, Game, fillParts, RANDO, type Deck, type DeckInfo } from '../cards/engine'
+import { Link } from 'react-router-dom'
 import '../cards/cardgame.css'
 
 const store = {
@@ -297,6 +298,7 @@ export default function CardGame() {
           <button onClick={() => scrollTo('decks')}>Decks</button>
           <button onClick={() => scrollTo('rules')}>How to play</button>
           <button onClick={() => scrollTo('print')}>Print</button>
+          <Link className="am-navlink" to="/shelf">The Shelf</Link>
           <button className="am-btn primary sm" onClick={() => scrollTo('play')}>Play</button>
         </nav>
       </header>
