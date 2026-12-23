@@ -1,0 +1,57 @@
+{
+ "order": 18,
+ "name": "Screen Wars",
+ "tag": "Every film is propaganda to someone",
+ "age": "18+",
+ "gate": true,
+ "accent": "#4f46e5",
+ "blurb": "An exclusive 439-card pack on Indian film discourse: Dhurandhar's ₹1,000 crore and its 40-minute rebuttals, #BoycottHaidar, the YRF Spy Universe's geography, paid reviews, IMDb bombing, nepotism, CBFC cuts, hurt sentiments, troll armies and the critic who gave it two stars. Both camps get roasted equally.",
+ "players": [
+  "Film Bro",
+  "IT Cell Intern",
+  "Trade Analyst"
+ ],
+ "rando": "Rehman Dakait",
+ "quips": [
+  "Peak cinema. Point.",
+  "Five stars, no notes. Winner.",
+  "Box office: ₹1,000 crore. Point.",
+  "Housefull. You win.",
+  "The fan army approves. Point.",
+  "Masterstroke. Winner.",
+  "Paid review? No, it's a point.",
+  "Interval ke baad, you win."
+ ],
+ "talk": {
+  "pre": [
+   "Watch it first, then judge this card.",
+   "This card is based on true events. Loosely.",
+   "Slow-motion walk to the table...",
+   "Trailer of my card drops now."
+  ],
+  "read": [
+   "Propaganda.",
+   "Problematic, but fun.",
+   "Hurt sentiments, instantly.",
+   "That's going in a 40-minute YouTube video."
+  ],
+  "lose": [
+   "Paid judge.",
+   "IMDb-bombed again.",
+   "Boycott this round.",
+   "Filing an FIR against the judge."
+  ],
+  "gloat": [
+   "₹1,000 crore, baby.",
+   "Picture abhi baaki hai.",
+   "Ghar mein ghus ke jeetenge.",
+   "Blockbuster. Sequel announced."
+  ]
+ },
+ "short": [
+  "Film Bro",
+  "Intern",
+  "Analyst",
+  "Dakait"
+ ]
+}
