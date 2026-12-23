@@ -202,5 +202,17 @@
   "blurb": "An exclusive 439-card pack on Indian film discourse: Dhurandhar's ₹1,000 crore and its 40-minute rebuttals, #BoycottHaidar, the YRF Spy Universe's geography, paid reviews, IMDb bombing, nepotism, CBFC cuts, hurt sentiments, troll armies and the critic who gave it two stars. Both camps get roasted equally.",
   "black": 106,
   "white": 333
+ },
+ {
+  "id": "wars",
+  "order": 19,
+  "name": "Ideology Wars",
+  "tag": "Pick a side. They all suck.",
+  "age": "18+",
+  "gate": true,
+  "accent": "#b45309",
+  "blurb": "An exclusive 417-card pack from the culture-war frontline, at full volume: tankies vs libertarians, MAGA vs CNN, bhakts vs liberals, IT cells, debate bros, WhatsApp uncles, boycotts, bandhs, coups planned on Discord and family groups nuked over Nehru. Hindi and English gaalis on every side; slurs on none.",
+  "black": 106,
+  "white": 311
  }
 ]
