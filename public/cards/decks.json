@@ -199,9 +199,9 @@
   "age": "18+",
   "gate": true,
   "accent": "#4f46e5",
-  "blurb": "An exclusive 411-card pack on Indian film discourse: Rehman Dakait's one dance step, Dhurandhar's 3.5 hours and its 40-minute rebuttals, #BoycottHaidar, the YRF Spy Universe's geography, paid reviews, IMDb bombing, nepotism, CBFC cuts, hurt sentiments, troll armies and the critic who gave it two stars. Both camps get roasted equally.",
+  "blurb": "An exclusive 421-card pack on Indian film discourse: Rehman Dakait's one dance step, Dhurandhar's 3.5 hours and its 40-minute rebuttals, #BoycottHaidar, the YRF Spy Universe's geography, paid reviews, IMDb bombing, nepotism, CBFC cuts, hurt sentiments, troll armies and the critic who gave it two stars. Both camps get roasted equally.",
   "black": 102,
-  "white": 309
+  "white": 319
  },
  {
   "id": "wars",
@@ -211,9 +211,9 @@
   "age": "18+",
   "gate": true,
   "accent": "#b45309",
-  "blurb": "An exclusive 412-card pack from the culture-war frontline, at full volume: tankies vs libertarians, MAGA vs CNN, bhakts vs liberals, IT cells, debate bros, WhatsApp uncles, boycotts, bandhs, coups planned on Discord and family groups nuked over Nehru, plus 'It's done, bro', Melodi and jaldi the late. Hindi and English gaalis on every side; slurs on none.",
+  "blurb": "An exclusive 428-card pack from the culture-war frontline, at full volume: tankies vs libertarians, MAGA vs CNN, bhakts vs liberals, IT cells, debate bros, WhatsApp uncles, boycotts, bandhs, coups planned on Discord and family groups nuked over Nehru, plus 'It's done, bro', Melodi and jaldi the late. Hindi and English gaalis on every side; slurs on none.",
   "black": 102,
-  "white": 310
+  "white": 326
  },
  {
   "id": "left",
@@ -223,8 +223,8 @@
   "age": "18+",
   "gate": true,
   "accent": "#ef4444",
-  "blurb": "An exclusive 478-card roast of the left ecosystem with zero mercy: tankies explaining away Mao and Stalin, Nietzsche and Dostoevsky quotes that fit any blank, JNU lifers, champagne socialists, tankies, Lutyens columnists, Khan Market liberals, Hollywood and Bay Area liberals, award wapsi, 40-minute YouTube exposés, woke HR, NGO galas, DSA meetings and communes that died over paneer. Full gaalis, aimed at the ideology and its habits, never at anyone's identity.",
-  "black": 109,
-  "white": 369
+  "blurb": "An exclusive 507-card roast of the left ecosystem with zero mercy: tankies explaining away Mao and Stalin, Nietzsche and Dostoevsky quotes that fit any blank, JNU lifers, champagne socialists, tankies, Lutyens columnists, Khan Market liberals, Hollywood and Bay Area liberals, award wapsi, 40-minute YouTube exposés, woke HR, NGO galas, DSA meetings and communes that died over paneer. Full gaalis, aimed at the ideology and its habits, never at anyone's identity.",
+  "black": 113,
+  "white": 394
  }
 ]
