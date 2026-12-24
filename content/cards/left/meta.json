@@ -1,0 +1,57 @@
+{
+ "order": 20,
+ "name": "Red Alert",
+ "tag": "Lal Salaam, motherfuckers",
+ "age": "18+",
+ "gate": true,
+ "accent": "#ef4444",
+ "blurb": "An exclusive 392-card roast of the left ecosystem with zero mercy: JNU lifers, champagne socialists, tankies, Lutyens columnists, Khan Market liberals, award wapsi, 40-minute YouTube exposés, woke HR, NGO galas, DSA meetings and communes that died over paneer. Full gaalis, aimed at the ideology and its habits, never at anyone's identity.",
+ "players": [
+  "JNU Senior",
+  "Champagne Socialist",
+  "Tankie Tanmay"
+ ],
+ "rando": "Karl Marx's Ghost",
+ "quips": [
+  "Seized the means of winning. Point.",
+  "The proletariat approves. Winner.",
+  "Problematic, but point.",
+  "Redistributed: one point to you.",
+  "Lal Salaam. You win.",
+  "Dialectically correct. Point.",
+  "The committee voted. Winner.",
+  "Comrade, take the fucking point."
+ ],
+ "talk": {
+  "pre": [
+   "Before I play, a 40-minute land acknowledgment.",
+   "This card was made by a workers' co-op.",
+   "Check your privilege, then check my card.",
+   "Daddy's credit card paid for this card."
+  ],
+  "read": [
+   "Deeply problematic.",
+   "That's fascism, actually.",
+   "I'll write a Substack about this.",
+   "Educate yourself, bhenchod."
+  ],
+  "lose": [
+   "The system is rigged.",
+   "Capitalist judge.",
+   "EVM tampering, comrades.",
+   "Real winning has never been tried."
+  ],
+  "gloat": [
+   "The revolution is here, losers.",
+   "From each according to his cards.",
+   "Eat the rich. Eat my win.",
+   "History is on my side, chutiye."
+  ]
+ },
+ "short": [
+  "JNU",
+  "Champagne",
+  "Tanmay",
+  "Marx"
+ ]
+}

@@ -214,5 +214,17 @@
   "blurb": "An exclusive 412-card pack from the culture-war frontline, at full volume: tankies vs libertarians, MAGA vs CNN, bhakts vs liberals, IT cells, debate bros, WhatsApp uncles, boycotts, bandhs, coups planned on Discord and family groups nuked over Nehru, plus 'It's done, bro', Melodi and jaldi the late. Hindi and English gaalis on every side; slurs on none.",
   "black": 102,
   "white": 310
+ },
+ {
+  "id": "left",
+  "order": 20,
+  "name": "Red Alert",
+  "tag": "Lal Salaam, motherfuckers",
+  "age": "18+",
+  "gate": true,
+  "accent": "#ef4444",
+  "blurb": "An exclusive 392-card roast of the left ecosystem with zero mercy: JNU lifers, champagne socialists, tankies, Lutyens columnists, Khan Market liberals, award wapsi, 40-minute YouTube exposés, woke HR, NGO galas, DSA meetings and communes that died over paneer. Full gaalis, aimed at the ideology and its habits, never at anyone's identity.",
+  "black": 99,
+  "white": 293
  }
 ]
