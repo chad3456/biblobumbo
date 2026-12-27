@@ -30,7 +30,7 @@ for (const id of decks) {
   }
   if (dupes) console.log(`[${id}] dropped ${dupes} duplicate card(s)`);
   const deck = { id, ...meta, black, white };
-  manifest.push({ id, order: meta.order, name: meta.name, tag: meta.tag, age: meta.age, gate: !!meta.gate, accent: meta.accent, blurb: meta.blurb, black: black.length, white: white.length });
+  manifest.push({ id, order: meta.order, name: meta.name, tag: meta.tag, age: meta.age, gate: !!meta.gate, accent: meta.accent, blurb: meta.blurb, ...(meta.theme ? { theme: meta.theme } : {}), black: black.length, white: white.length });
   console.log(`${id.padEnd(8)} ${String(black.length).padStart(4)} black ${String(white.length).padStart(5)} white`);
   if (!check) fs.writeFileSync(out + id + '.json', JSON.stringify(deck));
   if (!check && id === 'adults') {

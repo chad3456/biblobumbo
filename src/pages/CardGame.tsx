@@ -3,6 +3,10 @@ import { initialSvg } from '../cards/initial'
 import { BLANK, Game, fillParts, RANDO, type Deck, type DeckInfo } from '../cards/engine'
 import { Link } from 'react-router-dom'
 import '../cards/cardgame.css'
+import { DhAlbum, DhReveal, DhTrivia } from '../cards/DhCards'
+import { loadAlbum, nextUnlock, portraitSvg, posterFor, saveAlbum, type Character } from '../cards/dhurandhar'
+
+const FLOWER = '<svg viewBox="0 0 20 20" class="dh-flower" aria-hidden="true"><g fill="#db2777"><circle cx="10" cy="4" r="3.2"/><circle cx="16" cy="10" r="3.2"/><circle cx="10" cy="16" r="3.2"/><circle cx="4" cy="10" r="3.2"/></g><circle cx="10" cy="10" r="3" fill="#facc15"/></svg>'
 
 const store = {
   get(k: string) { try { return localStorage.getItem(k) } catch { return null } },
@@ -21,9 +25,10 @@ function Logo() {
 }
 
 /** A black card, with answers filled in and highlighted once the round is decided. */
-function BlackCard({ text: full, answers, need, big }: { text: string; answers?: string[]; need: number; big?: boolean }) {
+function BlackCard({ text: full, answers, need, big, dh }: { text: string; answers?: string[]; need: number; big?: boolean; dh?: boolean }) {
   // The illuminated initial replaces the first letter when the card opens with one.
-  const dropped = /^[A-Za-z0-9]/.test(full)
+  // Dhurandhar cards print a sketch poster instead.
+  const dropped = !dh && /^[A-Za-z0-9]/.test(full)
   const text = dropped ? full.slice(1) : full
   let body: React.ReactNode = text
   if (answers) {
@@ -41,29 +46,34 @@ function BlackCard({ text: full, answers, need, big }: { text: string; answers?:
     body = parts.map((p, i) => <span key={i}>{p}{i < parts.length - 1 && <span className="am-blank" />}</span>)
   }
   return (
-    <div className={'am-card am-black' + (big ? ' big' : '')}>
+    <div className={'am-card am-black' + (big ? ' big' : '') + (dh ? ' dh' : '')}>
+      {dh && <>
+        <span className="dh-title dh-deva" aria-hidden>धुरंधर</span>
+        <span className="dh-poster" aria-hidden dangerouslySetInnerHTML={{ __html: portraitSvg(posterFor(full)) }} />
+      </>}
       <p>
-        <span className="am-initial" dangerouslySetInnerHTML={{ __html: initialSvg(full) }} />
+        {!dh && <span className="am-initial" dangerouslySetInnerHTML={{ __html: initialSvg(full) }} />}
         {dropped && <span className="am-sr">{full[0]}</span>}
         {body}
       </p>
-      <footer><Logo /> Against Morality {need > 1 && <b className="am-pick">PICK {need}</b>}</footer>
+      <footer><Logo /> {dh ? <span className="dh-who">Starring {posterFor(full).name}</span> : 'Against Morality'} {need > 1 && <b className="am-pick">PICK {need}</b>}</footer>
     </div>
   )
 }
 
-function WhiteCard({ text, onClick, selected, order, dim, owner, win, hidden, black }: {
-  text: string; onClick?: () => void; selected?: boolean; order?: number; dim?: boolean; owner?: string; win?: boolean; hidden?: boolean
+function WhiteCard({ text, onClick, selected, order, dim, owner, win, hidden, black, dh }: {
+  text: string; dh?: boolean; onClick?: () => void; selected?: boolean; order?: number; dim?: boolean; owner?: string; win?: boolean; hidden?: boolean
   /** When set, show the whole sentence with this play dropped in, so the punchline lands. */
   black?: { card: string; answers: string[] }
 }) {
-  const cls = 'am-card am-white' + (selected ? ' sel' : '') + (dim ? ' dim' : '') + (win ? ' win' : '') + (hidden ? ' face-down' : '') + (onClick ? ' tap' : '') + (black ? ' said' : '')
+  const cls = 'am-card am-white' + (selected ? ' sel' : '') + (dim ? ' dim' : '') + (win ? ' win' : '') + (hidden ? ' face-down' : '') + (onClick ? ' tap' : '') + (black ? ' said' : '') + (dh ? ' dh' : '')
   const inner = (
     <>
       {hidden ? <p /> : black ? (
         <p>{fillParts(black.card, black.answers).map((part, i) => (part.hit ? <strong key={i}>{part.text}</strong> : <span key={i}>{part.text}</span>))}</p>
       ) : <p>{text}</p>}
-      <footer><Logo /> Against Morality</footer>
+      {dh ? <footer>Admit one · Lyari <span className="dh-deva">धुरंधर</span></footer> : <footer><Logo /> Against Morality</footer>}
+      {dh && !hidden && <span dangerouslySetInnerHTML={{ __html: FLOWER }} />}
       {order ? <span className="am-order">{order}</span> : null}
       {owner && <span className="am-owner">{owner}</span>}
     </>
@@ -79,7 +89,7 @@ function Hero({ total, onPlay }: { total: number; onPlay: () => void }) {
         <h1>Serious questions.<br />Terrible answers.</h1>
         <p className="am-lede">
           The black card asks something grand. Everyone answers with their worst white card. The judge picks the biggest laugh.
-          Nineteen decks: one clean enough for Dadi, eighteen strictly 18+ and deeply unholy{total ? `, ${fmt(total)} original cards` : ''}, and new ones written every day.
+          Twenty decks: one clean enough for Dadi, nineteen strictly 18+ and deeply unholy{total ? `, ${fmt(total)} original cards` : ''}, and new ones written every day.
         </p>
         <div className="am-cta">
           <button className="am-btn primary" onClick={onPlay}>Play now, free</button>
@@ -100,7 +110,7 @@ function Decks({ decks, current, onPick }: { decks: DeckInfo[]; current: string;
     <section className="am-section" id="decks">
       <div className="am-head">
         <h2>Pick your poison</h2>
-        <p>Same rules, nineteen very different rooms.</p>
+        <p>Same rules, twenty very different rooms.</p>
       </div>
       <div className="am-decks">
         {decks.map((d) => (
@@ -147,8 +157,33 @@ function Table({ deck, decks, onDeck }: { deck: Deck; decks: DeckInfo[]; onDeck:
   const youJudge = g.judge === 0
   const canPlay = g.phase === 'play' && !youJudge
 
+  // Dhurandhar collector's edition: win a round or crack a trivia question to unlock a character card.
+  const dh = deck.theme === 'dhurandhar'
+  const [album, setAlbum] = useState<string[]>(() => (dh ? loadAlbum() : []))
+  const [reveal2, setReveal2] = useState<{ c: Character; title: string } | null>(null)
+  const [quiz, setQuiz] = useState<{ round: string; seed: number } | null>(null)
+  const rewarded = useRef('')
+  const quizzed = useRef('')
+  const roundDone = g.phase === 'done' || g.phase === 'over'
+  const roundKey = g.black + '|' + g.players.map((p) => p.score).join(',')
+  const albumRef = useRef(album)
+  const award = useCallback((title: string) => {
+    const c = nextUnlock(albumRef.current)
+    if (!c) { setReveal2({ c: posterFor(title), title: 'Album complete! You have every card' }); return }
+    const next = [...albumRef.current, c.id]
+    albumRef.current = next
+    saveAlbum(next)
+    setAlbum(next)
+    setReveal2({ c, title })
+  }, [])
+  useEffect(() => {
+    if (!dh || !roundDone || g.winner < 0 || rewarded.current === roundKey) return
+    rewarded.current = roundKey
+    if (g.played[g.winner].p === 0) award('You won the round! New character unlocked')
+  }, [dh, roundDone, roundKey, g, award])
+
   return (
-    <section className="am-section am-table-wrap" id="play" style={{ ['--acc' as string]: deck.accent }}>
+    <section className={'am-section am-table-wrap' + (dh ? ' am-dh' : '')} id="play" style={{ ['--acc' as string]: deck.accent }}>
       <div className="am-head row">
         <div>
           <h2>Play {deck.name}</h2>
@@ -175,7 +210,7 @@ function Table({ deck, decks, onDeck }: { deck: Deck; decks: DeckInfo[]; onDeck:
         </div>
 
         <div className="am-stage">
-          <BlackCard text={g.black} need={g.need} answers={answers} big />
+          <BlackCard text={g.black} need={g.need} answers={answers} big dh={dh} />
           <div className="am-side">
             <p className="am-note" aria-live="polite">{g.note}</p>
             {g.line && (
@@ -185,7 +220,10 @@ function Table({ deck, decks, onDeck }: { deck: Deck; decks: DeckInfo[]; onDeck:
             )}
             {(g.phase === 'done' || g.phase === 'over') && g.quip && <div className="am-quip">“{g.quip}”</div>}
             <div className="am-actions">
-              {(g.phase === 'done' || g.phase === 'over') && <button className="am-btn primary" onClick={next}>{g.phase === 'over' ? 'Play again' : 'Next round'}</button>}
+              {(g.phase === 'done' || g.phase === 'over') && <button className="am-btn primary" onClick={() => { setQuiz(null); next() }}>{g.phase === 'over' ? 'Play again' : 'Next round'}</button>}
+              {dh && roundDone && quizzed.current !== roundKey && !quiz && (
+                <button className="am-btn dh-trivia-btn" onClick={() => { quizzed.current = roundKey; setQuiz({ round: roundKey, seed: Math.floor(Math.random() * 1e6) }) }}>Bonus trivia: win a card</button>
+              )}
               {canPlay && <button className="am-btn" onClick={() => act(() => g.swap())}>Swap my hand</button>}
               {(canPlay || g.phase === 'judge') && <button className="am-btn" onClick={() => act(() => g.auto())}>{g.phase === 'judge' ? 'Pick for me' : 'Play for me'}</button>}
               <label className="am-toggle">
@@ -193,6 +231,9 @@ function Table({ deck, decks, onDeck }: { deck: Deck; decks: DeckInfo[]; onDeck:
                 <span>House rule: {g.players[RANDO].name} plays a random card</span>
               </label>
             </div>
+            {dh && quiz && quiz.round === roundKey && (
+              <DhTrivia key={quiz.seed} seed={quiz.seed} onRight={() => award('Sahi jawab! New character unlocked')} onClose={() => setQuiz(null)} />
+            )}
           </div>
         </div>
 
@@ -205,6 +246,7 @@ function Table({ deck, decks, onDeck }: { deck: Deck; decks: DeckInfo[]; onDeck:
                   key={k}
                   text={pl.cards.join(' / ')}
                   black={{ card: g.black, answers: pl.cards }}
+                  dh={dh}
                   hidden={k >= shown && !showOwners}
                   win={k === g.winner}
                   owner={showOwners ? (pl.p === 0 ? 'You' : g.short(pl.p)) : undefined}
@@ -226,6 +268,7 @@ function Table({ deck, decks, onDeck }: { deck: Deck; decks: DeckInfo[]; onDeck:
                 <WhiteCard
                   key={c}
                   text={c}
+                  dh={dh}
                   dim={!canPlay}
                   selected={o >= 0}
                   order={o >= 0 && g.need > 1 ? o + 1 : 0}
@@ -236,6 +279,8 @@ function Table({ deck, decks, onDeck }: { deck: Deck; decks: DeckInfo[]; onDeck:
           </div>
         </div>
       </div>
+      {dh && <DhAlbum have={album} onOpen={(c) => setReveal2({ c, title: 'From your album' })} />}
+      {reveal2 && <DhReveal c={reveal2.c} title={reveal2.title} onClose={() => setReveal2(null)} />}
     </section>
   )
 }

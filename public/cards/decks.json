@@ -226,5 +226,18 @@
   "blurb": "An exclusive 507-card roast of the left ecosystem with zero mercy: tankies explaining away Mao and Stalin, Nietzsche and Dostoevsky quotes that fit any blank, JNU lifers, champagne socialists, tankies, Lutyens columnists, Khan Market liberals, Hollywood and Bay Area liberals, award wapsi, 40-minute YouTube exposés, woke HR, NGO galas, DSA meetings and communes that died over paneer. Full gaalis, aimed at the ideology and its habits, never at anyone's identity.",
   "black": 113,
   "white": 394
+ },
+ {
+  "id": "dhurandhar",
+  "order": 21,
+  "name": "Dhurandhar",
+  "tag": "Daily life, full Lyari mode",
+  "age": "18+",
+  "gate": true,
+  "accent": "#e8590c",
+  "blurb": "A collector's edition: black cards are weird, very Indian daily-life disasters, white cards are Dhurandhar lines, characters and trivia. Poster-style sketch cards with truck-art tadka, and every round you win (or bonus trivia you crack) unlocks a character card for your album.",
+  "theme": "dhurandhar",
+  "black": 97,
+  "white": 199
  }
 ]

@@ -1,0 +1,58 @@
+{
+ "order": 21,
+ "name": "Dhurandhar",
+ "tag": "Daily life, full Lyari mode",
+ "age": "18+",
+ "gate": true,
+ "accent": "#e8590c",
+ "theme": "dhurandhar",
+ "blurb": "A collector's edition: black cards are weird, very Indian daily-life disasters, white cards are Dhurandhar lines, characters and trivia. Poster-style sketch cards with truck-art tadka, and every round you win (or bonus trivia you crack) unlocks a character card for your album.",
+ "players": [
+  "Rehman Dakait",
+  "Ajay Sanyal",
+  "SP Aslam"
+ ],
+ "rando": "Jameel Jamali",
+ "quips": [
+  "Assalamualaikum, winner!",
+  "Bachcha hai tu mera. Point.",
+  "That was FA9LA-level. You win.",
+  "Picture abhi baaki hai, but this round is yours.",
+  "Lyari approves. Point.",
+  "Mission accomplished. Winner.",
+  "Slow-motion walk to the trophy.",
+  "Interval ke pehle hi jeet gaye."
+ ],
+ "talk": {
+  "pre": [
+   "Shawl on. Card down.",
+   "This card has been in my file since 2001.",
+   "Main kuch nahi bolunga. Bas card dekho.",
+   "One raised eyebrow, one card."
+  ],
+  "read": [
+   "Oscar type, sir.",
+   "Ye toh FA9LA ho gaya.",
+   "Lyari mein aisa nahi chalta.",
+   "Hmm. Interesting. Very interesting."
+  ],
+  "lose": [
+   "Ghar ki yaad aa gayi.",
+   "Picture abhi baaki hai.",
+   "Mission compromised.",
+   "Revenge, part two, coming soon."
+  ],
+  "gloat": [
+   "Bachcha hai tu mera.",
+   "Assalamualaikum, losers.",
+   "FA9LA step on your grave.",
+   "₹1,000 crore performance."
+  ]
+ },
+ "short": [
+  "Rehman",
+  "Sanyal",
+  "Aslam",
+  "Jamali"
+ ]
+}
