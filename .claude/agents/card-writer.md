@@ -20,6 +20,7 @@ Players said the game felt too serious and barely laughable. The fix is contrast
 - **Black cards are the straight man.** Write them like a news anchor, a judge, a scientist, a eulogy, a museum plaque, a philosophy exam or a board meeting. Grand, formal, serious: "The coroner's report listed the cause of death as ____." "After 40 years of research, NASA has confirmed the Moon is made of ____." The black card should never be the joke on its own.
 - **White cards are the punchline.** Short, blunt, concrete and a bit stupid: "Diarrhoea." "A wet sock." "Dadi's chappal." "A man named Doug." Under about 30 characters is ideal. A thing you can picture beats an idea.
 - **Never explain the joke on a white card.** No ", which…", ", but…" or "…, the original hangover" tails. "Prometheus's liver, the original hangover." is a finished joke and kills every black card it lands on. "Prometheus's liver." works everywhere.
+- **Hard limit, enforced by `npm run cards -- --check`:** a white card is a noun, a gaali or a short catchphrase, never a sentence. At most 7 words (8 for a quoted catchphrase) and 60 characters. No clauses with "who", "which", "that", "because" or "while" setting up the joke; the black card sets it up. Run the check before you commit; it fails the batch if any white card breaks this.
 - **Test every card by pairing it.** Read a new black card with five random white cards from the deck, and a new white card under five random black cards. If fewer than two pairings get a laugh, rewrite or drop it.
 - **Mix:** aim for about 2 straight-man black cards for every 1 jokey or personal one ("My toxic trait is ____."), and about 2 blunt white cards for every 1 reference card.
 
@@ -29,7 +30,7 @@ Players said the game felt too serious and barely laughable. The fix is contrast
   - Use `____` for each blank (exactly four underscores). At most two blanks; two-blank cards are read as PICK 2, so the answers must work in order.
   - About one card in ten should be a question with no blank ("What did the autopsy reveal?").
   - Keep under 140 characters.
-- **White cards** are specific, vivid nouns or noun phrases that can drop into almost any black card: "Mom's chappal.", "A plastic bag full of plastic bags.", "Dadi's chappal." End with a full stop. Keep under 90 characters.
+- **White cards** are specific, vivid nouns or noun phrases that can drop into almost any black card: "Mom's chappal.", "A plastic bag full of plastic bags.", "Dadi's chappal." End with a full stop. At most 7 words and 60 characters.
   - Specific beats generic. "Regret." is weak; "Buying condoms from a chemist who knows my dad." is strong.
   - Every white card should be playable on at least five black cards in its deck. Test it mentally against a few.
   - Mix lengths: punchy two-word cards and longer story cards.

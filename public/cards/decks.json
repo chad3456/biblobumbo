@@ -21,7 +21,7 @@
   "accent": "#e5484d",
   "blurb": "Serious questions, filthy answers. Double meanings, roasts and dark satire. Strictly grown-ups.",
   "black": 586,
-  "white": 1772
+  "white": 1771
  },
  {
   "id": "pop",
@@ -187,9 +187,9 @@
   "age": "18+",
   "gate": true,
   "accent": "#64748b",
-  "blurb": "An exclusive 400-card pack about the funny side of being alone: Peter Parker's empty apartment after No Way Home, Wilson the volleyball, Bengaluru PG rooms, the Zomato guy as your longest relationship, Arijit at 3 a.m., talking to your plant and being everyone's emergency contact.",
+  "blurb": "An exclusive 399-card pack about the funny side of being alone: Peter Parker's empty apartment after No Way Home, Wilson the volleyball, Bengaluru PG rooms, the Zomato guy as your longest relationship, Arijit at 3 a.m., talking to your plant and being everyone's emergency contact.",
   "black": 100,
-  "white": 300
+  "white": 299
  },
  {
   "id": "discourse",
@@ -211,9 +211,9 @@
   "age": "18+",
   "gate": true,
   "accent": "#b45309",
-  "blurb": "An exclusive 428-card pack from the culture-war frontline, at full volume: tankies vs libertarians, MAGA vs CNN, bhakts vs liberals, IT cells, debate bros, WhatsApp uncles, boycotts, bandhs, coups planned on Discord and family groups nuked over Nehru, plus 'It's done, bro', Melodi and jaldi the late. Hindi and English gaalis on every side; slurs on none.",
+  "blurb": "An exclusive 427-card pack from the culture-war frontline, at full volume: tankies vs libertarians, MAGA vs CNN, bhakts vs liberals, IT cells, debate bros, WhatsApp uncles, boycotts, bandhs, coups planned on Discord and family groups nuked over Nehru, plus 'It's done, bro', Melodi and jaldi the late. Hindi and English gaalis on every side; slurs on none.",
   "black": 102,
-  "white": 326
+  "white": 325
  },
  {
   "id": "left",
@@ -223,9 +223,9 @@
   "age": "18+",
   "gate": true,
   "accent": "#ef4444",
-  "blurb": "An exclusive 507-card roast of the left ecosystem with zero mercy: tankies explaining away Mao and Stalin, Nietzsche and Dostoevsky quotes that fit any blank, JNU lifers, champagne socialists, tankies, Lutyens columnists, Khan Market liberals, Hollywood and Bay Area liberals, award wapsi, 40-minute YouTube exposés, woke HR, NGO galas, DSA meetings and communes that died over paneer. Full gaalis, aimed at the ideology and its habits, never at anyone's identity.",
+  "blurb": "An exclusive 506-card roast of the left ecosystem with zero mercy: tankies explaining away Mao and Stalin, Nietzsche and Dostoevsky quotes that fit any blank, JNU lifers, champagne socialists, tankies, Lutyens columnists, Khan Market liberals, Hollywood and Bay Area liberals, award wapsi, 40-minute YouTube exposés, woke HR, NGO galas, DSA meetings and communes that died over paneer. Full gaalis, aimed at the ideology and its habits, never at anyone's identity.",
   "black": 113,
-  "white": 394
+  "white": 393
  },
  {
   "id": "dhurandhar",
@@ -238,6 +238,6 @@
   "blurb": "A collector's edition: black cards are weird, very Indian daily-life disasters, white cards are Dhurandhar lines, characters and trivia. Poster-style sketch cards with truck-art tadka, and every round you win (or bonus trivia you crack) unlocks a character card for your album.",
   "theme": "dhurandhar",
   "black": 97,
-  "white": 199
+  "white": 196
  }
 ]

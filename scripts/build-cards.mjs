@@ -21,7 +21,10 @@ for (const id of decks) {
   const rawB = read(src + id + '/black.txt'), rawW = read(src + id + '/white.txt');
   const black = uniq(rawB), white = uniq(rawW);
   const dupes = rawB.length - black.length + rawW.length - white.length;
-  const longW = white.filter(w => w.length > 90), longB = black.filter(b => b.length > 140);
+  // White cards are punchlines: a noun, a gaali or a short catchphrase, never a sentence.
+  // At most 7 words (8 for a quoted catchphrase) and 60 characters.
+  const words = w => w.split(/\s+/).filter(Boolean).length;
+  const longW = white.filter(w => w.length > 60 || words(w) > (w.startsWith('"') ? 8 : 7)), longB = black.filter(b => b.length > 140);
   const pick3 = black.filter(b => (b.match(/____/g) || []).length > 2);
   if (longW.length || longB.length || pick3.length) {
     problems += longW.length + longB.length + pick3.length;

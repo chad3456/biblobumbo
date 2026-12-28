@@ -23,6 +23,7 @@ Players said the game felt too serious and barely laughable. The fix is contrast
 - **Black cards are the straight man.** Write them like a news anchor, a judge, a scientist, a eulogy, a museum plaque, a philosophy exam or a board meeting. Grand, formal, serious: "The coroner's report listed the cause of death as ____." "After 40 years of research, NASA has confirmed the Moon is made of ____." The black card should never be the joke on its own.
 - **White cards are the punchline.** Short, blunt, concrete and a bit stupid: "Diarrhoea." "A wet sock." "Dadi's chappal." "A man named Doug." Under about 30 characters is ideal. A thing you can picture beats an idea.
 - **Never explain the joke on a white card.** No ", which…", ", but…" or "…, the original hangover" tails. "Prometheus's liver, the original hangover." is a finished joke and kills every black card it lands on. "Prometheus's liver." works everywhere.
+- **Hard limit, enforced by `npm run cards -- --check`:** a white card is a noun, a gaali or a short catchphrase, never a sentence. At most 7 words (8 for a quoted catchphrase) and 60 characters. No clauses with "who", "which", "that", "because" or "while" setting up the joke; the black card sets it up. Run the check before you commit; it fails the batch if any white card breaks this.
 - **Test every card by pairing it.** Read a new black card with five random white cards from the deck, and a new white card under five random black cards. If fewer than two pairings get a laugh, rewrite or drop it.
 - **Mix:** aim for about 2 straight-man black cards for every 1 jokey or personal one ("My toxic trait is ____."), and about 2 blunt white cards for every 1 reference card.
 
@@ -31,7 +32,7 @@ Players said the game felt too serious and barely laughable. The fix is contrast
 - **The register gap.** Black cards borrow the grand, solemn voice of the work ("Zarathustra came down the mountain to teach mankind about ____."). White cards drag it into the mud ("Explaining Dune to someone who only saw the movie.").
 - **Cross-overs.** Dostoevsky at a Rick and Morty convention. Nietzsche reviewing BoJack. The Trisolarans reading your browser history. Cross-overs between works are the best cards in this edition.
 - **Shared fan pain.** Russian names, 40 pages about whales, never finishing Infinite Jest, the book being better than the film, a book club that is mostly wine.
-- **White cards must stand alone.** Each white card should be funny to someone who knows the work and still playable on at least five black cards. Prefer concrete things: an object, a character doing something, a famous image, a fan experience ("Raskolnikov's axe and his crippling guilt.", "Mr Meeseeks, who wants to stop existing.").
+- **White cards must stand alone.** Each white card should be funny to someone who knows the work and still playable on at least five black cards. Prefer concrete things: an object, a character doing something, a famous image, a fan experience ("Raskolnikov's axe.", "Mr Meeseeks.", "The Dune sandworm.").
 - **Spread the canon.** In every pack, no single work gets more than about 4% of the cards. Cover every tag, and give screen, science fiction and philosophy fair weight next to the classics.
 
 ## 18+ rules
