@@ -1,5 +1,17 @@
 [
  {
+  "id": "nofilter",
+  "order": 0,
+  "name": "No Filter",
+  "tag": "Pussy, politics and the Epstein files",
+  "age": "18+",
+  "gate": true,
+  "accent": "#dc2626",
+  "blurb": "A 363-card filthy, sassy pack: dicks, pussies and whores, MAGA slogans and woke HR lingo, Labour U-turns and Tory scandals, the Epstein files and every racist uncle roasted. Short punchlines, zero filter.",
+  "black": 98,
+  "white": 265
+ },
+ {
   "id": "family",
   "order": 1,
   "name": "Family",
@@ -8,6 +20,7 @@
   "gate": false,
   "accent": "#f2b134",
   "blurb": "The one clean deck. Aunties, weddings, festivals, burps, dinosaurs and sock monsters: safe for kids, grandparents and the one uncle who still forwards good-morning messages.",
+  "hidden": true,
   "black": 378,
   "white": 946
  },
@@ -20,6 +33,7 @@
   "gate": true,
   "accent": "#e5484d",
   "blurb": "Serious questions, filthy answers. Double meanings, roasts and dark satire. Strictly grown-ups.",
+  "hidden": true,
   "black": 596,
   "white": 1832
  },
@@ -32,6 +46,7 @@
   "gate": true,
   "accent": "#8e4ec6",
   "blurb": "Trump, Modi, Elon, Kanye, the Pope, Bollywood, Marvel, Netflix, K-pop, woke and anti-woke, communists, fascists and gods, all roasted with the swearing left in.",
+  "hidden": true,
   "black": 269,
   "white": 677
  },
@@ -44,6 +59,7 @@
   "gate": true,
   "accent": "#ff8b3e",
   "blurb": "Aunties, autowalas, IPL, Kota, kundli and the plastic bag of plastic bags, now with gaalis, Old Monk, Bollywood item songs, bhang and everything your mother warned you about.",
+  "hidden": true,
   "black": 255,
   "white": 672
  },
@@ -56,6 +72,7 @@
   "gate": true,
   "accent": "#3e63dd",
   "blurb": "Thanksgiving fights, HOA wars, Walmart at 3 a.m., Florida Man, Vegas, Waffle House brawls and spring-break crabs. America, uncensored.",
+  "hidden": true,
   "black": 256,
   "white": 681
  },
@@ -68,6 +85,7 @@
   "gate": true,
   "accent": "#0d9488",
   "blurb": "An exclusive pack for filthy book nerds and binge-watchers: Russian despair, Nietzsche, Kafka, Austen, Shakespeare, the Kama Sutra, Bukowski, Dune, The Three-Body Problem, BoJack, Rick and Morty and Love, Death and Robots.",
+  "hidden": true,
   "black": 155,
   "white": 439
  },
@@ -80,6 +98,7 @@
   "gate": true,
   "accent": "#ff2d75",
   "blurb": "The special edition: 400 black and 1,000 white cards of sex, slang, Gen Z brain rot, ideologies, movies, literature and dark humour, written in the spirit of Seinfeld, BoJack, Rick and Morty, Adult Swim, Always Sunny and South Park.",
+  "hidden": true,
   "black": 400,
   "white": 1044
  },
@@ -92,6 +111,7 @@
   "gate": true,
   "accent": "#7c3aed",
   "blurb": "An exclusive pack for product designers, PMs, devs and vibe coders: Figma chaos, cursed logos, rogue AI agents, coked-up founders, Bali offsites and the eternal fucking question of making the logo bigger.",
+  "hidden": true,
   "black": 155,
   "white": 454
  },
@@ -104,6 +124,7 @@
   "gate": true,
   "accent": "#f97316",
   "blurb": "An exclusive pack for the global desi diaspora: H-1B lotteries, Gulf uncles, Edison garba, Brampton house parties, drunk mamajis at the sangeet, Old Monk in a Diet Coke can and fourteen suitcases at exactly 23 kg.",
+  "hidden": true,
   "black": 125,
   "white": 370
  },
@@ -116,6 +137,7 @@
   "gate": true,
   "accent": "#16a34a",
   "blurb": "An exclusive 400-card pack for the cousins' WhatsApp group: Nani's house in May, terrace Old Monk, Canada cousins with fake accents, the topper turned alcoholic, Bunty's Royal Enfield, fufaji's ego and ₹40,000 never returned.",
+  "hidden": true,
   "black": 100,
   "white": 300
  },
@@ -128,6 +150,7 @@
   "gate": true,
   "accent": "#dc2626",
   "blurb": "An exclusive 400-card pack for the big fat Indian wedding: four-hour baraats, angry fufajis, kundli matching, joota chupai ransoms, cocktail-night confessions, the wedding mutton and a suhaag raat with 14 cousins outside the door.",
+  "hidden": true,
   "black": 100,
   "white": 300
  },
@@ -140,6 +163,7 @@
   "gate": true,
   "accent": "#0891b2",
   "blurb": "An exclusive 454-card pack that roasts every party equally: 8 p.m. addresses, 15 lakh, EVM excuses, Nehru blame, resort politics, ED raids, GST slabs, Godi media, revdi freebies, Tharoor's dictionary, potholes and the babu's lunch break.",
+  "hidden": true,
   "black": 100,
   "white": 354
  },
@@ -152,6 +176,7 @@
   "gate": true,
   "accent": "#ca8a04",
   "blurb": "An exclusive 578-card pack: black cards are real headlines from India and the US (tariffs, Truth Social, 8 p.m. addresses, Howdy Modi, DOGE, Ambani weddings), white cards are dialogue from Hera Pheri, Hungama, Bhool Bhulaiyaa and every Priyadarshan chaos comedy, plus Brooklyn Nine-Nine, Friends, The Office, Marvel, BoJack, The Last of Us and 50 more shows.",
+  "hidden": true,
   "black": 145,
   "white": 433
  },
@@ -164,6 +189,7 @@
   "gate": true,
   "accent": "#a21caf",
   "blurb": "An exclusive 534-card pack roasting the gap between what every ideology preaches and what it does: woke brands, MAGA uncles, tankies, libertarians, crypto bros, godmen, bhakts, Khan Market liberals, alpha-male podcasters and neo-Nazi losers. Every card swears.",
+  "hidden": true,
   "black": 119,
   "white": 415
  },
@@ -176,6 +202,7 @@
   "gate": true,
   "accent": "#be123c",
   "blurb": "An exclusive 477-card filthy Marvel parody pack: Thor's other hammer, America's ass, Ant-Man's size problem, Mr. Fantastic's reach, Deadpool's safe word, the Sakaar orgy ship and every Infinity Stone used wrong. Adult characters only; nothing about the actors.",
+  "hidden": true,
   "black": 121,
   "white": 356
  },
@@ -188,6 +215,7 @@
   "gate": true,
   "accent": "#64748b",
   "blurb": "An exclusive 399-card pack about the funny side of being alone: Peter Parker's empty apartment after No Way Home, Wilson the volleyball, Bengaluru PG rooms, the Zomato guy as your longest relationship, Arijit at 3 a.m., talking to your plant and being everyone's emergency contact.",
+  "hidden": true,
   "black": 100,
   "white": 299
  },
@@ -200,6 +228,7 @@
   "gate": true,
   "accent": "#4f46e5",
   "blurb": "An exclusive 421-card pack on Indian film discourse: Rehman Dakait's one dance step, Dhurandhar's 3.5 hours and its 40-minute rebuttals, #BoycottHaidar, the YRF Spy Universe's geography, paid reviews, IMDb bombing, nepotism, CBFC cuts, hurt sentiments, troll armies and the critic who gave it two stars. Both camps get roasted equally.",
+  "hidden": true,
   "black": 102,
   "white": 319
  },
@@ -212,6 +241,7 @@
   "gate": true,
   "accent": "#b45309",
   "blurb": "An exclusive 464-card pack from the culture-war frontline, at full volume: tankies vs libertarians, MAGA vs CNN, bhakts vs liberals, IT cells, debate bros, WhatsApp uncles, boycotts, bandhs, coups planned on Discord and family groups nuked over Nehru, plus 'It's done, bro', Melodi and jaldi the late. Hindi and English gaalis on every side; slurs on none.",
+  "hidden": true,
   "black": 102,
   "white": 362
  },
@@ -224,6 +254,7 @@
   "gate": true,
   "accent": "#ef4444",
   "blurb": "An exclusive 541-card roast of the left ecosystem with zero mercy: tankies explaining away Mao and Stalin, Nietzsche and Dostoevsky quotes that fit any blank, JNU lifers, champagne socialists, tankies, Lutyens columnists, Khan Market liberals, Hollywood and Bay Area liberals, award wapsi, 40-minute YouTube exposés, woke HR, NGO galas, DSA meetings and communes that died over paneer. Full gaalis, aimed at the ideology and its habits, never at anyone's identity.",
+  "hidden": true,
   "black": 113,
   "white": 428
  },
@@ -237,6 +268,7 @@
   "accent": "#e8590c",
   "blurb": "A collector's edition: black cards are weird, very Indian daily-life disasters, white cards are Dhurandhar lines, characters and trivia. Poster-style sketch cards with truck-art tadka, and every round you win (or bonus trivia you crack) unlocks a character card for your album.",
   "theme": "dhurandhar",
+  "hidden": true,
   "black": 97,
   "white": 196
  }

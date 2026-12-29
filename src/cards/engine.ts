@@ -20,7 +20,7 @@ export type Deck = {
   /** A special card look and extras, such as the Dhurandhar collector's edition. */
   theme?: string
 }
-export type DeckInfo = Omit<Deck, 'black' | 'white' | 'quips' | 'talk'> & { black: number; white: number; order: number }
+export type DeckInfo = Omit<Deck, 'black' | 'white' | 'quips' | 'talk'> & { black: number; white: number; order: number; hidden?: boolean }
 export type Phase = 'play' | 'reveal' | 'judge' | 'done' | 'over'
 export type Play = { p: number; cards: string[] }
 export type Player = { name: string; score: number; hand: string[]; bot: boolean }

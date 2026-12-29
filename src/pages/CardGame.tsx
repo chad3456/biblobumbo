@@ -81,7 +81,7 @@ function WhiteCard({ text, onClick, selected, order, dim, owner, win, hidden, bl
   return onClick ? <button type="button" className={cls} onClick={onClick} aria-pressed={selected}>{inner}</button> : <div className={cls}>{inner}</div>
 }
 
-function Hero({ total, onPlay }: { total: number; onPlay: () => void }) {
+function Hero({ total, count, onPlay }: { total: number; count: number; onPlay: () => void }) {
   return (
     <section className="am-hero">
       <div className="am-hero-copy">
@@ -89,7 +89,7 @@ function Hero({ total, onPlay }: { total: number; onPlay: () => void }) {
         <h1>Serious questions.<br />Terrible answers.</h1>
         <p className="am-lede">
           The black card asks something grand. Everyone answers with their worst white card. The judge picks the biggest laugh.
-          Twenty decks: one clean enough for Dadi, nineteen strictly 18+ and deeply unholy{total ? `, ${fmt(total)} original cards` : ''}, and new ones written every day.
+          {count === 1 ? <>One deck, strictly 18+ and zero filter{total ? `, ${fmt(total)} original cards` : ''}.</> : <>Twenty decks: one clean enough for Dadi, nineteen strictly 18+ and deeply unholy{total ? `, ${fmt(total)} original cards` : ''}, and new ones written every day.</>}
         </p>
         <div className="am-cta">
           <button className="am-btn primary" onClick={onPlay}>Play now, free</button>
@@ -110,7 +110,7 @@ function Decks({ decks, current, onPick }: { decks: DeckInfo[]; current: string;
     <section className="am-section" id="decks">
       <div className="am-head">
         <h2>Pick your poison</h2>
-        <p>Same rules, twenty very different rooms.</p>
+        <p>{decks.length === 1 ? 'One room. No filter.' : 'Same rules, twenty very different rooms.'}</p>
       </div>
       <div className="am-decks">
         {decks.map((d) => (
@@ -311,13 +311,15 @@ export default function CardGame() {
   useEffect(() => {
     document.body.classList.add('am-body')
     document.title = 'Against Morality: the party card game'
-    fetch('./cards/decks.json').then((r) => r.json()).then(setDecks).catch(() => setErr('Could not load the decks.'))
+    fetch('./cards/decks.json').then((r) => r.json()).then((all: DeckInfo[]) => setDecks(all.filter((d) => !d.hidden))).catch(() => setErr('Could not load the decks.'))
     return () => document.body.classList.remove('am-body')
   }, [])
 
   const info = decks.find((d) => d.id === deckId)
   const allowed = !!info && (!info.gate || store.get('am-18') === 'yes')
-  useEffect(() => { if (info && !allowed) setDeckId('family') }, [info, allowed])
+  const free = decks.find((d) => !d.gate)
+  useEffect(() => { if (decks.length && !info) setDeckId((free || decks[0]).id) }, [decks, info, free])
+  useEffect(() => { if (info && !allowed) { if (free) setDeckId(free.id); else setGate(info) } }, [info, allowed, free])
   useEffect(() => {
     if (!info || !allowed) return
     let live = true
@@ -349,13 +351,17 @@ export default function CardGame() {
       </header>
 
       <main>
-        <Hero total={total} onPlay={() => scrollTo('play')} />
+        <Hero total={total} count={decks.length} onPlay={() => scrollTo('play')} />
         {decks.length > 0 && <Decks decks={decks} current={deckId} onPick={(id) => choose(id)} />}
         {err && <p className="am-err">{err}</p>}
         {deck && info && allowed && deck.id === info.id ? (
           <Table key={deck.id} deck={deck} decks={decks} onDeck={(id) => choose(id, false)} />
         ) : (
-          <section className="am-section" id="play"><p className="am-loading">Shuffling the deck…</p></section>
+          <section className="am-section" id="play">
+            {info && !allowed && !free
+              ? <p className="am-loading">This deck is 18+ only. <button className="am-btn primary sm" onClick={() => setGate(info)}>I'm 18 or older</button></p>
+              : <p className="am-loading">Shuffling the deck…</p>}
+          </section>
         )}
 
         <section className="am-section" id="rules">
@@ -389,7 +395,7 @@ export default function CardGame() {
         <Gate
           deck={gate}
           onYes={() => { store.set('am-18', 'yes'); const id = gate.id; setGate(null); setDeckId(id); store.set('am-deck', id); setTimeout(() => scrollTo('play'), 30) }}
-          onNo={() => { setGate(null); choose('family') }}
+          onNo={() => { setGate(null); if (free) choose(free.id) }}
         />
       )}
     </div>

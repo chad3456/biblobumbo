@@ -16,6 +16,9 @@ const manifest = [];
 let problems = 0;
 if (!check) fs.mkdirSync(out, { recursive: true });
 
+// content/cards/only.json lists the decks to show; every other deck is built but hidden. Empty the list to show all.
+const onlyFile = src + 'only.json';
+const only = fs.existsSync(onlyFile) ? JSON.parse(fs.readFileSync(onlyFile, 'utf8')).only || [] : [];
 for (const id of decks) {
   const meta = JSON.parse(fs.readFileSync(src + id + '/meta.json', 'utf8'));
   const rawB = read(src + id + '/black.txt'), rawW = read(src + id + '/white.txt');
@@ -33,7 +36,7 @@ for (const id of decks) {
   }
   if (dupes) console.log(`[${id}] dropped ${dupes} duplicate card(s)`);
   const deck = { id, ...meta, black, white };
-  manifest.push({ id, order: meta.order, name: meta.name, tag: meta.tag, age: meta.age, gate: !!meta.gate, accent: meta.accent, blurb: meta.blurb, ...(meta.theme ? { theme: meta.theme } : {}), black: black.length, white: white.length });
+  manifest.push({ id, order: meta.order, name: meta.name, tag: meta.tag, age: meta.age, gate: !!meta.gate, accent: meta.accent, blurb: meta.blurb, ...(meta.theme ? { theme: meta.theme } : {}), ...(only.length && !only.includes(id) ? { hidden: true } : {}), black: black.length, white: white.length });
   console.log(`${id.padEnd(8)} ${String(black.length).padStart(4)} black ${String(white.length).padStart(5)} white`);
   if (!check) fs.writeFileSync(out + id + '.json', JSON.stringify(deck));
   if (!check && id === 'adults') {

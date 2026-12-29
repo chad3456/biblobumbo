@@ -1,0 +1,57 @@
+{
+ "order": 0,
+ "name": "No Filter",
+ "tag": "Pussy, politics and the Epstein files",
+ "age": "18+",
+ "gate": true,
+ "accent": "#dc2626",
+ "blurb": "A 363-card filthy, sassy pack: dicks, pussies and whores, MAGA slogans and woke HR lingo, Labour U-turns and Tory scandals, the Epstein files and every racist uncle roasted. Short punchlines, zero filter.",
+ "players": [
+  "MAGA Mike",
+  "Woke Wanda",
+  "Labour Larry"
+ ],
+ "rando": "Epstein's Jail Camera",
+ "quips": [
+  "Filthy as fuck. Point.",
+  "Both sides hate this. Winner.",
+  "Cancelled. You win.",
+  "That's going in the files. Point.",
+  "Fake news, but funny. Winner.",
+  "HR wants a word. Point.",
+  "Fuck it, you win.",
+  "Make this card great again."
+ ],
+ "talk": {
+  "pre": [
+   "This card is problematic as fuck.",
+   "Hold my beer and my pronouns.",
+   "Somebody call HR.",
+   "Educate yourself on this one, bitch."
+  ],
+  "read": [
+   "That's some redacted shit.",
+   "The camera was off for this one.",
+   "Liberal tears, MAGA tears, all the tears.",
+   "Who the fuck raised you?"
+  ],
+  "lose": [
+   "Rigged. Stop the steal.",
+   "Fake news.",
+   "I'm literally shaking.",
+   "This is a U-turn I didn't want."
+  ],
+  "gloat": [
+   "Owned the libs and the MAGAs.",
+   "Big dick energy, baby.",
+   "Put that in the files.",
+   "Do better, losers."
+  ]
+ },
+ "short": [
+  "Mike",
+  "Wanda",
+  "Larry",
+  "Camera"
+ ]
+}
