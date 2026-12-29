@@ -21,7 +21,7 @@
   "accent": "#e5484d",
   "blurb": "Serious questions, filthy answers. Double meanings, roasts and dark satire. Strictly grown-ups.",
   "black": 596,
-  "white": 1798
+  "white": 1832
  },
  {
   "id": "pop",
@@ -57,7 +57,7 @@
   "accent": "#3e63dd",
   "blurb": "Thanksgiving fights, HOA wars, Walmart at 3 a.m., Florida Man, Vegas, Waffle House brawls and spring-break crabs. America, uncensored.",
   "black": 256,
-  "white": 641
+  "white": 681
  },
  {
   "id": "lit",
@@ -81,7 +81,7 @@
   "accent": "#ff2d75",
   "blurb": "The special edition: 400 black and 1,000 white cards of sex, slang, Gen Z brain rot, ideologies, movies, literature and dark humour, written in the spirit of Seinfeld, BoJack, Rick and Morty, Adult Swim, Always Sunny and South Park.",
   "black": 400,
-  "white": 1000
+  "white": 1044
  },
  {
   "id": "design",
@@ -163,9 +163,9 @@
   "age": "18+",
   "gate": true,
   "accent": "#a21caf",
-  "blurb": "An exclusive 474-card pack roasting the gap between what every ideology preaches and what it does: woke brands, MAGA uncles, tankies, libertarians, crypto bros, godmen, bhakts, Khan Market liberals, alpha-male podcasters and neo-Nazi losers. Every card swears.",
+  "blurb": "An exclusive 534-card pack roasting the gap between what every ideology preaches and what it does: woke brands, MAGA uncles, tankies, libertarians, crypto bros, godmen, bhakts, Khan Market liberals, alpha-male podcasters and neo-Nazi losers. Every card swears.",
   "black": 119,
-  "white": 355
+  "white": 415
  },
  {
   "id": "marvel",
@@ -211,9 +211,9 @@
   "age": "18+",
   "gate": true,
   "accent": "#b45309",
-  "blurb": "An exclusive 427-card pack from the culture-war frontline, at full volume: tankies vs libertarians, MAGA vs CNN, bhakts vs liberals, IT cells, debate bros, WhatsApp uncles, boycotts, bandhs, coups planned on Discord and family groups nuked over Nehru, plus 'It's done, bro', Melodi and jaldi the late. Hindi and English gaalis on every side; slurs on none.",
+  "blurb": "An exclusive 464-card pack from the culture-war frontline, at full volume: tankies vs libertarians, MAGA vs CNN, bhakts vs liberals, IT cells, debate bros, WhatsApp uncles, boycotts, bandhs, coups planned on Discord and family groups nuked over Nehru, plus 'It's done, bro', Melodi and jaldi the late. Hindi and English gaalis on every side; slurs on none.",
   "black": 102,
-  "white": 325
+  "white": 362
  },
  {
   "id": "left",
@@ -223,9 +223,9 @@
   "age": "18+",
   "gate": true,
   "accent": "#ef4444",
-  "blurb": "An exclusive 506-card roast of the left ecosystem with zero mercy: tankies explaining away Mao and Stalin, Nietzsche and Dostoevsky quotes that fit any blank, JNU lifers, champagne socialists, tankies, Lutyens columnists, Khan Market liberals, Hollywood and Bay Area liberals, award wapsi, 40-minute YouTube exposés, woke HR, NGO galas, DSA meetings and communes that died over paneer. Full gaalis, aimed at the ideology and its habits, never at anyone's identity.",
+  "blurb": "An exclusive 541-card roast of the left ecosystem with zero mercy: tankies explaining away Mao and Stalin, Nietzsche and Dostoevsky quotes that fit any blank, JNU lifers, champagne socialists, tankies, Lutyens columnists, Khan Market liberals, Hollywood and Bay Area liberals, award wapsi, 40-minute YouTube exposés, woke HR, NGO galas, DSA meetings and communes that died over paneer. Full gaalis, aimed at the ideology and its habits, never at anyone's identity.",
   "black": 113,
-  "white": 393
+  "white": 428
  },
  {
   "id": "dhurandhar",
