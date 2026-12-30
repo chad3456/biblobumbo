@@ -89,7 +89,7 @@ function Hero({ total, count, onPlay }: { total: number; count: number; onPlay: 
         <h1>Serious questions.<br />Terrible answers.</h1>
         <p className="am-lede">
           The black card asks something grand. Everyone answers with their worst white card. The judge picks the biggest laugh.
-          {count === 1 ? <>One deck, strictly 18+ and zero filter{total ? `, ${fmt(total)} original cards` : ''}.</> : <>Twenty decks: one clean enough for Dadi, nineteen strictly 18+ and deeply unholy{total ? `, ${fmt(total)} original cards` : ''}, and new ones written every day.</>}
+          {count < 20 ? <>{count === 1 ? 'One deck' : count === 2 ? 'Two decks' : `${count} decks`}, strictly 18+ and zero filter{total ? `, ${fmt(total)} original cards` : ''}.</> : <>Twenty decks: one clean enough for Dadi, nineteen strictly 18+ and deeply unholy{total ? `, ${fmt(total)} original cards` : ''}, and new ones written every day.</>}
         </p>
         <div className="am-cta">
           <button className="am-btn primary" onClick={onPlay}>Play now, free</button>
@@ -110,7 +110,7 @@ function Decks({ decks, current, onPick }: { decks: DeckInfo[]; current: string;
     <section className="am-section" id="decks">
       <div className="am-head">
         <h2>Pick your poison</h2>
-        <p>{decks.length === 1 ? 'One room. No filter.' : 'Same rules, twenty very different rooms.'}</p>
+        <p>{decks.length === 1 ? 'One room. No filter.' : decks.length < 20 ? 'Same rules, very different rooms.' : 'Same rules, twenty very different rooms.'}</p>
       </div>
       <div className="am-decks">
         {decks.map((d) => (

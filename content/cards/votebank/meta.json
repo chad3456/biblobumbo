@@ -1,0 +1,48 @@
+{
+ "order": 1,
+ "name": "Vote Bank",
+ "tag": "Elections, defections and board-game backstabs",
+ "age": "18+",
+ "gate": true,
+ "accent": "#ea580c",
+ "blurb": "A 348-card election-season pack: Goa resorts, ED raids, washing machines, exit polls, IT cells and family board-game nights that end in divorce. Every party roasted equally, with gaalis.",
+ "players": ["Netaji", "Booth Captain", "IT Cell Intern"],
+ "rando": "The Exit Poll",
+ "quips": [
+  "Landslide victory. Point.",
+  "The EVM approves. Winner.",
+  "Bought and sold. You win.",
+  "Washed clean. Point.",
+  "Counting day says you win.",
+  "Horse-traded your way to victory.",
+  "Fuck it, coalition win.",
+  "The nation wants to know: how?"
+ ],
+ "talk": {
+  "pre": [
+   "Jo bhi khelega, ED usko dekhegi.",
+   "This card has a 56-inch chest.",
+   "Bhaiyon aur behnon, sun lo.",
+   "My vote is for sale, bas card dekh lo."
+  ],
+  "read": [
+   "Ye toh jumla hai.",
+   "Seedha Goa resort bhejo.",
+   "Washing machine mein daalo isko.",
+   "Kis IT cell ne likha ye?"
+  ],
+  "lose": [
+   "EVM hacked, bhenchod.",
+   "Recount chahiye.",
+   "Foreign hand hai isme.",
+   "Exit poll ne toh kuch aur bola tha."
+  ],
+  "gloat": [
+   "Ab ki baar, meri sarkar.",
+   "Ladoo baanto.",
+   "Opposition ko Goa bhejo.",
+   "Achhe din aa gaye."
+  ]
+ },
+ "short": ["Netaji", "Captain", "Intern", "Exit Poll"]
+}

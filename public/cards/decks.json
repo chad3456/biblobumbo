@@ -25,6 +25,18 @@
   "white": 1006
  },
  {
+  "id": "votebank",
+  "order": 1,
+  "name": "Vote Bank",
+  "tag": "Elections, defections and board-game backstabs",
+  "age": "18+",
+  "gate": true,
+  "accent": "#ea580c",
+  "blurb": "A 348-card election-season pack: Goa resorts, ED raids, washing machines, exit polls, IT cells and family board-game nights that end in divorce. Every party roasted equally, with gaalis.",
+  "black": 87,
+  "white": 261
+ },
+ {
   "id": "adults",
   "order": 2,
   "name": "Adults",
