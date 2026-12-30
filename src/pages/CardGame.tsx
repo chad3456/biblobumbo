@@ -345,6 +345,7 @@ export default function CardGame() {
           <button onClick={() => scrollTo('decks')}>Decks</button>
           <button onClick={() => scrollTo('rules')}>How to play</button>
           <button onClick={() => scrollTo('print')}>Print</button>
+          <Link className="am-navlink" to="/jinx">Dirty Jinx</Link>
           <Link className="am-navlink" to="/shelf">The Shelf</Link>
           <button className="am-btn primary sm" onClick={() => scrollTo('play')}>Play</button>
         </nav>

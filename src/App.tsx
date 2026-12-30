@@ -9,6 +9,7 @@ const Brawl = lazy(() => import('./pages/Brawl'))
 const Shilpa = lazy(() => import('./pages/Shilpa'))
 const CardGame = lazy(() => import('./pages/CardGame'))
 const Shelf = lazy(() => import('./pages/Shelf'))
+const Jinx = lazy(() => import('./pages/Jinx'))
 
 // The site is the Against Morality product page for now. Flip this to bring back the festival games.
 const SHOW_OTHER_PAGES = false
@@ -32,6 +33,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<CardGame />} />
           <Route path="/shelf" element={<Shelf />} />
+          <Route path="/jinx" element={<Jinx />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
