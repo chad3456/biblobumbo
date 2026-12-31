@@ -1,0 +1,111 @@
+// Plot Twist stories. Each {hint} is a blank: the player who fills it sees only the hint, never the story.
+// Hints ask for things (noun phrases), because every white card is a thing.
+export type Story = { id: string; title: string; lines: string[] }
+
+export const STORIES: Story[] = [
+  { id: 'wedding', title: 'The Big Fat Disaster Wedding', lines: [
+    'It was the wedding of the year. The groom arrived on a white horse, carrying {something you would bring to a fight}.',
+    'The bride made her entry to the sound of {a noise you never want to hear at 3 a.m.}, and every aunty gasped.',
+    'At the sangeet, Mama ji grabbed the mic and dedicated a song to {the worst possible ex}.',
+    'Dinner was a disaster. Instead of biryani, the caterer served {something that belongs in a museum}.',
+    'Then the bride\'s father stood up and offered the groom\'s family a dowry of {a terrible gift}.',
+    'The groom refused, so the pandit sealed the deal with {a sacred family heirloom}.',
+    'During the pheras, the groom\'s ex burst in screaming about {a secret the family hides}.',
+    'In the end they lived happily ever after, mostly because of {the glue that holds India together}.',
+  ] },
+  { id: 'spy', title: 'Agent Bunty and the Secret Mission', lines: [
+    'Agent Bunty was the deadliest spy in the country. His only weakness was {something embarrassing in your search history}.',
+    'One night, the chief handed him a file marked TOP SECRET. Inside was {the last thing you want to find in your bed}.',
+    'His mission: infiltrate a gang of smugglers trading in {an illegal export}.',
+    'He disguised himself as {a famous person, badly}, and nobody suspected a thing.',
+    'The gang boss offered him a drink and whispered, "Our weapon is {a weapon of mass destruction}."',
+    'Bunty escaped through the window, clinging to {something you would hug for comfort}.',
+    'Back at headquarters he got a medal for bravery and {a terrible prize}.',
+    'He retired to Goa, where he spends his days with {the love of your life}.',
+  ] },
+  { id: 'date', title: 'My Worst First Date', lines: [
+    'We matched on Hinge. His bio said he was "6 feet, an entrepreneur and into {a weird hobby}."',
+    'He picked me up an hour late, driving {a terrible vehicle}.',
+    'At the restaurant he ordered for both of us: two plates of {a disgusting food}.',
+    'Over dinner, he spent forty minutes explaining {a boring topic}.',
+    'Then he leaned in and said, "I have to be honest. I am still in love with {the worst possible ex}."',
+    'When the bill came, he paid with {a fake currency}.',
+    'He tried to kiss me goodnight, but I could only think about {something that ruins the mood}.',
+    'We are getting married next month. The wedding theme is {something you would name a pet}.',
+  ] },
+  { id: 'startup', title: 'The Unicorn Startup', lines: [
+    'Two college dropouts in Bengaluru had a dream: Uber, but for {something nobody needs delivered}.',
+    'They pitched it to investors using a single slide that just said {a motivational quote, ruined}.',
+    'Shockingly, a VC gave them ₹400 crore and {a terrible piece of advice}.',
+    'They hired 300 people and spent the money on a ping-pong table, beer and {a dumb luxury}.',
+    'Their office culture was built on three values: hustle, family and {a red flag in a partner}.',
+    'When the product launched, the only customer was {a lonely person}.',
+    'The founders blamed the failure on {a convenient scapegoat}.',
+    'They now run a LinkedIn course called "What {a disaster} Taught Me About Leadership."',
+  ] },
+  { id: 'election', title: 'Netaji\'s Election Campaign', lines: [
+    'Netaji had been a simple chaiwala until he discovered the power of {a corrupt bribe}.',
+    'His campaign promise was simple: free {something nobody asked for} for every household.',
+    'At his first rally, the crowd was paid with a biryani packet and {a cheap thrill}.',
+    'The opposition accused him of stealing votes using {a suspicious gadget}.',
+    'Netaji responded with a two-hour speech about {a boring topic}.',
+    'On counting day, he won by one vote, cast by {a famous person, badly}.',
+    'His first act in power was renaming the city after {something you would name a pet}.',
+    'He was later raided by the ED, who found ₹300 crore hidden inside {a sacred family heirloom}.',
+  ] },
+  { id: 'horror', title: 'The Haunted Hostel', lines: [
+    'Room 13 of the boys\' hostel had been locked since 1998, after someone found {the last thing you want to find in your bed}.',
+    'On the first night, the new kid heard a voice whispering {a terrible pickup line}.',
+    'At midnight the ghost appeared, wearing nothing but {an embarrassing outfit}.',
+    'It said it could only rest in peace once it received {a terrible gift}.',
+    'The boys tried an exorcism using holy water, Old Monk and {a weapon of mass destruction}.',
+    'It almost worked, but the warden walked in holding {something embarrassing in your search history}.',
+    'Now the ghost lives with them, and its favourite hobby is {a weird hobby}.',
+    'The hostel fees went up by ₹5,000 because of {a convenient scapegoat}.',
+  ] },
+  { id: 'fairy', title: 'A Fairy Tale for Grown-Ups', lines: [
+    'Once upon a time, a lonely princess lived in a tower with nothing but {something you would hug for comfort}.',
+    'An evil witch had cursed her: she could never marry until she found {the love of your life}.',
+    'Many princes tried to rescue her. One brought flowers. Another brought {a terrible gift}.',
+    'Finally a frog hopped up and said, "Kiss me and I will give you {a dumb luxury}."',
+    'She kissed him, and he turned into {the worst possible ex}.',
+    'Furious, she called her fairy godmother, who arrived drunk on {a disgusting food}.',
+    'The fairy godmother waved her wand and created {a disaster}.',
+    'And the moral of the story is: never trust {a convenient scapegoat}.',
+  ] },
+  { id: 'reunion', title: 'The Family Reunion', lines: [
+    'Every Diwali, the whole family gathers at Dadi\'s house to celebrate {the glue that holds India together}.',
+    'This year, Chachu arrived late, drunk and holding {something you would bring to a fight}.',
+    'Bua immediately asked my cousin about her salary, her weight and {a secret the family hides}.',
+    'Dinner was ruined when Papa confessed his love for {the worst possible ex}.',
+    'The kids spent the night playing with {an illegal export}.',
+    'At midnight, Dadi revealed the family\'s real fortune was hidden in {a sacred family heirloom}.',
+    'Everyone fought over it until it turned out to be {a terrible gift}.',
+    'We all agreed to never speak of it again, and to blame {a convenient scapegoat}.',
+  ] },
+  { id: 'heist', title: 'The Great Bank Heist', lines: [
+    'The crew needed one last job. The target: a bank vault holding {a dumb luxury}.',
+    'The mastermind\'s plan involved a tunnel, a fake moustache and {a suspicious gadget}.',
+    'The getaway driver showed up in {a terrible vehicle}.',
+    'Inside, they distracted the guard by showing him {something embarrassing in your search history}.',
+    'The safe\'s password turned out to be {something you would name a pet}.',
+    'But when they opened the vault, all they found was {the last thing you want to find in your bed}.',
+    'The police caught them because one of them posted {a cheap thrill} on Instagram.',
+    'In prison, they now run a podcast about {a boring topic}.',
+  ] },
+  { id: 'superhero', title: 'The Origin of Captain Desi', lines: [
+    'Raju was an ordinary clerk until he was bitten by {an illegal export}.',
+    'He woke up with incredible powers, but also {an embarrassing medical condition}.',
+    'He made himself a costume out of a lungi and {an embarrassing outfit}.',
+    'His archenemy was Doctor Doom of Dharavi, whose plan was to destroy the city with {a weapon of mass destruction}.',
+    'Raju defeated him in a final battle using only {something you would bring to a fight}.',
+    'The city threw him a parade, but the only gift he got was {a terrible prize}.',
+    'He now protects the people of Mumbai from {a convenient scapegoat}.',
+    'His catchphrase, shouted before every fight, is "{a motivational quote, ruined}!"',
+  ] },
+]
+
+export const parse = (line: string): ({ text: string } | { hint: string })[] =>
+  line.split(/(\{[^}]+\})/).filter(Boolean).map((p) => (p.startsWith('{') ? { hint: p.slice(1, -1) } : { text: p }))
+
+export const blanksIn = (s: Story) => s.lines.flatMap((l) => parse(l).flatMap((p) => ('hint' in p ? [p.hint] : [])))

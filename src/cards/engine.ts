@@ -46,7 +46,7 @@ const SMALL = /^(A|An|The|My|Your|His|Her|Our|Their|Its|Some|This|That|These|Tho
  * Lower-case the answer's first letter when it lands mid-sentence ("obsessed with a wet sock"),
  * but leave names alone: single words, possessives ("Mummy's chappal") and cards with other capitals.
  */
-function fit(answer: string, before: string): string {
+export function fit(answer: string, before: string): string {
   const a = bare(answer)
   if (!before.trim() || /[.!?"]\s*$/.test(before)) return a
   if (SMALL.test(a)) return a[0].toLowerCase() + a.slice(1)
@@ -54,7 +54,7 @@ function fit(answer: string, before: string): string {
   if (NAMES.test(first)) return a
   // "Sharma ji's son", "Bunty bhai": a desi honorific after the first word marks it as a name
   if (/^(ji|ji's|bhai|bhai's|sahab|sahab's|bhaiya|didi|aunty|uncle|chacha|mama)$/i.test(rest[0] ?? '')) return a
-  if (!rest.length || /'s$/.test(first) || /[A-Z]/.test(rest.join(' ')) || /[A-Z]/.test(first.slice(1))) return a
+  if (!rest.length || /'s$|s'$/.test(first) || /[A-Z]/.test(rest.join(' ')) || /[A-Z]/.test(first.slice(1))) return a
   return a[0].toLowerCase() + a.slice(1)
 }
 
