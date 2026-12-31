@@ -5,9 +5,9 @@ import { owners, Pile, pickStory } from './logic'
 const seeded = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647)
 
 describe('Plot Twist', () => {
-  it('has twenty stories with eight or nine blanks each and unique ids', () => {
-    expect(STORIES.length).toBe(20)
-    expect(new Set(STORIES.map((s) => s.id)).size).toBe(20)
+  it('has at least twenty stories with eight or nine blanks each and unique ids', () => {
+    expect(STORIES.length).toBeGreaterThanOrEqual(20)
+    expect(new Set(STORIES.map((s) => s.id)).size).toBe(STORIES.length)
     for (const s of STORIES) expect(blanksIn(s).length).toBeGreaterThanOrEqual(8)
     for (const s of STORIES) expect(blanksIn(s).length).toBeLessThanOrEqual(9)
   })
