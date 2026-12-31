@@ -58,3 +58,8 @@
 .tw-gate h1 { margin: 0; font-size: 32px; font-family: Georgia, serif; }
 .tw-gate p { color: #c7d2fe; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .tw-line { animation: none; } }
+.tw-pick { display: grid; gap: 6px; width: 100%; }
+.tw-pick span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #a5b4fc; }
+.tw-story .tw-pick span { color: #92400e; }
+.tw-pick select { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(0, 0, 0, 0.3); color: #fff; max-width: 100%; }
+.tw-story .tw-pick select { background: #fff; color: #1c1917; border-color: #d6d3d1; }

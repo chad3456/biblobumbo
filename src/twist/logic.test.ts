@@ -5,10 +5,11 @@ import { owners, Pile, pickStory } from './logic'
 const seeded = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647)
 
 describe('Plot Twist', () => {
-  it('has ten stories with eight blanks each and unique ids', () => {
-    expect(STORIES.length).toBe(10)
-    expect(new Set(STORIES.map((s) => s.id)).size).toBe(10)
-    for (const s of STORIES) expect(blanksIn(s).length).toBe(8)
+  it('has twenty stories with eight or nine blanks each and unique ids', () => {
+    expect(STORIES.length).toBe(20)
+    expect(new Set(STORIES.map((s) => s.id)).size).toBe(20)
+    for (const s of STORIES) expect(blanksIn(s).length).toBeGreaterThanOrEqual(8)
+    for (const s of STORIES) expect(blanksIn(s).length).toBeLessThanOrEqual(9)
   })
   it('parses a line into text and blanks', () => {
     expect(parse('A {x} and {y}.')).toEqual([{ text: 'A ' }, { hint: 'x' }, { text: ' and ' }, { hint: 'y' }, { text: '.' }])
@@ -28,7 +29,7 @@ describe('Plot Twist', () => {
     expect(next.some((c) => first.includes(c))).toBe(false)
   })
   it('picks a story not played yet', () => {
-    const played = STORIES.slice(0, 9).map((s) => s.id)
-    expect(pickStory(played, seeded(5)).id).toBe(STORIES[9].id)
+    const played = STORIES.slice(0, -1).map((s) => s.id)
+    expect(pickStory(played, seeded(5)).id).toBe(STORIES[STORIES.length - 1].id)
   })
 })

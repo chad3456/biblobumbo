@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fit, type Deck, type DeckInfo } from '../cards/engine'
-import { parse, blanksIn, type Story } from '../twist/stories'
+import { STORIES, parse, blanksIn, type Story } from '../twist/stories'
 import { HAND, Pile, owners, pickStory } from '../twist/logic'
 import '../twist/twist.css'
 
@@ -20,6 +20,18 @@ function answer(a: string, before: string): string {
 type Phase = 'setup' | 'pass' | 'pick' | 'reveal' | 'vote' | 'done'
 type Round = { story: Story; hints: string[]; owner: number[]; answers: (string | null)[] }
 
+function Picker({ value, onChange, played }: { value: string; onChange: (v: string) => void; played: string[] }) {
+  return (
+    <label className="tw-pick">
+      <span>Story</span>
+      <select value={value} onChange={(e) => onChange(e.target.value)}>
+        <option value="">Surprise me ({STORIES.length - Math.min(played.length, STORIES.length)} not played yet)</option>
+        {STORIES.map((x) => <option key={x.id} value={x.id}>{x.title}{played.includes(x.id) ? ' (played)' : ''}</option>)}
+      </select>
+    </label>
+  )
+}
+
 export default function Twist() {
   const [adult, setAdult] = useState(() => store.get('am-18') === 'yes')
   const [decks, setDecks] = useState<DeckInfo[]>([])
@@ -30,7 +42,8 @@ export default function Twist() {
   const [pile, setPile] = useState<Pile | null>(null)
   const [hands, setHands] = useState<string[][]>([])
   const [round, setRound] = useState<Round | null>(null)
-  const [played, setPlayed] = useState<string[]>([])
+  const [played, setPlayed] = useState<string[]>(() => JSON.parse(store.get('tw-played') || '[]'))
+  const [choice, setChoice] = useState('')
   const [turn, setTurn] = useState(0)
   const [swapped, setSwapped] = useState(false)
   const [shown, setShown] = useState(0)
@@ -50,10 +63,14 @@ export default function Twist() {
   const todo = round ? mine.find((i) => round.answers[i] === null) : undefined
 
   const newRound = (p: Pile, n: number, hs: string[][], seen: string[]) => {
-    const story = pickStory(seen)
+    const story = STORIES.find((x) => x.id === choice) || pickStory(seen)
+    setChoice('')
+    // Once every story has been told, start the cycle again.
+    if (seen.length >= STORIES.length) seen = []
     const hints = blanksIn(story)
     setRound({ story, hints, owner: owners(hints.length, n), answers: hints.map(() => null) })
-    setPlayed([...seen, story.id])
+    const nowSeen = [...seen.filter((x) => x !== story.id), story.id]
+    setPlayed(nowSeen); store.set('tw-played', JSON.stringify(nowSeen))
     const inHand = new Set(hs.flat())
     setHands(hs.map((h) => [...h, ...p.draw(HAND - h.length, inHand)]))
     setTurn(0); setShown(0); setBest(null); setSwapped(false); setPhase('pass')
@@ -69,7 +86,7 @@ export default function Twist() {
       const hs: string[][] = []
       const used = new Set<string>()
       for (let i = 0; i < ps.length; i++) { const h = p.draw(HAND, used); h.forEach((c) => used.add(c)); hs.push(h) }
-      newRound(p, ps.length, hs, [])
+      newRound(p, ps.length, hs, played)
     } catch { setErr('Could not load the cards.') }
   }
 
@@ -167,6 +184,8 @@ export default function Twist() {
                   )
                 })}
               </div>
+              <h2>Pick a story</h2>
+              <Picker value={choice} onChange={setChoice} played={played} />
               <button className="tw-btn hot big" disabled={names.filter((n) => n.trim()).length < 2 || !deckIds.length} onClick={start}>Start a story</button>
               {names.filter((n) => n.trim()).length < 2 && <p className="tw-hint">Add at least two names.</p>}
             </section>
@@ -222,6 +241,7 @@ export default function Twist() {
               {phase === 'done' && best !== null && (
                 <>
                   <p className="tw-win"><b>{players[round.owner[best]]}</b> wrote the best line!</p>
+                  <Picker value={choice} onChange={setChoice} played={played} />
                   <button className="tw-btn hot big" onClick={() => pile && newRound(pile, players.length, hands, played)}>Next story</button>
                   <button className="tw-btn" onClick={() => setPhase('setup')}>Change players</button>
                 </>
