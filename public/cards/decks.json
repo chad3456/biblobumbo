@@ -21,8 +21,8 @@
   "accent": "#f2b134",
   "blurb": "The one clean deck. Aunties, weddings, festivals, burps, dinosaurs and sock monsters: safe for kids, grandparents and the one uncle who still forwards good-morning messages.",
   "hidden": true,
-  "black": 418,
-  "white": 1066
+  "black": 439,
+  "white": 1127
  },
  {
   "id": "votebank",
@@ -46,8 +46,8 @@
   "accent": "#e5484d",
   "blurb": "Serious questions, filthy answers. Double meanings, roasts and dark satire. Strictly grown-ups.",
   "hidden": true,
-  "black": 617,
-  "white": 1892
+  "black": 629,
+  "white": 1923
  },
  {
   "id": "pop",
@@ -59,8 +59,8 @@
   "accent": "#8e4ec6",
   "blurb": "Trump, Modi, Elon, Kanye, the Pope, Bollywood, Marvel, Netflix, K-pop, woke and anti-woke, communists, fascists and gods, all roasted with the swearing left in.",
   "hidden": true,
-  "black": 290,
-  "white": 734
+  "black": 301,
+  "white": 766
  },
  {
   "id": "india",
@@ -72,8 +72,8 @@
   "accent": "#ff8b3e",
   "blurb": "Aunties, autowalas, IPL, Kota, kundli and the plastic bag of plastic bags, now with gaalis, Old Monk, Bollywood item songs, bhang and everything your mother warned you about.",
   "hidden": true,
-  "black": 276,
-  "white": 729
+  "black": 288,
+  "white": 762
  },
  {
   "id": "us",
@@ -85,8 +85,8 @@
   "accent": "#3e63dd",
   "blurb": "Thanksgiving fights, HOA wars, Walmart at 3 a.m., Florida Man, Vegas, Waffle House brawls and spring-break crabs. America, uncensored.",
   "hidden": true,
-  "black": 277,
-  "white": 739
+  "black": 286,
+  "white": 770
  },
  {
   "id": "lit",
